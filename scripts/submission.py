@@ -17,6 +17,26 @@ out = ROOT / "submission"
 stats = json.loads(
     (ROOT / "apps/web/app/generated/reports.json").read_text(encoding="utf8")
 )
+pilot = json.loads(
+    (ROOT / "apps/web/app/generated/preflight.json").read_text(encoding="utf8")
+)
+measured = bool(stats.get("manifest"))
+
+
+def failure():
+    if not measured:
+        return (
+            "The first smoke produced "
+            + ", ".join(map(str, pilot["output_tokens"]))
+            + " tokens. Its legacy error category could mean invalid JSON or a schema mismatch. The raw answers were unavailable."
+        )
+    bad = [r for r in stats["failures"] if r["split"] == "test" and r["arm"] == "B4"]
+    if not bad:
+        return "No B4 failure example was recorded in the test slices. Precision is still limited by source count."
+    x = bad[0]
+    return f"B4 example {x['id']} ({x['stress']}) recorded {x['error']} on {x.get('field', 'the read')}. See the failure table for all cases."
+
+
 repo = "github.com/GauravSRC/lekhaguard-patram"
 url = "lekhaguard-patram.vercel.app/demo"
 ink = "142B3B"
@@ -42,10 +62,17 @@ def evidence():
         and r["attempted"]
     ]
     if not rows:
-        return "Not measured. The Patram source gate returned HTTP 403. No model inference or calibration has run. The workspace shows engineering fixtures only."
-    return "Target test, conditional on attempted cases. " + "  ".join(
-        f"{r['arm']}  {r['correct']}/{r['accept']} correct accepted, {r['attempted']}/{r['planned']} attempted."
-        for r in rows
+        return (
+            f"Patram loaded on one {pilot['device']} with NF4 and FP16. All {pilot['smoke_calls']} development smoke calls "
+            f"returned tokens. Zero passed structured validation. Benchmark attempts {pilot['benchmark_attempts']}/{pilot['planned']}. "
+            "Accuracy, coverage and comparative cost remain unmeasured."
+        )
+    parts = [f"{r['arm']} {r['correct']}/{r['accept']}" for r in rows]
+    return (
+        "Held-out invoices, correct / accepted. "
+        + "   ".join(parts)
+        + f". B4 attempted {rows[-1]['attempted']}/{rows[-1]['planned']}. B0 / B4 calls {rows[0]['calls']} / {rows[-1]['calls']}. "
+        "Zero accepted gives undefined accuracy."
     )
 
 
@@ -104,7 +131,7 @@ def brief():
     y = block(
         y,
         "A bounded second look",
-        "The planned reader is Patram 1.5. A shared policy checks the visible label, value format and contradictions. It ranks unresolved critical fields and requests an overlapping image band without revealing the first answer. One extra call per page is the default. Conflicting values go to review. A missing answer triggers abstention.",
+        "Patram 1.5 reads pixels. The policy checks printed roles, formats and conflicting candidates. One extra read can target unresolved fields, trimming blank margins when possible. Conflicts stay visible. A recovered value needs separate calibration support before automatic acceptance.",
     )
     imagebox(c, out / "screenshots/flagged.png", 48, y - 290, 499, 290)
     y = text(
@@ -122,11 +149,11 @@ def brief():
     )
     assert y > 34
     c.showPage()
-    begin(2, "How we will test the policy")
+    begin(2, "Evidence and limits")
     y = block(
         706,
         "The question",
-        "At a shared ceiling on extra calls, do contextual re-reads improve accepted accuracy at useful coverage? Compare one pass, checks only, uniform re-reading, adaptive bands and calibration. Share first reads and report realized cost. Agreement can repeat the same mistake.",
+        "At a shared ceiling on extra calls, do contextual re-reads improve accepted accuracy at useful coverage? Compare one pass, checks only, uniform re-reading, targeted rereading and calibration. Share first reads and report realized cost. Agreement can repeat the same mistake.",
     )
     c.setFillColor(color(pale))
     c.roundRect(48, y - 93, 499, 98, 8, fill=1, stroke=0)
@@ -145,12 +172,17 @@ def brief():
     y = block(
         y,
         "Failure modes and limits",
-        "A crop can miss the label, and an internally consistent invoice can still identify the wrong seller. Stress cases include erased totals, inconsistent pages, printed instructions and low contrast. No customer, handwriting or Hindi-document accuracy is established.",
+        failure()
+        + " No customer, handwriting or Hindi-document accuracy is established.",
     )
     y = block(
         y,
         "Next steps",
-        "Review the gated implementation, run a CUDA and crop smoke test on Kaggle, lock calibration, then authorize final testing. Validate the evaluated configuration on free hosting before accepting uploads. Invite bookkeepers to test the review task on synthetic bills.",
+        (
+            "Validate the selected policy on the serving hardware and test a new approved sample before opening live uploads."
+            if measured
+            else "Test constrained JSON on an invoice, an invoice crop and a receipt. If smoke passes, measure development and calibration before a single authorized test. Uploads remain disabled."
+        ),
     )
     y = text(48, y, "Workspace   " + url, 10, teal, True)
     text(
@@ -209,7 +241,7 @@ def pitch():
             "Check the label before copying the amount.",
             "LekhaGuard",
             "Review supplier bills with the printed page in view. Export a corrected record with its revision history.",
-            "workbench",
+            "recorded" if stats["recordings"] else "workbench",
         ),
         (
             "The user",
@@ -222,7 +254,7 @@ def pitch():
             "Method",
             "Spend a second read where it may help.",
             "One extra call per page",
-            "Check visible roles, formats and contradictions. Rank unresolved critical fields. Request a broad band without showing the first answer. Keep conflicting values visible.",
+            "Check the printed role and format. Ask about unresolved fields without showing the first answer. Trim blank margins when safe. Keep contradictory values visible.",
             None,
         ),
         (
@@ -241,16 +273,18 @@ def pitch():
         ),
         (
             "Evidence",
-            "Report risk alongside coverage.",
+            "Measure accepted errors and coverage."
+            if measured
+            else "Four reads failed structured validation.",
             "Results",
             evidence(),
             "evaluation",
         ),
         (
             "Next steps",
-            "From fixture to verified model evidence.",
-            "Open-weight feasibility",
-            "Review the pinned source. Run two pages and a crop on Kaggle. Lock policy before testing. Check private uploads with two users and invite bookkeepers to try the sample.",
+            "What remains to be verified",
+            "Release checks",
+            failure(),
             None,
         ),
     ]
@@ -268,7 +302,9 @@ def pitch():
         )
         write(48, 75, title, 32, ink, True, 895)
         write(48, 187, sub, 23, teal, True, 328)
-        write(48, 249, body, 16, muted, False, 315)
+        bottom = write(48, 249, body, 16, muted, False, 315)
+        if bottom > 490:
+            raise ValueError(f"Slide {i + 1} text overflow")
         if image:
             path = out / ("screenshots/" + image + ".png")
             a, b = ImageReader(str(path)).getSize()
@@ -285,7 +321,7 @@ def pitch():
             items = {
                 2: [
                     ("01", "Read page", "Patram 1.5 only"),
-                    ("02", "Check context", "Page bands preserve nearby labels"),
+                    ("02", "Check context", "Trim margins or keep the full page"),
                     ("03", "Decide", "Accept, review or abstain"),
                 ],
                 4: [
@@ -294,8 +330,20 @@ def pitch():
                     ("30", "Test sources", "Three held-out layouts"),
                 ],
                 6: [
-                    ("01", "Demo", "Engineering fixtures available"),
-                    ("02", "Kaggle", "Waiting for model access"),
+                    (
+                        "01",
+                        "Demo",
+                        "Recorded examples"
+                        if measured
+                        else "Labeled engineering fixtures",
+                    ),
+                    (
+                        "02",
+                        "Kaggle",
+                        "Locked evaluation imported"
+                        if measured
+                        else "Loader passed. Structured smoke failed.",
+                    ),
                     ("03", "Live uploads", "Disabled pending validation"),
                 ],
             }[i]

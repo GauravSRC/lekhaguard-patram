@@ -1,10 +1,162 @@
 {
-  "schema_version": 1,
-  "scope": "CPU preparation and engineering fixture verification only",
-  "tested_code": "d2879c57cd46adf02ad4c93715c34f670b0830af",
-  "ci": "https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51929633911",
-  "prepared": {"source_invoices":120,"paired_stress":120,"cord":180,"cord_with_supported_labels":176},
-  "provider": {"id":"bharatgenai/Patram1.5-7B","revision":"02bef1fe7f87ee19288aacca852a7314567e3d96","access":"GatedRepoError (403)","inference_attempts":0,"metrics":null},
-  "checks": {"python_passed":20,"web_postgres_passed":4,"desktop_fixture":true,"mobile_reduced_motion_fixture":true,"zero_attempt_replay_equal":true,"notebook_syntax_and_schema":true},
-  "unverified":["Kaggle GPU quota","model loader","CUDA","quantization","live reading","ZeroGPU","hosted Supabase","live result import"]
+  "schema_version": 2,
+  "built_utc": "2026-12-26T18:18:10.122136+00:00",
+  "scope": "Engineering review preview and real Kaggle diagnostics. No scored predictions.",
+  "tested_source_sha": "e0d7eb027a1251fa4f80e67ab5fab0180f1e3444",
+  "evaluated_code_sha": null,
+  "evaluated_run": null,
+  "diagnostic_code_sha": "d9a6e6726e9e335a2ee234d436b71baebe58d0d4",
+  "deployment_source_sha": "e0d7eb027a1251fa4f80e67ab5fab0180f1e3444",
+  "implementation_sha": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+  "implementation_ci": "https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51986669909",
+  "deployment_ci": "https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51987783169",
+  "kaggle_diagnostic": {
+    "run": "260742da7a2f9c797158839afc5ba4cc3212f1c4522d3dcef5ef2033681f7ac0",
+    "source_sha": "d9a6e6726e9e335a2ee234d436b71baebe58d0d4",
+    "archive_sha256": "0ede7bcf451b33ee17147a05ad1d771e36d464ab558291af575c81bdfb15be18",
+    "precision": "nf4_fp16",
+    "device": "Tesla T4",
+    "peak_bytes": 7109345280,
+    "planned": 420,
+    "pages": 432,
+    "benchmark_attempts": 0,
+    "smoke_calls": 4,
+    "smoke_errors": [
+      "malformed_json",
+      "malformed_json",
+      "malformed_json",
+      "malformed_json"
+    ],
+    "output_tokens": [
+      65,
+      36,
+      65,
+      36
+    ],
+    "load_ms": 48890
+  },
+  "website": {
+    "url": "https://lekhaguard-patram.vercel.app/demo",
+    "evaluation": "https://lekhaguard-patram.vercel.app/evaluation",
+    "deployment": "dpl_DEsPfUB6UbUF6HQZXGe1QaJn6fih",
+    "provider": "Vercel Hobby",
+    "modes": [
+      "engineering fixtures",
+      "historical smoke diagnostic"
+    ]
+  },
+  "model_access": "granted",
+  "legacy_adapter_load": "verified",
+  "revised_gpu_smoke": "unverified",
+  "locked_evaluation": "not_run",
+  "live_deployment": {
+    "status": "unavailable",
+    "url": null,
+    "reason": "No verified evaluation lock or hosted smoke",
+    "embedded_uploads": false
+  },
+  "commands": [
+    {
+      "command": "python -m pytest -q",
+      "result": "31 passed"
+    },
+    {
+      "command": "python scripts/contracts.py and git diff --exit-code -- packages/contracts",
+      "result": "matched"
+    },
+    {
+      "command": "python scripts/export_notebook.py --ref 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+      "result": "exported and validated, 13 code cells"
+    },
+    {
+      "command": "python scripts/inspect_run.py PATH_TO_SUPPLIED_ZIP",
+      "result": "preflight and prepare completed, smoke blocked, 0/420 attempted"
+    },
+    {
+      "command": "python scripts/evaluate.py --mode replay --run-dir TRUSTED_FOLDER",
+      "result": "original diagnostic commit reproduced metrics, no predictions"
+    },
+    {
+      "command": "npm run check, npm run lint, npm test, npm run build in apps/web",
+      "result": "passed including five web and local Postgres tests"
+    },
+    {
+      "command": "python scripts/browser.py --base https://lekhaguard-patram.vercel.app",
+      "result": "desktop and mobile passed on rerun. One earlier mobile hydration timeout"
+    },
+    {
+      "command": "python scripts/submission.py",
+      "result": "2-page PDF and 7-slide PDF/pptx. PDF visuals inspected, editable geometry checked"
+    },
+    {
+      "command": "uv pip compile spaces/patram/requirements.txt --python-version 3.12 --python-platform x86_64-unknown-linux-gnu",
+      "result": "resolved only"
+    }
+  ],
+  "preview": {
+    "file": "review-preview.mp4",
+    "seconds": 59.28,
+    "source": "Production engineering fixtures",
+    "audio": false,
+    "final": false
+  },
+  "artifact_files": {
+    "writeup.pdf": {
+      "bytes": 151108,
+      "sha256": "1e76d0f1fb1d22ba0273dbe2d980ada71673a44e754c8e7685fa511e17f3501b"
+    },
+    "pitch.pdf": {
+      "bytes": 807839,
+      "sha256": "c8c26ca5c91eaa4dad47cf677759eb8d2f40df7a8bfeceda3b76f32c170a2ff0"
+    },
+    "pitch.pptx": {
+      "bytes": 678548,
+      "sha256": "bfda6dcd938521a855157882330812e425d26e856b6e1455e5a1c3c10ac44713"
+    },
+    "review-preview.mp4": {
+      "bytes": 2633343,
+      "sha256": "4eb935775d1f6056add7746d77e7dea77249804711615ecf32c3aa409a97bd65"
+    },
+    "screenshots/evaluation.png": {
+      "bytes": 130709,
+      "sha256": "f25efd1bd5b976cab513c1453495cecf97162957b2a074fb74cf79323c3094c8"
+    },
+    "screenshots/export.png": {
+      "bytes": 240051,
+      "sha256": "8fd53777eb4176076b34d26f9dfcccac97943adae865124391f30000e1a91f90"
+    },
+    "screenshots/flagged.png": {
+      "bytes": 149855,
+      "sha256": "41e101199a8f65eacc978aab61b4e2b6c95d6e95926a69af9645c441d94ace21"
+    },
+    "screenshots/mobile.png": {
+      "bytes": 111335,
+      "sha256": "a422f3c6118d973fda0c935b2a80e29bd3a01338057e060c169e717dcde17ae9"
+    },
+    "screenshots/workbench.png": {
+      "bytes": 144848,
+      "sha256": "ca6b70e4e53f0cbd03bda23a314e21bac4c4837918034d65de1babd3cb4f528f"
+    }
+  },
+  "exported_notebook": {
+    "bytes": 49666,
+    "sha256": "a6f98a716b91fe6bbc85c3734c3bc98d5869443e3f8f3807397eb9b108429d00"
+  },
+  "unverified": [
+    "GPU extraction with pairs-2",
+    "benchmarks and calibration",
+    "live ZeroGPU",
+    "hosted private isolation and physical retention",
+    "final video and submission"
+  ],
+  "bundles": {
+    "lekhaguard-source.zip": {
+      "bytes": 321119,
+      "sha256": "ef95bfdb9f1f75a1b89f07c7cc1d6108f108f84c745864e0b61ede69ad83bb24"
+    },
+    "lekhaguard-evidence.zip": {
+      "bytes": 918751,
+      "sha256": "8932100e61c1e8c9b07e176de7838487d895f45c76e5094387a0c31328613d24"
+    }
+  }
 }

@@ -1,3 +1,5 @@
+import json
+from hashlib import sha256
 import subprocess
 import zipfile
 
@@ -32,7 +34,13 @@ def pack(name, files):
                 raise ValueError(rel)
             if p.suffix in (".bin", ".pt", ".safetensors", ".zip", ".pem", ".key"):
                 raise ValueError(rel)
-            z.write(p, rel)
+            if rel == "submission/checks.json":
+                # Whole-archive hashes are written to the sidecar after closing both ZIPs.
+                checks = json.loads(p.read_bytes())
+                checks.pop("bundles", None)
+                z.writestr(rel, json.dumps(checks, indent=2))
+            else:
+                z.write(p, rel)
     assert dest.stat().st_size < 50_000_000
     with zipfile.ZipFile(dest) as z:
         assert z.testzip() is None
@@ -59,6 +67,15 @@ if __name__ == "__main__":
                     "docs/",
                     "apps/web/public/evidence/",
                     "apps/web/app/generated/reports.json",
+                    "apps/web/app/generated/preflight.json",
+                    "apps/web/public/sample-invoice.png",
+                    "scripts/evaluate.py",
+                    "scripts/inspect_run.py",
+                    "scripts/import_kaggle_results.py",
+                    "python/lekhaguard/",
+                    "requirements/kaggle.txt",
+                    "pyproject.toml",
+                    "MANUAL_STEPS.md",
                     "PROJECT_STATUS.md",
                     "submission/demo_script.md",
                     "submission/feedback.md",
@@ -67,3 +84,14 @@ if __name__ == "__main__":
             )
         ],
     )
+
+    sidecar = ROOT / "submission/checks.json"
+    checks = json.loads(sidecar.read_bytes())
+    checks["bundles"] = {
+        p.name: dict(bytes=p.stat().st_size, sha256=sha256(p.read_bytes()).hexdigest())
+        for p in (
+            ROOT / "submission/lekhaguard-source.zip",
+            ROOT / "submission/lekhaguard-evidence.zip",
+        )
+    }
+    sidecar.write_text(json.dumps(checks, indent=2) + "\n", encoding="utf8")

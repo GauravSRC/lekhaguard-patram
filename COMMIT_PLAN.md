@@ -1,11 +1,14 @@
 # Commit budget
 
-Branch main started empty. Hard maximum 19 reachable commits, including any initialization. Initial implementation target at most 15. Keep four slots available for genuine model evidence, deployment corrections and final submission.
+The submitted main branch has a hard maximum of 19 reachable commits. Before every commit and push count with `git rev-list HEAD --count` and inspect origin, account, upstream, branch and changed paths. Never rewrite published history or manufacture commits.
 
-| Position | Work |
+| Sequence | Scope |
 | --- | --- |
-| 1 · fa7e13c | Shared policy, benchmark preparation, dispatcher, notebook, web workspace, migration and checks |
-| 2 · d2879c5 | Revision isolation, optional absence, frozen journals, evidence validation, packaging and deployment verification |
-| 3 | Pin notebook to the tested code and add public documentation and fixture submission assets |
+| 1–3 | Initial application, benchmark, deterministic checks and fixture materials |
+| 4 | Reviewed Patram adapter at d9a6e67, used for the first diagnostic |
+| 5–6 | Original Kaggle pin and isolated checkout recovery |
+| 7 | Frozen v2 inference and evaluation code at 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c |
+| 8 | Website diagnostics, browser checks and native reader packaging |
+| 9 | Handoff, verified preview and reproduction assets |
 
-At three commits, 16 remain under the cap and 12 before the initial target ceiling. These are ceilings. Do not manufacture commits. Before each commit or push run git rev-list HEAD --count, inspect origin, account, upstream and staged paths. Avoid merges, resets, history edits, force pushes and unrelated project changes.
+Preserve the experiment pin through later UI and documentation releases. Reserve capacity for real result integration, any required diagnostic fixes, verified free serving and final submission materials.
