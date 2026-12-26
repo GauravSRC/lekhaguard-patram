@@ -11,6 +11,10 @@ from playwright.sync_api import expect, sync_playwright
 def run(base, record=False):
     root = Path("submission/screenshots")
     root.mkdir(exist_ok=True, parents=True)
+    evidence = json.loads(
+        Path("apps/web/app/generated/reports.json").read_text(encoding="utf8")
+    )
+    recordings = len(evidence["recordings"])
     size = dict(width=1440, height=1000)
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -50,9 +54,14 @@ def run(base, record=False):
 
             def inbox(index):
                 click("Inbox")
-                page.locator(".option").nth(index).click()
+                page.locator(".option").nth(index + recordings).click()
                 wait()
 
+            if recordings:
+                expect(page.locator(".fixture")).to_contain_text("Recorded Patram")
+                wait()
+                shot("recorded")
+                inbox(0)
             assert page.locator(".paper").bounding_box()["width"] > 250
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             if mobile and record:
@@ -98,13 +107,28 @@ def run(base, record=False):
             wait()
             click("Upload")
             expect(page.locator("dialog")).to_contain_text("unavailable")
+            with page.expect_download() as sample:
+                page.get_by_role("link", name="Download a fictional invoice").click()
+            assert (
+                sample.value.path().read_bytes()
+                == Path("apps/web/public/sample-invoice.png").read_bytes()
+            )
             wait()
             page.keyboard.press("Escape")
             page.get_by_role("link", name="Evaluation").click()
             expect(
                 page.get_by_role("heading", name="Evaluation", exact=True)
             ).to_be_visible()
-            expect(page.locator(".comparison")).to_contain_text("Not measured")
+            if evidence["manifest"]:
+                expect(page.locator(".run-note").first).to_contain_text(
+                    evidence["manifest"]["repo_ref"][:10]
+                )
+            else:
+                expect(page.locator(".comparison")).to_contain_text("Not measured")
+                expect(page.locator(".run-note")).to_contain_text(
+                    "structured reading blocked"
+                )
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             wait()
             shot("evaluation")
             wait()
@@ -135,7 +159,7 @@ def run(base, record=False):
                         "19",
                         "-movflags",
                         "+faststart",
-                        "submission/fixture-walkthrough.mp4",
+                        "submission/review-preview.mp4",
                     ],
                     check=True,
                 )

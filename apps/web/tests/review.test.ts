@@ -26,7 +26,15 @@ test("approval invalidated and original unchanged after editing", () => {
   assert.equal(pennies("0.00"), 0n);
 });
 test("CSV quotes formula-like and multiline fields", () => {
-  for (const s of [" =1+2", "@risk", "-3", "\tdata", "+1"])
+  for (const s of [
+    " =1+2",
+    "@risk",
+    "-3",
+    "\tdata",
+    "+1",
+    "\u200b=payload",
+    "\uFEFF@input",
+  ])
     assert.ok(csvCell(s).startsWith("\"'"));
   assert.equal(csvCell('a,"b"\n'), '"a,""b""\n"');
 });

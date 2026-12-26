@@ -5,6 +5,7 @@ import {
   ChartNoAxesCombined,
   BookOpen,
 } from "lucide-react";
+import preflight from "./generated/preflight.json";
 import raw from "./generated/reports.json";
 import type { T } from "./upload";
 type Row = {
@@ -27,6 +28,17 @@ type Row = {
   model_ms: number;
   calls: number;
   risk: number | null;
+  tokens: number;
+  pixels: number;
+  attempted_fields: number;
+  auto_docs: number;
+  auto_correct: number;
+  accepted_sources: number;
+  upper_error95_by_source: number | null;
+  ci95: [number, number] | null;
+  business_accuracy: number | null;
+  critical_accuracy: number | null;
+  extraction_accuracy: number | null;
 };
 const data = raw as unknown as {
   slices: Row[];
@@ -39,14 +51,21 @@ const data = raw as unknown as {
     stress: string;
     field?: string;
   }[];
-  manifest: { test: string; precision: string } | null;
+  manifest: {
+    test: string;
+    precision: string;
+    repo_ref: string;
+    physical_calls: number;
+    experiment_fingerprint: string;
+    fresh_ms: number[];
+  } | null;
 };
 const names = [
   "Single pass",
-  "Rules",
+  "Checks",
   "Uniform re-read",
-  "Adaptive bands",
-  "Calibrated bands",
+  "Adaptive reread",
+  "Adaptive + calibration",
 ];
 export default function Evaluation({ t }: { t: T }) {
   const [domain, pick] = useState("invoice"),
@@ -60,7 +79,7 @@ export default function Evaluation({ t }: { t: T }) {
   const un = t("Not measured", "मापा नहीं गया");
   const pc = (x: number | null | undefined) =>
     x == null ? un : (100 * x).toFixed(1) + "%";
-  const run = rows.find((x) => x.slice === "all" && x.arm === "B3");
+  const run = rows.find((x) => x.slice === "all" && x.arm === "B4");
   const failures = data.failures.filter(match);
   const repo = "https://github.com/GauravSRC/lekhaguard-patram/blob/main/";
   return (
@@ -78,6 +97,49 @@ export default function Evaluation({ t }: { t: T }) {
           <ArrowUpRight />
         </a>
       </div>
+      {!data.manifest ? (
+        <aside className="run-note">
+          <div>
+            <strong>
+              {t(
+                "Kaggle diagnostic · structured reading blocked",
+                "Kaggle जाँच · संरचित पठन रुका",
+              )}
+            </strong>
+            <p>
+              {t(
+                "Patram loaded on one Tesla T4. Both pages and both crops returned tokens, but none passed JSON validation. No benchmark cases were attempted.",
+                "Patram एक Tesla T4 पर लोड हुआ। दो पृष्ठ और दो हिस्सों से टोकन मिले। कोई उत्तर JSON जाँच में सफल नहीं हुआ। मूल्यांकन शुरू नहीं हुआ।",
+              )}
+            </p>
+          </div>
+          <a href={repo + "apps/web/app/generated/preflight.json"}>
+            {t("Run log", "जाँच विवरण")} · {preflight.source_sha.slice(0, 7)}{" "}
+            <ArrowUpRight />
+          </a>
+        </aside>
+      ) : (
+        <aside className="run-note">
+          <div>
+            <strong>
+              {t("Recorded evaluation", "रिकॉर्ड किया गया मूल्यांकन")} ·{" "}
+              {data.manifest.test} · {data.manifest.repo_ref.slice(0, 10)}
+            </strong>
+            <p>
+              {data.manifest.physical_calls}{" "}
+              {t(
+                "physical calls across the benchmark. Times below include shared reads. Thresholds apply on the test split.",
+                "कुल मॉडल कॉल। नीचे समय में साझा पठन शामिल हैं। सीमाएँ परीक्षण पर लागू हैं।",
+              )}
+            </p>
+          </div>
+          <a
+            href={"/evidence/" + data.manifest.experiment_fingerprint + ".json"}
+          >
+            {t("Full results", "पूर्ण परिणाम")} <ArrowUpRight />
+          </a>
+        </aside>
+      )}
       <div className="line choose">
         <div className="switch">
           {["invoice", "receipt"].map((d) => (
@@ -112,6 +174,53 @@ export default function Evaluation({ t }: { t: T }) {
           </div>
         ))}
       </div>
+      {run?.attempted ? (
+        <details className="run-note breakdown">
+          <summary>
+            {t(
+              "B4 · Field and document results",
+              "B4 · फ़ील्ड और दस्तावेज़ के परिणाम",
+            )}
+          </summary>
+          <p>
+            {t("Correct automatic documents", "सही स्वचालित दस्तावेज़")}{" "}
+            {run.auto_correct}/{run.auto_docs} ·{" "}
+            {t("Required fields together", "सभी आवश्यक फ़ील्ड")}{" "}
+            {pc(run.critical_accuracy)} · {t("Business checks", "गणना जाँच")}{" "}
+            {pc(run.business_accuracy)}
+          </p>
+          <p>
+            {run.accepted_sources}{" "}
+            {t("accepted source groups", "स्वीकृत स्रोत समूह")} · {run.tokens}{" "}
+            {t("tokens", "टोकन")} · {run.pixels.toLocaleString("en-US")}{" "}
+            {t("pixels", "पिक्सेल")}
+          </p>
+          {run.ci95 && (
+            <p>
+              {t("Source bootstrap interval", "स्रोत बूटस्ट्रैप अंतराल")} 95% ·{" "}
+              {run.ci95.map(pc).join(" – ")}
+            </p>
+          )}
+          {run.upper_error95_by_source != null && (
+            <p>
+              {t(
+                "One-sided 95% source error upper bound",
+                "स्रोत त्रुटि की 95% ऊपरी सीमा",
+              )}{" "}
+              · {pc(run.upper_error95_by_source)}
+            </p>
+          )}
+          {rows
+            .filter((r) => r.arm === "B4" && r.slice.startsWith("field/"))
+            .map((r) => (
+              <p key={r.slice}>
+                {r.slice.slice(6)} · {r.correct}/{r.accept}{" "}
+                {t("correct among accepted", "सही स्वीकृत")} ·{" "}
+                {r.attempted_fields} {t("scored opportunities", "जाँचे गए फ़ील्ड")}
+              </p>
+            ))}
+        </details>
+      ) : null}
       <div className="card comparison">
         <div className="bar">
           <h2>{t("Policy comparison", "नीति तुलना")}</h2>
@@ -130,7 +239,7 @@ export default function Evaluation({ t }: { t: T }) {
                   "Coverage",
                   "Review / abstain",
                   "Calls",
-                  "Model time",
+                  "Read time",
                 ].map((c, i) => (
                   <th key={c}>
                     {t(
@@ -173,7 +282,7 @@ export default function Evaluation({ t }: { t: T }) {
         </div>
         <p>
           {t(
-            "Coverage is conditional on attempted cases. All fixtures and human edits are excluded. First passes are shared. Model time excludes queue and load time.",
+            "Coverage is conditional on attempted cases. All fixtures and human edits are excluded. First passes are shared. Read time includes processing and excludes queue and model load. Only test results use frozen thresholds.",
             "कवरेज प्रयास किए मामलों पर आधारित है। नमूने और मानव बदलाव बाहर हैं। पहला पठन साझा है।",
           )}
         </p>
@@ -206,7 +315,7 @@ export default function Evaluation({ t }: { t: T }) {
                 <div className="scroll">
                   {rows
                     .filter(
-                      (r) => r.arm === "B3" && r.slice.startsWith("stress/"),
+                      (r) => r.arm === "B4" && r.slice.startsWith("stress/"),
                     )
                     .map((r) => (
                       <p key={r.slice}>
@@ -227,7 +336,7 @@ export default function Evaluation({ t }: { t: T }) {
                   src={"/evidence/" + domain + "-" + split + ".png"}
                 />
                 <p>
-                  B3 · {t("Accepted / planned", "स्वीकार / योजना")}{" "}
+                  B4 · {t("Accepted / planned", "स्वीकार / योजना")}{" "}
                   {pc(run.planned_coverage)}
                 </p>
               </>
@@ -237,10 +346,15 @@ export default function Evaluation({ t }: { t: T }) {
       </div>
       <footer>
         <span>
-          {t(
-            "Target pilot · 30 independent test sources · 3 unseen layouts",
-            "30 स्वतंत्र परीक्षण स्रोत · 3 नए लेआउट",
-          )}
+          {domain === "receipt"
+            ? t(
+                "CORD v2 · Indonesian receipts · annotated amounts only",
+                "CORD v2 · इंडोनेशियाई रसीदें",
+              )
+            : t(
+                "Target pilot · 30 independent test sources · 3 unseen layouts",
+                "30 स्वतंत्र परीक्षण स्रोत · 3 नए लेआउट",
+              )}
         </span>
         <a
           href={

@@ -13,3 +13,24 @@ test("optional absence stays null, required fields must be resolved", () => {
     revise(record, machine.fields[7], "", "missing", false, true),
   );
 });
+
+test("only a clean optional absence can pass without manual approval", () => {
+  const machine = fixtures[1].result;
+  const record = { machine, history: [], approved: null };
+  const absent = {
+    ...machine.fields[6],
+    raw: null,
+    normalized: null,
+    status: "abstain" as const,
+    reasons: ["optional_absence"],
+  };
+  assert.equal(pending(record, absent), false);
+  assert.equal(pending(record, { ...absent, key: "total" }), true);
+  assert.equal(
+    pending(record, {
+      ...absent,
+      reasons: ["optional_absence", "provider_failure"],
+    }),
+    true,
+  );
+});

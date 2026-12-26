@@ -110,7 +110,15 @@ export function value(r: RecordState, f: FieldResult) {
 }
 export const pending = (r: RecordState, f: FieldResult) => {
   const h = last(r, f.key);
-  return h ? h.action === "defer" : f.status !== "accept";
+  if (h) return h.action === "defer";
+  if (
+    !r.machine.required.includes(f.key) &&
+    f.raw === null &&
+    f.reasons.length === 1 &&
+    f.reasons[0] === "optional_absence"
+  )
+    return false;
+  return f.status !== "accept";
 };
 export function revise(
   r: RecordState,
@@ -183,7 +191,11 @@ export function csvCell(s: string | null) {
   const str = s ?? "";
   return (
     '"' +
-    (/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(str) ? "'" : "") +
+    (/^[\s\u0000-\u001f\u200b-\u200f\u2060\ufeff]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(
+      str,
+    )
+      ? "'"
+      : "") +
     str.replaceAll('"', '""') +
     '"'
   );

@@ -97,6 +97,20 @@ function Modal({
 }
 function reason(f: FieldResult, t: T) {
   const items: Record<string, string> = {
+    recovered_on_repeat: t(
+      "Only the reread supplied a usable value.",
+      "सही प्रारूप वाला मान दोबारा पढ़ने पर मिला।",
+    ),
+    optional_absence: t("Optional field left blank.", "वैकल्पिक फ़ील्ड खाली है।"),
+    missing_on_repeat: t(
+      "The reread did not confirm the first value.",
+      "दूसरे पठन से पहले मान की पुष्टि नहीं हुई।",
+    ),
+    insufficient_calibration_evidence: t(
+      "Too few reliable examples for automatic acceptance.",
+      "स्वचालित स्वीकृति के लिए पर्याप्त उदाहरण नहीं।",
+    ),
+    threshold: t("This value needs manual verification.", "इस मान को स्वयं जाँचें।"),
     ambiguous_label: t(
       "The printed label may refer to a different field.",
       "लेबल किसी अन्य फ़ील्ड का हो सकता है।",
@@ -107,8 +121,8 @@ function reason(f: FieldResult, t: T) {
       "मान पठनीय नहीं। स्पष्ट पृष्ठ माँगें।",
     ),
     contradictory_values: t(
-      "Two different amounts appear in the source.",
-      "स्रोत में दो अलग राशियाँ हैं।",
+      "The readings disagree. Check the source.",
+      "दोनों पठन अलग हैं। स्रोत जाँचें।",
     ),
     wrong_document: t("Unexpected document type.", "गलत दस्तावेज़।"),
     invalid_format: t("Check the printed format.", "प्रारूप जाँचें।"),
@@ -133,7 +147,7 @@ export default function Workspace({
     [page, go] = useState(1),
     [crop, region] = useState(false);
   const [modal, open] = useState<Dialog | null>(null),
-    [note, toast] = useState(""),
+    [notes, queue] = useState<string[]>([]),
     [saved, save] = useState(false),
     [format, as] = useState<"csv" | "json">("csv");
   const [draft, change] = useState(""),
@@ -143,6 +157,8 @@ export default function Workspace({
   const preview = useRef<HTMLDivElement>(null);
   const all = record.machine.fields;
   const f = all.find((v) => v.key === active) ?? all[0];
+  const toast = (message: string) =>
+    queue((current) => [...current.slice(-2), message]);
   const currency = all.find((v) => v.key === "currency");
   const fmt = (row: FieldResult) =>
     display(
@@ -226,11 +242,11 @@ export default function Workspace({
     }
   }, [record, saved, origin, example.id]);
   useEffect(() => {
-    if (note) {
-      const timer = setTimeout(() => toast(""), 3200);
+    if (notes.length) {
+      const timer = setTimeout(() => queue((items) => items.slice(1)), 3200);
       return () => clearTimeout(timer);
     }
-  }, [note]);
+  }, [notes]);
   function pick(v: FieldResult) {
     select(v.key);
     go(v.page);
@@ -268,7 +284,7 @@ export default function Workspace({
     toast(
       defer
         ? t("Deferred for another look", "बाद के लिए रखा")
-        : t("Review saved", "समीक्षा सहेजी गई"),
+        : t("Review updated", "समीक्षा बदली गई"),
     );
   }
   function download() {
@@ -397,7 +413,7 @@ export default function Workspace({
               </div>
               <div className="actions">
                 <button className="quiet" onClick={() => open("history")}>
-                  <Clock3 />
+                  {saved && modal !== "edit" ? <CircleCheck /> : <Clock3 />}
                   {modal === "edit"
                     ? t("Unsaved", "सहेजा नहीं")
                     : saved
@@ -467,7 +483,16 @@ export default function Workspace({
                       <img
                         src={example.images?.[page - 1]}
                         alt={t("Rendered page", "पृष्ठ")}
+                        className="loading-page"
+                        onError={(e) => {
+                          e.currentTarget.className = "";
+                          e.currentTarget.alt = t(
+                            "Page unavailable. Reopen the source.",
+                            "पृष्ठ उपलब्ध नहीं है।",
+                          );
+                        }}
                         onLoad={(e) => {
+                          e.currentTarget.className = "";
                           const im = e.currentTarget;
                           if (crop && f.crop) {
                             const [x, y, x2, y2] = f.crop;
@@ -633,7 +658,7 @@ export default function Workspace({
                         {f.crop
                           ? crop
                             ? t("Show page", "पृष्ठ")
-                            : t("View read band", "क्षेत्र देखें")
+                            : t("View read area", "क्षेत्र देखें")
                           : t("View details", "विवरण देखें")}
                         <ChevronRight />
                       </button>
@@ -868,7 +893,20 @@ export default function Workspace({
                 </p>
                 {!fixture && (
                   <small>
-                    {f.reads} {t("reads", "पठन")} · {f.crop?.join(", ")}
+                    {f.reads} {t("reads", "पठन")} ·{" "}
+                    {t("Risk rank", "जोखिम क्रम")} {f.risk}
+                    {record.machine.reads.map((r, i) =>
+                      r.targets.includes(f.key) ? (
+                        <span className="read-detail" key={i}>
+                          {i === f.primary_read
+                            ? t("Chosen source", "चुना हुआ स्रोत")
+                            : t("Other observation", "अन्य पठन")}{" "}
+                          · {t("Page", "पृष्ठ")} {r.page} ·{" "}
+                          {r.region?.replaceAll("_", " ")} {r.crop?.join(", ")}{" "}
+                          · {r.answer?.fields[f.key]?.value ?? r.error ?? "—"}
+                        </span>
+                      ) : null,
+                    )}
                   </small>
                 )}
                 <p>
@@ -928,6 +966,20 @@ export default function Workspace({
                 </p>
                 <p>
                   {synthetic} · {record.machine.provenance.run_id}
+                  {!fixture && (
+                    <span className="read-detail">
+                      {[
+                        record.machine.provenance.arm,
+                        record.machine.provenance.precision,
+                        record.machine.provenance.policy_version,
+                        record.machine.provenance.prompt_version,
+                      ].join(" · ")}
+                      <br />
+                      Git · {record.machine.provenance.code_revision}
+                      <br />
+                      Patram · {record.machine.provenance.model_revision}
+                    </span>
+                  )}
                 </p>
                 <a
                   href="https://github.com/GauravSRC/lekhaguard-patram"
@@ -956,15 +1008,23 @@ export default function Workspace({
             )}
           </Modal>
         )}
-        {note && (
+        {notes.length > 0 && (
           <motion.div
             className="toast"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             role="status"
           >
-            <Check />
-            {note}
+            {notes.map((msg, i) => (
+              <div className="line" key={i}>
+                {msg.includes("failed") || msg.includes("विफल") ? (
+                  <TriangleAlert />
+                ) : (
+                  <Check />
+                )}
+                {msg}
+              </div>
+            ))}
           </motion.div>
         )}
       </div>

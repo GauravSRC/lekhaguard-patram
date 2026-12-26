@@ -47,7 +47,7 @@ export function Upload({
   useEffect(() => () => abort.current?.abort(), []);
   const busy = ["signing", "uploading", "queued", "running"].includes(state);
   async function submit(file: File) {
-    if (busy || !permitted || !ready) return;
+    if (busy || id || !permitted || !ready) return;
     if (
       file.size > 10000000 ||
       !file.size ||
@@ -97,6 +97,7 @@ export function Upload({
         contentType: file.type,
       });
       if (upload.error) throw Error();
+      if (controller.signal.aborted) return;
       set("queued");
       const submitted = await fetch(endpoint + "/gradio_api/call/process", {
         method: "POST",
@@ -127,7 +128,7 @@ export function Upload({
           result.input_sha256 !== digest ||
           result.provenance.origin !== "live" ||
           data.pages < 1 ||
-          data.pages > 5
+          data.pages > 1
         )
           throw Error();
         const images = await Promise.all(
@@ -152,7 +153,7 @@ export function Upload({
       }
       set("unavailable");
     } catch {
-      set("failed");
+      if (!controller.signal.aborted) set("failed");
     }
   }
   const messages: Record<string, string> = {
@@ -228,7 +229,7 @@ export function Upload({
           </label>
           <small>
             PDF / JPG / PNG · 10 MB ·{" "}
-            {t("5 pages · 24 h retention", "5 पृष्ठ · 24 घंटे")}
+            {t("1 page · 24 h retention", "1 पृष्ठ · 24 घंटे")}
           </small>
           <div role="status">
             {busy && <LoaderCircle className="animate-spin" />}
@@ -255,6 +256,17 @@ export function Upload({
             </button>
           )}
         </>
+      )}
+      <a href="/sample-invoice.png" className="btn" download>
+        {t("Download a fictional invoice", "काल्पनिक बिल डाउनलोड करें")}
+      </a>
+      {native && (
+        <p>
+          {t(
+            "The separate Space processes new files. Workspace examples remain recorded or illustrative.",
+            "नयी फ़ाइलें अलग Space में पढ़ी जाती हैं। यहाँ केवल रिकॉर्ड और नमूने हैं।",
+          )}
+        </p>
       )}
       {native && (
         <a className="btn" href={native}>

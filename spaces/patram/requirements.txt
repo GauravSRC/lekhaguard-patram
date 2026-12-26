@@ -1,7 +1,7 @@
 spaces==0.53.0
 gradio==6.17.3
-torch==2.10.0
-torchvision==0.25.0
+torch==2.11.0
+torchvision==0.26.0
 transformers==4.57.6
 huggingface-hub==0.36.2
 bitsandbytes==0.51.0
