@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "scope": "CPU preparation and engineering fixture verification only",
+  "tested_code": "d2879c57cd46adf02ad4c93715c34f670b0830af",
+  "ci": "https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51929633911",
+  "prepared": {"source_invoices":120,"paired_stress":120,"cord":180,"cord_with_supported_labels":176},
+  "provider": {"id":"bharatgenai/Patram1.5-7B","revision":"02bef1fe7f87ee19288aacca852a7314567e3d96","access":"GatedRepoError (403)","inference_attempts":0,"metrics":null},
+  "checks": {"python_passed":20,"web_postgres_passed":4,"desktop_fixture":true,"mobile_reduced_motion_fixture":true,"zero_attempt_replay_equal":true,"notebook_syntax_and_schema":true},
+  "unverified":["Kaggle GPU quota","model loader","CUDA","quantization","live reading","ZeroGPU","hosted Supabase","live result import"]
+}
