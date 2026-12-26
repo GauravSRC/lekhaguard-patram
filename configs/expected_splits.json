@@ -1,0 +1,7922 @@
+[
+  {
+    "id": "9a4a84a9f63a278272438e20",
+    "source": "s000",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "63781019bb603bf2341c05ceeb7df68f74b87ff0aacc0e2eb407ae1e86f1a872"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-301",
+      "date": "2026-01-01",
+      "currency": "INR",
+      "subtotal": "9521.00",
+      "discount": "100.00",
+      "tax": "471.05",
+      "total": "9892.05"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "f806a18c7197cf4147e5cbbc",
+    "source": "s000",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "5970304ce7ba33825dd96a42fedc0a9b1564d607edea542673b462e1d82c7fdb"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-301",
+      "date": "2026-01-01",
+      "currency": "INR",
+      "subtotal": "9521.00",
+      "discount": "100.00",
+      "tax": "471.05",
+      "total": "9892.05"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "5804acb1904c6cadd4e03082",
+    "source": "s001",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "275d3db96accf044cdf82ea9c4e9fb850325b1eab800d80b459045c169e60550"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-302",
+      "date": "2026-01-02",
+      "currency": "INR",
+      "subtotal": "6294.00",
+      "discount": "25.00",
+      "tax": "313.45",
+      "total": "6582.45"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "cb7c983e3c893f6b8a4f755c",
+    "source": "s001",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "275d3db96accf044cdf82ea9c4e9fb850325b1eab800d80b459045c169e60550",
+      "1ad905f9e1e26b40f501034131a6a77e035dbf2482e24da79f00a481f4f27fed"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-302",
+      "date": "2026-01-02",
+      "currency": "INR",
+      "subtotal": "6294.00",
+      "discount": "25.00",
+      "tax": "313.45",
+      "total": null
+    },
+    "layout": 0,
+    "business": "unknown"
+  },
+  {
+    "id": "215884e6ef6241a3bb138d0b",
+    "source": "s002",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "9e8662997b55e385dd1c7817af9922b8aceb0854f84b87482f2e52cfbe1e9120"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-303",
+      "date": "2026-01-03",
+      "currency": "INR",
+      "subtotal": "15785.00",
+      "discount": "25.00",
+      "tax": "788.00",
+      "total": "16548.00"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "7edaea7982fc032fed783152",
+    "source": "s002",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "323184e53230f7bb9b2cf74a6b888c6b43b6f345cb50ab83bb11ad8a094cf1a5"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-303",
+      "date": "2026-01-03",
+      "currency": "INR",
+      "subtotal": "15785.00",
+      "discount": "25.00",
+      "tax": "788.00",
+      "total": "16848.00"
+    },
+    "layout": 0,
+    "business": "fail"
+  },
+  {
+    "id": "e5b712d94c9217fae7b23cfe",
+    "source": "s003",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "d724406a950e46c842eeb3360a4b74438b59c13c12f0ce7efccce4e29806ab70"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-304",
+      "date": "2026-01-04",
+      "currency": "INR",
+      "subtotal": "10139.00",
+      "discount": "100.00",
+      "tax": "501.95",
+      "total": "10540.95"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "b58c92b653fd1a0bba984f3c",
+    "source": "s003",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "1b62c1d4fe22019f74679547bd11752f15258b539217bae622aabf8ec976a014"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-304",
+      "date": "2026-01-04",
+      "currency": "INR",
+      "subtotal": "10139.00",
+      "discount": "100.00",
+      "tax": "501.95",
+      "total": "10540.95"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "7a59079b538be263dcd16cc3",
+    "source": "s004",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "6250b8bca10f0cf6fe9ea95763570d028a2831badef46110c2f815253724fe78"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-305",
+      "date": "2026-01-05",
+      "currency": "INR",
+      "subtotal": "16300.00",
+      "discount": "0.00",
+      "tax": "815.00",
+      "total": "17115.00"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "1c9100cedf0ac65cac960048",
+    "source": "s004",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "1c94ffeef8e472d8f72bf656adb9988caabf166b757bbb8d8a2f0858da022dbb"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-305",
+      "date": "2026-01-05",
+      "currency": "INR",
+      "subtotal": "16300.00",
+      "discount": "0.00",
+      "tax": "815.00",
+      "total": "17115.00"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "ea50a2317181b0e10edb9a8a",
+    "source": "s005",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "c37ac914b1dd6033796447c4d1113354d708ad158dacef6eb356f596f2ef92ff"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-306",
+      "date": "2026-01-06",
+      "currency": "INR",
+      "subtotal": "7306.00",
+      "discount": "0.00",
+      "tax": "365.30",
+      "total": "7671.30"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "6ffe9e04688ede6e35d5def2",
+    "source": "s005",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "6b6863cfcc08e837a9c7f99bf97fa14dfe3e6c92b42c860fe49952f9d32490aa"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-306",
+      "date": "2026-01-06",
+      "currency": "INR",
+      "subtotal": "7306.00",
+      "discount": "0.00",
+      "tax": "365.30",
+      "total": null
+    },
+    "layout": 0,
+    "business": "unknown"
+  },
+  {
+    "id": "b5b781dc9146a54f897556dd",
+    "source": "s006",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "2b81a0805d7626842d41cdbb1cd0d185bd5929cb9d574cf4b8d7fdbc03241d4c"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-307",
+      "date": "2026-01-07",
+      "currency": "INR",
+      "subtotal": "19054.00",
+      "discount": "100.00",
+      "tax": "947.70",
+      "total": "19901.70"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "b3e9fdf19c5c00cb3211bbdb",
+    "source": "s006",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "bb7cb5bd183cd88840109e9512005597ff7925180ec3f4fd451bdeb0a21b53e2"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-307",
+      "date": "2026-01-07",
+      "currency": "INR",
+      "subtotal": "19054.00",
+      "discount": "100.00",
+      "tax": "947.70",
+      "total": "19901.70"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "711a020be8e8a1bf34aee928",
+    "source": "s007",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "5776b315d5f1b73a5d65e55e60cd46e0cf79d497eea46597d5bc237c40b9a78e"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-308",
+      "date": "2026-01-08",
+      "currency": "INR",
+      "subtotal": "8584.00",
+      "discount": "25.00",
+      "tax": "427.95",
+      "total": "8986.95"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "c8fbeca14537ebb48c3e01ea",
+    "source": "s007",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "5e1eaab86ec68b3209639f59c28a5493714e2e42e705880a66be9258bf30ae44"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 0,
+    "business": "unknown"
+  },
+  {
+    "id": "d63a7ef1f33e9fbd3a8e1fd3",
+    "source": "s008",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "f6ee8170f943f2531cd783dacd6a00a8f4fddb2b63f5fc9242f831705d2df16f"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-309",
+      "date": "2026-01-09",
+      "currency": "INR",
+      "subtotal": "10669.00",
+      "discount": "0.00",
+      "tax": "533.45",
+      "total": "11202.45"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "4263e690b5855de02894da96",
+    "source": "s008",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "c8b16c317c6b09694b10084f1f9e7f5edcaad4e335f17f6236707caea9f2e57b"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-309",
+      "date": "2026-01-09",
+      "currency": "INR",
+      "subtotal": "10669.00",
+      "discount": "0.00",
+      "tax": "533.45",
+      "total": "11202.45"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "4f50c889701b5d5238a2dca7",
+    "source": "s009",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "3709162a2ea91726eaa6b800ddb0604ebd4ddde8208ab7357c8b6afe12770eff"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-310",
+      "date": "2026-01-10",
+      "currency": "INR",
+      "subtotal": "12103.00",
+      "discount": "0.00",
+      "tax": "605.15",
+      "total": "12708.15"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "22d2a7552ae105cd810d8380",
+    "source": "s009",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "6ea4577bb016d8d03967cfd329232f4fd7ae2bbc6c2477887aa522832d88d074"
+    ],
+    "gold": {
+      "supplier": "Nilora Supplies",
+      "invoice_id": "FX-11-310",
+      "date": "2026-01-10",
+      "currency": "INR",
+      "subtotal": "12103.00",
+      "discount": "0.00",
+      "tax": "605.15",
+      "total": "12708.15"
+    },
+    "layout": 0,
+    "business": "pass"
+  },
+  {
+    "id": "d5ae8fb39949d79ecaef679b",
+    "source": "s010",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ab4e847f6b54d2db4ea1eeee380790fbc4d7cf03978179efa461213dc161a456"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-301",
+      "date": "2026-02-01",
+      "currency": "INR",
+      "subtotal": "7919.00",
+      "discount": "100.00",
+      "tax": "390.95",
+      "total": "8209.95"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "b576cf49ab81f72da8c64f3d",
+    "source": "s010",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "75ae431b037c083b10f107e0d98e75e422302b08f4865dd075f1f3bfe3e240ca"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-301",
+      "date": "2026-02-01",
+      "currency": "INR",
+      "subtotal": "7919.00",
+      "discount": "100.00",
+      "tax": "390.95",
+      "total": null
+    },
+    "layout": 1,
+    "business": "unknown"
+  },
+  {
+    "id": "18407b6fb356d8ae4052fc51",
+    "source": "s011",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "d88f8d5db806647c656c50b3c98c91688c7a01adb8a8f92945195c3f7c73f938"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-302",
+      "date": "2026-02-02",
+      "currency": "INR",
+      "subtotal": "15251.00",
+      "discount": "25.00",
+      "tax": "761.30",
+      "total": "15987.30"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "1b7501877d9ae91e561f5fee",
+    "source": "s011",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "8f9d4372deb0af2b8e22f75016b493bdd846c7c72adf35f6050b7c89a7436e1b"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 1,
+    "business": "unknown"
+  },
+  {
+    "id": "9a83c5e52c9d14d7e4629e90",
+    "source": "s012",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "669d265dafbd4059717a44750f0b44332a9e14e7229e72bbdb5257d2703f51fa"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-303",
+      "date": "2026-02-03",
+      "currency": "INR",
+      "subtotal": "8575.00",
+      "discount": "0.00",
+      "tax": "428.75",
+      "total": "9003.75"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "e5a9eb350b142a9d935d3cea",
+    "source": "s012",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "669d265dafbd4059717a44750f0b44332a9e14e7229e72bbdb5257d2703f51fa",
+      "392a8bf6f903056583c33945a5027c9449a6865416b64750ee366fab9993d8da"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-303",
+      "date": "2026-02-03",
+      "currency": "INR",
+      "subtotal": "8575.00",
+      "discount": "0.00",
+      "tax": "428.75",
+      "total": null
+    },
+    "layout": 1,
+    "business": "unknown"
+  },
+  {
+    "id": "0132d3075ee922832fff40a5",
+    "source": "s013",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "5965cd2e2991a66f037d7d315d1092db9309c16b48b059f5a9b383a9cfb98eb8"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-304",
+      "date": "2026-02-04",
+      "currency": "INR",
+      "subtotal": "17116.00",
+      "discount": "100.00",
+      "tax": "850.80",
+      "total": "17866.80"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "c2ca46c6f4c5e76359e701fd",
+    "source": "s013",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "1066737fc929f464b17e3acaad91ee4b9a4e4cf2ff39546f5d32e9d08f0f936b"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-304",
+      "date": "2026-02-04",
+      "currency": "INR",
+      "subtotal": "17116.00",
+      "discount": "100.00",
+      "tax": "850.80",
+      "total": "17866.80"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "2fb0df1fd0bb46a2c7819618",
+    "source": "s014",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "27b844e131a3972289df57fc78585eb988651a34270861cd571337d1cc3e7e47"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-305",
+      "date": "2026-02-05",
+      "currency": "INR",
+      "subtotal": "12110.00",
+      "discount": "25.00",
+      "tax": "604.25",
+      "total": "12689.25"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "01d514761f21b0d4d58f119f",
+    "source": "s014",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "30805c8f7f1b2c73575efd27181d9b0f3166928e86403142be3f5f29efce3192"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-305",
+      "date": "2026-02-05",
+      "currency": "INR",
+      "subtotal": "12110.00",
+      "discount": "25.00",
+      "tax": "604.25",
+      "total": "12689.25"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "0866994004d6be5afae8968f",
+    "source": "s015",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "fe0f2063c6257e32040faf8da4e812dae6529729be7cbfc6f236cdd3f2ffd6de"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-306",
+      "date": "2026-02-06",
+      "currency": "INR",
+      "subtotal": "4530.00",
+      "discount": "100.00",
+      "tax": "221.50",
+      "total": "4651.50"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "713ff940bcba08e32e9e436a",
+    "source": "s015",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "22d517a4fa16170dc40bcc97c82936561430bd258bc3ee89a1844e74cc0b1239"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-306",
+      "date": "2026-02-06",
+      "currency": "INR",
+      "subtotal": "4530.00",
+      "discount": "100.00",
+      "tax": "221.50",
+      "total": "4651.50"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "01f1f4ab4b5512f00f24eda8",
+    "source": "s016",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "f65352a03b395e75558d857d01f3abc83932ead0e6674856b39ab88b27019d62"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-307",
+      "date": "2026-02-07",
+      "currency": "INR",
+      "subtotal": "9521.00",
+      "discount": "100.00",
+      "tax": "471.05",
+      "total": "9892.05"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "848f1429702188b5fb368d27",
+    "source": "s016",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "4bff20b95febdd2991bd5434e9af21d392f77843b9506ac21049b444dcdda06a"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-307",
+      "date": "2026-02-07",
+      "currency": "INR",
+      "subtotal": "9521.00",
+      "discount": "100.00",
+      "tax": "471.05",
+      "total": "9892.05"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "0b08b0d3d2600f29688f1171",
+    "source": "s017",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "15f6da26b2623e4c0116327fd2148131048bdd22c9f75ad19555019b15ec02ee"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-308",
+      "date": "2026-02-08",
+      "currency": "INR",
+      "subtotal": "13452.00",
+      "discount": "100.00",
+      "tax": "667.60",
+      "total": "14019.60"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "93fa4ad8bca133d00a3895d0",
+    "source": "s017",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "1e4bae3eb49985810f58d941037b9fe18b8a3e2982929c731303d6c0d5916baa"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-308",
+      "date": "2026-02-08",
+      "currency": "INR",
+      "subtotal": "13452.00",
+      "discount": "100.00",
+      "tax": "667.60",
+      "total": "14319.60"
+    },
+    "layout": 1,
+    "business": "fail"
+  },
+  {
+    "id": "cbbe748d5fa3ffb44674b760",
+    "source": "s018",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "26f5c96c3d25912fb9224e3e4cc7570c16c57b12162cc030dd0d4e9922d773db"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-309",
+      "date": "2026-02-09",
+      "currency": "INR",
+      "subtotal": "15960.00",
+      "discount": "25.00",
+      "tax": "796.75",
+      "total": "16731.75"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "180df520b1c63253b010b7dc",
+    "source": "s018",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "ab53067cae806a5da20e8d1122a3d5a28fa722b867003a143327308eb78d2235"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-309",
+      "date": "2026-02-09",
+      "currency": "INR",
+      "subtotal": "15960.00",
+      "discount": "25.00",
+      "tax": "796.75",
+      "total": "16731.75"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "8519534856cf61bc1779bd80",
+    "source": "s019",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "3c73e11b8c1d74289e79036c15eae5a8fa85e823fa614f964b530911d9271a9a"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-310",
+      "date": "2026-02-10",
+      "currency": "INR",
+      "subtotal": "15052.00",
+      "discount": "100.00",
+      "tax": "747.60",
+      "total": "15699.60"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "c34a8d9d9cb38a6ae0caad15",
+    "source": "s019",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "8c4c45c715d5ee924dade4a509caf4c981f16a869656e9634c8d82dc24837dce"
+    ],
+    "gold": {
+      "supplier": "Tevan Supplies",
+      "invoice_id": "FX-12-310",
+      "date": "2026-02-10",
+      "currency": "INR",
+      "subtotal": "15052.00",
+      "discount": "100.00",
+      "tax": "747.60",
+      "total": "15699.60"
+    },
+    "layout": 1,
+    "business": "pass"
+  },
+  {
+    "id": "8784edb266624102c124f0f9",
+    "source": "s020",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "1c2ae0e805eb72dccc8a322f1f5713bad3e51f283eee6ced294a4ac6cb2d3335"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-301",
+      "date": "2026-03-01",
+      "currency": "INR",
+      "subtotal": "13347.00",
+      "discount": "0.00",
+      "tax": "667.35",
+      "total": "14014.35"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "933188f51866f48c40761ec4",
+    "source": "s020",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "9d124066c96041c8d2d0737fa68b9017e9b0f637a176eec2e4a2a9f688617c0d"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-301",
+      "date": "2026-03-01",
+      "currency": "INR",
+      "subtotal": "13347.00",
+      "discount": "0.00",
+      "tax": "667.35",
+      "total": "14014.35"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "3930cae1abe5bdfa99ba7bca",
+    "source": "s021",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "4cbabf7cba8fe813c16c1763758af956053acf98d1985cdfe1f95b2eba4a2356"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-302",
+      "date": "2026-03-02",
+      "currency": "INR",
+      "subtotal": "5103.00",
+      "discount": "100.00",
+      "tax": "250.15",
+      "total": "5253.15"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "f53ec0621665857b88b01b05",
+    "source": "s021",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "d9930d760989323d0341d2418bb84fd0af57f6bd38395f733ee2fec660b8fa52"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-302",
+      "date": "2026-03-02",
+      "currency": "INR",
+      "subtotal": "5103.00",
+      "discount": "100.00",
+      "tax": "250.15",
+      "total": "5253.15"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "8497300e320545d732909b13",
+    "source": "s022",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "f4f12163672dcc05df28f7d0b6aa4671ebe99388c1b49b77b7a1431910715e5b"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-303",
+      "date": "2026-03-03",
+      "currency": "INR",
+      "subtotal": "10534.00",
+      "discount": "25.00",
+      "tax": "525.45",
+      "total": "11034.45"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "727d54f8296a6b3c88ca5c5e",
+    "source": "s022",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "f4f12163672dcc05df28f7d0b6aa4671ebe99388c1b49b77b7a1431910715e5b",
+      "bc79bc99f0d7b05ef6ecbdd63c574466b6fcf51994197ef3ff1f952958144376"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-303",
+      "date": "2026-03-03",
+      "currency": "INR",
+      "subtotal": "10534.00",
+      "discount": "25.00",
+      "tax": "525.45",
+      "total": null
+    },
+    "layout": 2,
+    "business": "unknown"
+  },
+  {
+    "id": "3477f0f97ae62b373c13471f",
+    "source": "s023",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "d3b21714890ba195c67d3a83fd5194915a49b0f2caef18581fd7dd7c216843d9"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-304",
+      "date": "2026-03-04",
+      "currency": "INR",
+      "subtotal": "16000.00",
+      "discount": "25.00",
+      "tax": "798.75",
+      "total": "16773.75"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "825f6640d09894c10bd366f9",
+    "source": "s023",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "abc5bfe57231431633a348469067d50f9832b9c14c266690be7e58bab4707822"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-304",
+      "date": "2026-03-04",
+      "currency": "INR",
+      "subtotal": "16000.00",
+      "discount": "25.00",
+      "tax": "798.75",
+      "total": "16773.75"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "6a4b23a9db98250e4b197ac4",
+    "source": "s024",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "f63ef77f16465004f83b160ebbbf4474f0642b24227d8c2c7ba1ba88810a01f4"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-305",
+      "date": "2026-03-05",
+      "currency": "INR",
+      "subtotal": "6046.00",
+      "discount": "0.00",
+      "tax": "302.30",
+      "total": "6348.30"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "84825cb6563e31c8d3d51b2f",
+    "source": "s024",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "2527e7c0d4ff1416e294dc319d112535c0f36a562b182a08f9c18d3a6e39f988"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-305",
+      "date": "2026-03-05",
+      "currency": "INR",
+      "subtotal": "6046.00",
+      "discount": "0.00",
+      "tax": "302.30",
+      "total": null
+    },
+    "layout": 2,
+    "business": "unknown"
+  },
+  {
+    "id": "b600e364d32a9146c0854c7e",
+    "source": "s025",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "4f3b88f17a2045614add923f3d8ff21e6b23a05d97a174d6603a505c7b97affa"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-306",
+      "date": "2026-03-06",
+      "currency": "INR",
+      "subtotal": "23530.00",
+      "discount": "0.00",
+      "tax": "1176.50",
+      "total": "24706.50"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "d8fe92bf8c40b311c5bf77db",
+    "source": "s025",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "9bab294ebe938451e98c96863543f196694c7c67cf62f882197e5d26035acbc9"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-306",
+      "date": "2026-03-06",
+      "currency": "INR",
+      "subtotal": "23530.00",
+      "discount": "0.00",
+      "tax": "1176.50",
+      "total": "24706.50"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "cc77e8b83d21482a9b449f82",
+    "source": "s026",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "9d3c9c3a4b85b9f13feb5eb996744fc108212c38e4b6c9ae07097e3543df7b42"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-307",
+      "date": "2026-03-07",
+      "currency": "INR",
+      "subtotal": "8281.00",
+      "discount": "25.00",
+      "tax": "412.80",
+      "total": "8668.80"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "ba2f9bde4717021930efb705",
+    "source": "s026",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "47e2fba994b3995b336e8fa175d8d1272a8cdacf490b3680c6ce3502f40c7c70"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-307",
+      "date": "2026-03-07",
+      "currency": "INR",
+      "subtotal": "8281.00",
+      "discount": "25.00",
+      "tax": "412.80",
+      "total": "8968.80"
+    },
+    "layout": 2,
+    "business": "fail"
+  },
+  {
+    "id": "8b2130bbac29be91e404919a",
+    "source": "s027",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "00ad90a6c730fc87d812f6c28ee9395fe487447465bf4647e324082d81582f21"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-308",
+      "date": "2026-03-08",
+      "currency": "INR",
+      "subtotal": "10554.00",
+      "discount": "0.00",
+      "tax": "527.70",
+      "total": "11081.70"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "924dde2c6edb85f348f5b3b4",
+    "source": "s027",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "733abf4261224ead9927999d5586d3211106ca127a1a1b98dc4625def729ec6f"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-308",
+      "date": "2026-03-08",
+      "currency": "INR",
+      "subtotal": "10554.00",
+      "discount": "0.00",
+      "tax": "527.70",
+      "total": "11081.70"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "e96d6f542adced435983867f",
+    "source": "s028",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "e1f0f1f48dcd09c70c21926f567da1bd8d6386538fdc3ef6b0d94e3a4e5c280c"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-309",
+      "date": "2026-03-09",
+      "currency": "INR",
+      "subtotal": "8839.00",
+      "discount": "25.00",
+      "tax": "440.70",
+      "total": "9254.70"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "b37b99b93f47e33cc167b6ca",
+    "source": "s028",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "9c0fd7127c8b262af87991babcad41dc92bd00b95d4a3828475dab933d92061a"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-309",
+      "date": "2026-03-09",
+      "currency": "INR",
+      "subtotal": "8839.00",
+      "discount": "25.00",
+      "tax": "440.70",
+      "total": "9254.70"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "2279c56b10b7d98b212df50a",
+    "source": "s029",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "a65bbcd6f922145a677de3c1137b13bfc72a6c837136d7cf02db8304e43f4c74"
+    ],
+    "gold": {
+      "supplier": "Orriva Supplies",
+      "invoice_id": "FX-13-310",
+      "date": "2026-03-10",
+      "currency": "INR",
+      "subtotal": "12441.00",
+      "discount": "100.00",
+      "tax": "617.05",
+      "total": "12958.05"
+    },
+    "layout": 2,
+    "business": "pass"
+  },
+  {
+    "id": "cbe754706939cc1c192f857c",
+    "source": "s029",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "9f7455653f42a7a707d19d7e41a21b69affa549b6ba698288f4f250083871195"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 2,
+    "business": "unknown"
+  },
+  {
+    "id": "f2403be2f9b4f8f978bbeb25",
+    "source": "s030",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "75241823c6dd9fa82f705eebb721f316ea7dd78bdc70b5bd4ad127f938a0681e"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-301",
+      "date": "2026-04-01",
+      "currency": "INR",
+      "subtotal": "8934.00",
+      "discount": "0.00",
+      "tax": "446.70",
+      "total": "9380.70"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "ff20e19c3cc214b85b67a4b6",
+    "source": "s030",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "34d597c549f35e4cf9777018f6cd9d144f17078675c2bd6ff279e354968e8f41"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-301",
+      "date": "2026-04-01",
+      "currency": "INR",
+      "subtotal": "8934.00",
+      "discount": "0.00",
+      "tax": "446.70",
+      "total": null
+    },
+    "layout": 3,
+    "business": "unknown"
+  },
+  {
+    "id": "76bb0e7971dc64257e0b0bd5",
+    "source": "s031",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ef8df8d79d0525c0c1c9e6685fce4cffdbd42812c606fbfc9c2c7e06d392ba2b"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-302",
+      "date": "2026-04-02",
+      "currency": "INR",
+      "subtotal": "10768.00",
+      "discount": "0.00",
+      "tax": "538.40",
+      "total": "11306.40"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "3fb32dd54354a44fcbc104f4",
+    "source": "s031",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "8662204558926ad5cdda8992dedfb2d343ca26bd92ea7337e2db9f265f5e9532"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 3,
+    "business": "unknown"
+  },
+  {
+    "id": "90cc08718fe0b9122feebc32",
+    "source": "s032",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "992cec186bd95963db5748b0f1ce145c34735d48910a742e4f0caa55b9bbee07"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-303",
+      "date": "2026-04-03",
+      "currency": "INR",
+      "subtotal": "22135.00",
+      "discount": "100.00",
+      "tax": "1101.75",
+      "total": "23136.75"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "456f6117de98d1d534a5ce1c",
+    "source": "s032",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "992cec186bd95963db5748b0f1ce145c34735d48910a742e4f0caa55b9bbee07",
+      "ca126cb338f4b8b62b7739136c38b23ab8e57f03a42af6d8e4c25bfe92aa8731"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-303",
+      "date": "2026-04-03",
+      "currency": "INR",
+      "subtotal": "22135.00",
+      "discount": "100.00",
+      "tax": "1101.75",
+      "total": null
+    },
+    "layout": 3,
+    "business": "unknown"
+  },
+  {
+    "id": "078336598cc4811304c8bfc1",
+    "source": "s033",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "d1ebd5bc64921958d888e385bea0fd2836c96e7c6150031f2cae4748119a9977"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-304",
+      "date": "2026-04-04",
+      "currency": "INR",
+      "subtotal": "4987.00",
+      "discount": "25.00",
+      "tax": "248.10",
+      "total": "5210.10"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "4b185dc307e7dcd61c09503f",
+    "source": "s033",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "e60d7b968b0dc81678c993855f55ca82eb5e6e02820b229ac844e7df49e69305"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-304",
+      "date": "2026-04-04",
+      "currency": "INR",
+      "subtotal": "4987.00",
+      "discount": "25.00",
+      "tax": "248.10",
+      "total": "5210.10"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "c58261c1e454c770148087d0",
+    "source": "s034",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "4c34a86e4747b00e34fc92edfd41e0d7e87fb8bc197fc9a820045d957168b46f"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-305",
+      "date": "2026-04-05",
+      "currency": "INR",
+      "subtotal": "12257.00",
+      "discount": "100.00",
+      "tax": "607.85",
+      "total": "12764.85"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "83bebcc66db91217dd453e1f",
+    "source": "s034",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "624bf19c7afd5d3ba4fcfedb86faa808fb5101518cf93ae6d74013ef6f631c0c"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-305",
+      "date": "2026-04-05",
+      "currency": "INR",
+      "subtotal": "12257.00",
+      "discount": "100.00",
+      "tax": "607.85",
+      "total": "12764.85"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "e855d6563f60ca39c114c5e4",
+    "source": "s035",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "be7ef8a78b993993888d4817575a0ee31b709be29bccbd4497db6c13f037749a"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-306",
+      "date": "2026-04-06",
+      "currency": "INR",
+      "subtotal": "13456.00",
+      "discount": "0.00",
+      "tax": "672.80",
+      "total": "14128.80"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "628ed7d2d9b452df61c9fccc",
+    "source": "s035",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "e0a608b986a3f08b39740d5479204846f83b731eae269e385ecd3351383661b1"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-306",
+      "date": "2026-04-06",
+      "currency": "INR",
+      "subtotal": "13456.00",
+      "discount": "0.00",
+      "tax": "672.80",
+      "total": "14128.80"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "7688e86e555f55934f44890c",
+    "source": "s036",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "25b6b7b384be9aaf8b24f9b82540f67da07793d34bb879f70028789460c44ada"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-307",
+      "date": "2026-04-07",
+      "currency": "INR",
+      "subtotal": "8810.00",
+      "discount": "0.00",
+      "tax": "440.50",
+      "total": "9250.50"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "fe8c659b372cd049b1d0c68e",
+    "source": "s036",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "2936701308742f7c90848259415887acc1c140e37b1be0eb98556ec394fff072"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-307",
+      "date": "2026-04-07",
+      "currency": "INR",
+      "subtotal": "8810.00",
+      "discount": "0.00",
+      "tax": "440.50",
+      "total": "9250.50"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "788f7058fc6275c347a2708a",
+    "source": "s037",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "cf4fbbc8f3a1dd0e0276b1f4067b7b3da3e4a104f715c7624b56637d278a7e6f"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-308",
+      "date": "2026-04-08",
+      "currency": "INR",
+      "subtotal": "13240.00",
+      "discount": "25.00",
+      "tax": "660.75",
+      "total": "13875.75"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "5082d17b4b3193ab3201579b",
+    "source": "s037",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "dda61d7bc49410369edfcfac812efc1bbc29757b2bb2dfad823c3c8a9ef29993"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-308",
+      "date": "2026-04-08",
+      "currency": "INR",
+      "subtotal": "13240.00",
+      "discount": "25.00",
+      "tax": "660.75",
+      "total": "13875.75"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "9229c666663276bf4f9eb5f7",
+    "source": "s038",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "de215f2c9c6b97cf9e6ddfb5b140de98d7caceb3e5c2b5986f74f709a76d5c5d"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-309",
+      "date": "2026-04-09",
+      "currency": "INR",
+      "subtotal": "4851.00",
+      "discount": "25.00",
+      "tax": "241.30",
+      "total": "5067.30"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "b46a1eb378fa55a274f5a7a3",
+    "source": "s038",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "c3ebca79279b5d4cc5719748be8c069bfe44f9c0df0c004f5d66f926dae67afa"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-309",
+      "date": "2026-04-09",
+      "currency": "INR",
+      "subtotal": "4851.00",
+      "discount": "25.00",
+      "tax": "241.30",
+      "total": "5367.30"
+    },
+    "layout": 3,
+    "business": "fail"
+  },
+  {
+    "id": "be148f172af0275ca573bada",
+    "source": "s039",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "0a7d8eb43a5a0442759cdd79be215667a0a3565c277610f1f1aad528f52afb3b"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-310",
+      "date": "2026-04-10",
+      "currency": "INR",
+      "subtotal": "5305.00",
+      "discount": "100.00",
+      "tax": "260.25",
+      "total": "5465.25"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "2a2f5ec52643066e543637a3",
+    "source": "s039",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "b7a9ea183219a209688046da56b7495d1bb1f7c6672741e185c48e99bf927e12"
+    ],
+    "gold": {
+      "supplier": "Zuleni Supplies",
+      "invoice_id": "FX-14-310",
+      "date": "2026-04-10",
+      "currency": "INR",
+      "subtotal": "5305.00",
+      "discount": "100.00",
+      "tax": "260.25",
+      "total": "5465.25"
+    },
+    "layout": 3,
+    "business": "pass"
+  },
+  {
+    "id": "f4a8f7a363ba1f54041b5dd9",
+    "source": "s040",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "565234fa8d927396d924df60a0b770e9973aaf69297f078fbf399f1f22ef3e36"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-301",
+      "date": "2026-05-01",
+      "currency": "INR",
+      "subtotal": "17408.00",
+      "discount": "100.00",
+      "tax": "865.40",
+      "total": "18173.40"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "cbe35f0c08914e39a3b2a67b",
+    "source": "s040",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "bffa389a4e2b8624c60c7f18ea6f09b4ff8906fc4bc389380bbb1678f50dce43"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-301",
+      "date": "2026-05-01",
+      "currency": "INR",
+      "subtotal": "17408.00",
+      "discount": "100.00",
+      "tax": "865.40",
+      "total": null
+    },
+    "layout": 4,
+    "business": "unknown"
+  },
+  {
+    "id": "199b249fad39c01feb4edadc",
+    "source": "s041",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "551ec12fe03fa9b77b7d0126e5ba9a08dfaee891cf6e43d69f953132c0a8ce7d"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-302",
+      "date": "2026-05-02",
+      "currency": "INR",
+      "subtotal": "6472.00",
+      "discount": "0.00",
+      "tax": "323.60",
+      "total": "6795.60"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "34bfc2a28bbfaf789dc31cb8",
+    "source": "s041",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "510a22415723790a3ca3e6fee8acb44d6fab0d1ca0139af1fa17fb5cb7e356a2"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-302",
+      "date": "2026-05-02",
+      "currency": "INR",
+      "subtotal": "6472.00",
+      "discount": "0.00",
+      "tax": "323.60",
+      "total": "6795.60"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "63aec81b3708112ade3842bd",
+    "source": "s042",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ba1bfe8bae002f87f36c1cf573b12ffbba456c0433142d2acba15f9fcd42a3bc"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-303",
+      "date": "2026-05-03",
+      "currency": "INR",
+      "subtotal": "15369.00",
+      "discount": "100.00",
+      "tax": "763.45",
+      "total": "16032.45"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "7ca49d2ab7c6abfc6a3fd937",
+    "source": "s042",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "ee873e735638e707b92bcbdfd0a366b0c7887271a4a145d499c719562e7e7416"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-303",
+      "date": "2026-05-03",
+      "currency": "INR",
+      "subtotal": "15369.00",
+      "discount": "100.00",
+      "tax": "763.45",
+      "total": "16032.45"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "fc0318eacfeadbf821b237b5",
+    "source": "s043",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "171ef8cef50c01a6aedc3429314c5dc41a535b63223a4100173ada45b5a7eb0b"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-304",
+      "date": "2026-05-04",
+      "currency": "INR",
+      "subtotal": "12874.00",
+      "discount": "25.00",
+      "tax": "642.45",
+      "total": "13491.45"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "e08b897659917dca2ced60a0",
+    "source": "s043",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "ae87e711e1769fb1c16cd351f19fb610892398eeb521f5b7d70cb423599829a9"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 4,
+    "business": "unknown"
+  },
+  {
+    "id": "7a35a3bbc94e2c3613f98b57",
+    "source": "s044",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "474353e4e05b47a49c4344639dcf348be185f49da0e0c648ade1902d2a2d1e42"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-305",
+      "date": "2026-05-05",
+      "currency": "INR",
+      "subtotal": "8701.00",
+      "discount": "25.00",
+      "tax": "433.80",
+      "total": "9109.80"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "d9eeb345d055d9a4fe1cf37d",
+    "source": "s044",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "474353e4e05b47a49c4344639dcf348be185f49da0e0c648ade1902d2a2d1e42",
+      "f7e6351c3731997239d0966db2f930af89cac8918e1f003e62cc53f34630bd71"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-305",
+      "date": "2026-05-05",
+      "currency": "INR",
+      "subtotal": "8701.00",
+      "discount": "25.00",
+      "tax": "433.80",
+      "total": null
+    },
+    "layout": 4,
+    "business": "unknown"
+  },
+  {
+    "id": "699e3a1824d720fd54314004",
+    "source": "s045",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "40b1aaa1cb2af2714e3759c52ae3c205147f9526d3b49aff9b72f4207b07544f"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-306",
+      "date": "2026-05-06",
+      "currency": "INR",
+      "subtotal": "14005.00",
+      "discount": "25.00",
+      "tax": "699.00",
+      "total": "14679.00"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "ce55b0fee24cfa8a989167ce",
+    "source": "s045",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "668d8f3ed766294f7c9258a8545dad54e27ce8ecf28317d3fa7acb511efb5800"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-306",
+      "date": "2026-05-06",
+      "currency": "INR",
+      "subtotal": "14005.00",
+      "discount": "25.00",
+      "tax": "699.00",
+      "total": "14679.00"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "c390f96fae35f04f19ebd922",
+    "source": "s046",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "6fc94a3f0b16822620abc9198636c1fce5613d7c02d6092a68924013ac07c4c9"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-307",
+      "date": "2026-05-07",
+      "currency": "INR",
+      "subtotal": "13264.00",
+      "discount": "100.00",
+      "tax": "658.20",
+      "total": "13822.20"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "cabeeadc1160a0892766d821",
+    "source": "s046",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "c614a750990c56f83b6a16c7d3d896b0e2b3bc92974d9ecc019e696f0a11c4f7"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-307",
+      "date": "2026-05-07",
+      "currency": "INR",
+      "subtotal": "13264.00",
+      "discount": "100.00",
+      "tax": "658.20",
+      "total": "14122.20"
+    },
+    "layout": 4,
+    "business": "fail"
+  },
+  {
+    "id": "1826a8ea035e4ac091527157",
+    "source": "s047",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "67056609ca98ab90aaf67b9429b5d320955a400c1d08615472f50d1ac02ff1c0"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-308",
+      "date": "2026-05-08",
+      "currency": "INR",
+      "subtotal": "12553.00",
+      "discount": "0.00",
+      "tax": "627.65",
+      "total": "13180.65"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "85ea95c5db198059d2f34a6f",
+    "source": "s047",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "dd62a53ffe8e20099aadca0ff041169a41ea7eba3e234f780b8cef2fc17fe2fc"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-308",
+      "date": "2026-05-08",
+      "currency": "INR",
+      "subtotal": "12553.00",
+      "discount": "0.00",
+      "tax": "627.65",
+      "total": "13180.65"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "4ce556aa3c999e606a237428",
+    "source": "s048",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ef049757f4dc5a60c5e5c2e2e630def485b4823fcce60cf72481e013112b6bad"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-309",
+      "date": "2026-05-09",
+      "currency": "INR",
+      "subtotal": "7147.00",
+      "discount": "25.00",
+      "tax": "356.10",
+      "total": "7478.10"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "40edc6af5992f00c93672802",
+    "source": "s048",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "6a6130ddd4c73af3c65558c60de689a706260016635a1e9df822d4829c1c8285"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-309",
+      "date": "2026-05-09",
+      "currency": "INR",
+      "subtotal": "7147.00",
+      "discount": "25.00",
+      "tax": "356.10",
+      "total": "7478.10"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "0bcac401b5cf5227d205d102",
+    "source": "s049",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "91741b3b632f9931059de420e71aecd79f113fdacb44f2096a7f184399aa20a8"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-310",
+      "date": "2026-05-10",
+      "currency": "INR",
+      "subtotal": "12738.00",
+      "discount": "100.00",
+      "tax": "631.90",
+      "total": "13269.90"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "a3ff3ef8529948d4acc95f4c",
+    "source": "s049",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "a09dbc6b3288536a49fc3762957a33f1b10deba30ba18614c5f9dd00bfa2b28d"
+    ],
+    "gold": {
+      "supplier": "Pelvona Supplies",
+      "invoice_id": "FX-15-310",
+      "date": "2026-05-10",
+      "currency": "INR",
+      "subtotal": "12738.00",
+      "discount": "100.00",
+      "tax": "631.90",
+      "total": "13269.90"
+    },
+    "layout": 4,
+    "business": "pass"
+  },
+  {
+    "id": "deb928e827daabc4798b1897",
+    "source": "s050",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "0def0568910bb3301b4aa478efcc9d1c7b70621e6b8a87775340cd0ff6dbfcfe"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-301",
+      "date": "2026-06-01",
+      "currency": "INR",
+      "subtotal": "8655.00",
+      "discount": "100.00",
+      "tax": "427.75",
+      "total": "8982.75"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "420d6ed88fa1c78ae8924b65",
+    "source": "s050",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "0fd6a3a4c9ab2bd01f8d4cebd9a879fbfb6681f769121bba0bb346f1975b2a53"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-301",
+      "date": "2026-06-01",
+      "currency": "INR",
+      "subtotal": "8655.00",
+      "discount": "100.00",
+      "tax": "427.75",
+      "total": "8982.75"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "5f1b1c341c7af31b4c35b049",
+    "source": "s051",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "0a454e6ab7a1f37d59982bc86d400cbc9bb022f0b44ec0814a0fd5422a13734e"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-302",
+      "date": "2026-06-02",
+      "currency": "INR",
+      "subtotal": "6578.00",
+      "discount": "100.00",
+      "tax": "323.90",
+      "total": "6801.90"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "d2858b929db2eb39b994be55",
+    "source": "s051",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "788e03b790c7afa2f675464a6ca1cc2f3aae79ce30c18a41101c2b44b996d3ce"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 5,
+    "business": "unknown"
+  },
+  {
+    "id": "a167328b2831431233c62de0",
+    "source": "s052",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "72b121c9229a799b77283c8742ccae43f4dab40002dbce8ab00953b9f6b8a6e6"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-303",
+      "date": "2026-06-03",
+      "currency": "INR",
+      "subtotal": "5692.00",
+      "discount": "25.00",
+      "tax": "283.35",
+      "total": "5950.35"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "c4d509c58477224f0e562719",
+    "source": "s052",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "081f32d93f2032e1fd1ae7ed404ac6aa311fe7668d8abfaaa66fe92ffba32e51"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-303",
+      "date": "2026-06-03",
+      "currency": "INR",
+      "subtotal": "5692.00",
+      "discount": "25.00",
+      "tax": "283.35",
+      "total": "5950.35"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "9be028c7fcea75f526b40c6e",
+    "source": "s053",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "96b83949d802162df7b2658edd79b7e30a191659d82bdd96ded08d23693dee35"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-304",
+      "date": "2026-06-04",
+      "currency": "INR",
+      "subtotal": "17008.00",
+      "discount": "0.00",
+      "tax": "850.40",
+      "total": "17858.40"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "696cdec6559e961bc3a3cb7d",
+    "source": "s053",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "85ef51356553d62adc4cf6329c31da2423646220240979fd9169887403449e90"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-304",
+      "date": "2026-06-04",
+      "currency": "INR",
+      "subtotal": "17008.00",
+      "discount": "0.00",
+      "tax": "850.40",
+      "total": "18158.40"
+    },
+    "layout": 5,
+    "business": "fail"
+  },
+  {
+    "id": "a6aefabd48bc11b379895549",
+    "source": "s054",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "5fc022ebe0992552ecee8cd72d7dad6152dcd5a4ebb69124b201cb89be200aa1"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-305",
+      "date": "2026-06-05",
+      "currency": "INR",
+      "subtotal": "9968.00",
+      "discount": "100.00",
+      "tax": "493.40",
+      "total": "10361.40"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "087c5130cdcaf28330702fda",
+    "source": "s054",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "5fc022ebe0992552ecee8cd72d7dad6152dcd5a4ebb69124b201cb89be200aa1",
+      "2f4ec3b70927b4d228109526bb0f3dec85025e6bcd446d3afcbdcb90cd3827ad"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-305",
+      "date": "2026-06-05",
+      "currency": "INR",
+      "subtotal": "9968.00",
+      "discount": "100.00",
+      "tax": "493.40",
+      "total": null
+    },
+    "layout": 5,
+    "business": "unknown"
+  },
+  {
+    "id": "6ca083c2dd6130dcab4ccd5b",
+    "source": "s055",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "2b35913d52a3ea3d41d631b3c55b22914ada0fe328b34e4347bda398d2585b52"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-306",
+      "date": "2026-06-06",
+      "currency": "INR",
+      "subtotal": "11170.00",
+      "discount": "100.00",
+      "tax": "553.50",
+      "total": "11623.50"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "91786ab35a72c13ac352bd8a",
+    "source": "s055",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "52224c846f1dfec75ffb43dde4c7f91272008f7488c8d5f90d28d25f7515f216"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-306",
+      "date": "2026-06-06",
+      "currency": "INR",
+      "subtotal": "11170.00",
+      "discount": "100.00",
+      "tax": "553.50",
+      "total": "11623.50"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "c37954999e825eea38624fe7",
+    "source": "s056",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "b48077ab1b17187eccdd774eb4bf88a9927f29733c577a57e7a8bfb314bde7b2"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-307",
+      "date": "2026-06-07",
+      "currency": "INR",
+      "subtotal": "9427.00",
+      "discount": "100.00",
+      "tax": "466.35",
+      "total": "9793.35"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "7e2a4fe8da2e7e656d2a0cf5",
+    "source": "s056",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "6206d740b7f046387a71171104e3cd538d9254e081997094d9f03a28baa232b1"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-307",
+      "date": "2026-06-07",
+      "currency": "INR",
+      "subtotal": "9427.00",
+      "discount": "100.00",
+      "tax": "466.35",
+      "total": "9793.35"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "76c0d5f7a47d2b48b8497be7",
+    "source": "s057",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "762aa28ccd57fba9b6c7e5f93fef674f0561bc3a0f5352a1b8ae33d94a37dcb6"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-308",
+      "date": "2026-06-08",
+      "currency": "INR",
+      "subtotal": "8837.00",
+      "discount": "100.00",
+      "tax": "436.85",
+      "total": "9173.85"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "ff7393cb00480eaedf99e69b",
+    "source": "s057",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "7f6e6dd1298cb2e96d7c4f30ca72ebe1043c1d0e50f3e76530fafd42c6072357"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-308",
+      "date": "2026-06-08",
+      "currency": "INR",
+      "subtotal": "8837.00",
+      "discount": "100.00",
+      "tax": "436.85",
+      "total": "9173.85"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "0998564a232e1f16c000812e",
+    "source": "s058",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "766a325de8321608bf1b031dec80b93dea6dd4873e686f6d897e8696e123f353"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-309",
+      "date": "2026-06-09",
+      "currency": "INR",
+      "subtotal": "10792.00",
+      "discount": "25.00",
+      "tax": "538.35",
+      "total": "11305.35"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "2a078a7e86d54d9202bddbfe",
+    "source": "s058",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "a6cf5a604c0259a3c2bdf9f2a338eb495a0065bbc76ae159e94b7539fc357ae6"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-309",
+      "date": "2026-06-09",
+      "currency": "INR",
+      "subtotal": "10792.00",
+      "discount": "25.00",
+      "tax": "538.35",
+      "total": "11305.35"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "6a37b51c2a7a265930f5e382",
+    "source": "s059",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "21d00aa804a4f77316b615dbd17dab517a0aa07dac62634ba10b9ba94de4300b"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-310",
+      "date": "2026-06-10",
+      "currency": "INR",
+      "subtotal": "10257.00",
+      "discount": "0.00",
+      "tax": "512.85",
+      "total": "10769.85"
+    },
+    "layout": 5,
+    "business": "pass"
+  },
+  {
+    "id": "dcaf39f2bc18947ac2fd3bcf",
+    "source": "s059",
+    "split": "development",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "79c944e0f3e42a39fdda4ca3a6ec737a7f546fd3b1ad2eba93c0b54123d275c2"
+    ],
+    "gold": {
+      "supplier": "Ruvira Supplies",
+      "invoice_id": "FX-16-310",
+      "date": "2026-06-10",
+      "currency": "INR",
+      "subtotal": "10257.00",
+      "discount": "0.00",
+      "tax": "512.85",
+      "total": null
+    },
+    "layout": 5,
+    "business": "unknown"
+  },
+  {
+    "id": "5e7b6ea0149b4aa0a1c5ac64",
+    "source": "s060",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "0be0eed946906b057c78a87fbf1096a557898a65d5a72ea404e7f483d5c92c91"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-301",
+      "date": "2026-07-01",
+      "currency": "INR",
+      "subtotal": "16358.00",
+      "discount": "100.00",
+      "tax": "812.90",
+      "total": "17070.90"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "c48dee987028e556d4e2f117",
+    "source": "s060",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "1f3fae70b17c7de989a24c48bc22c5c10781b14f098d10cd75ec4a1f9bcad2db"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-301",
+      "date": "2026-07-01",
+      "currency": "INR",
+      "subtotal": "16358.00",
+      "discount": "100.00",
+      "tax": "812.90",
+      "total": "17070.90"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "dde22f6fdc78fab7d4e83e48",
+    "source": "s061",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ae0ce0a3d9e80d8d1495f69af3b34a7267389220a9de8f3667a18d1d7857dbfe"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-302",
+      "date": "2026-07-02",
+      "currency": "INR",
+      "subtotal": "13914.00",
+      "discount": "25.00",
+      "tax": "694.45",
+      "total": "14583.45"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "8f52d79e9260af44b3b94727",
+    "source": "s061",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "a1f18f1342f2ae69d8548971398a2f527c67d5353bb723549db2bbef8ff891c0"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-302",
+      "date": "2026-07-02",
+      "currency": "INR",
+      "subtotal": "13914.00",
+      "discount": "25.00",
+      "tax": "694.45",
+      "total": "14583.45"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "a0674bda5cf9ee36ccb97651",
+    "source": "s062",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "1fd67742ab5d74d882651cdcbfd77e2643b6448492f0a472e071eadafccaed64"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-303",
+      "date": "2026-07-03",
+      "currency": "INR",
+      "subtotal": "3962.00",
+      "discount": "25.00",
+      "tax": "196.85",
+      "total": "4133.85"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "e91e81ea5b48b5eaddf07ea2",
+    "source": "s062",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "a79d5ea1470da2f8bac456170f5bd7a3d964ee39c82b8de6cb27977adcf4c59e"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-303",
+      "date": "2026-07-03",
+      "currency": "INR",
+      "subtotal": "3962.00",
+      "discount": "25.00",
+      "tax": "196.85",
+      "total": "4133.85"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "5c3e20315ec9a931e17189dc",
+    "source": "s063",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "0f4aea6444c896e6d6b01e82aa388ddf8e618a2f8a243b4ddf6e9b082fa78919"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-304",
+      "date": "2026-07-04",
+      "currency": "INR",
+      "subtotal": "3312.00",
+      "discount": "25.00",
+      "tax": "164.35",
+      "total": "3451.35"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "1875f05aded08883e56be69c",
+    "source": "s063",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "65e3022e1f6e9ea0db9016a837591b53655fb407aea535d1c89fb0d79b8d4c3e"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-304",
+      "date": "2026-07-04",
+      "currency": "INR",
+      "subtotal": "3312.00",
+      "discount": "25.00",
+      "tax": "164.35",
+      "total": "3451.35"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "31a013d722db587cee58e542",
+    "source": "s064",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "c731fd9cfb6e60f83e423b669c20cf5f9a4c64fa21a77466a0b8ca0fccb2097d"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-305",
+      "date": "2026-07-05",
+      "currency": "INR",
+      "subtotal": "11554.00",
+      "discount": "100.00",
+      "tax": "572.70",
+      "total": "12026.70"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "4b346e2c665a406cd1847d89",
+    "source": "s064",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "e1d96f292c998455adaf5cc1d42d4aa43994f0e596312cf9274aafd96bde3f96"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-305",
+      "date": "2026-07-05",
+      "currency": "INR",
+      "subtotal": "11554.00",
+      "discount": "100.00",
+      "tax": "572.70",
+      "total": "12026.70"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "5d98d22193aaedf4e4a374a7",
+    "source": "s065",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "00e6d58876d79082cb514e9eb1b3c8e92d691e7a4cae900061fc823bc13fa43b"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-306",
+      "date": "2026-07-06",
+      "currency": "INR",
+      "subtotal": "13281.00",
+      "discount": "100.00",
+      "tax": "659.05",
+      "total": "13840.05"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "cd1642618720905781b58a41",
+    "source": "s065",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "868cd6a8fd5ce749d0f28858d508fce41308d0caee2d5cf40dfd00ce29a0d0cf"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-306",
+      "date": "2026-07-06",
+      "currency": "INR",
+      "subtotal": "13281.00",
+      "discount": "100.00",
+      "tax": "659.05",
+      "total": "14140.05"
+    },
+    "layout": 6,
+    "business": "fail"
+  },
+  {
+    "id": "29e82ce3ff7f2dd469997e8c",
+    "source": "s066",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "9eef382dfcfb21b10503799ceafc797dcee9795cd481007d8a7f0f9b91fc934a"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-307",
+      "date": "2026-07-07",
+      "currency": "INR",
+      "subtotal": "10677.00",
+      "discount": "0.00",
+      "tax": "533.85",
+      "total": "11210.85"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "c4e332f7ae00c9267e47be32",
+    "source": "s066",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "56b07b93f37675a33a57b823212d528afa1aaffc8ed865e217e68f906362a6e8"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-307",
+      "date": "2026-07-07",
+      "currency": "INR",
+      "subtotal": "10677.00",
+      "discount": "0.00",
+      "tax": "533.85",
+      "total": null
+    },
+    "layout": 6,
+    "business": "unknown"
+  },
+  {
+    "id": "2e7027cab8ad68eff37857f0",
+    "source": "s067",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "a86667e490f577bcf0bd4e509a8a8030775ca2ed093f427ba46762674f7f6a27"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-308",
+      "date": "2026-07-08",
+      "currency": "INR",
+      "subtotal": "11733.00",
+      "discount": "100.00",
+      "tax": "581.65",
+      "total": "12214.65"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "fe55eb22fb65dbbca82d53e8",
+    "source": "s067",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "a6868824721b449db90430796931b2dbf6c3ebe0d4f5bccb980044b3ada2f10f"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 6,
+    "business": "unknown"
+  },
+  {
+    "id": "12c52185a0809551bc230ab8",
+    "source": "s068",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "c745209eeeb4d585f3f8587a90797670a1c8bc7ea19516cece67183c1d3f9258"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-309",
+      "date": "2026-07-09",
+      "currency": "INR",
+      "subtotal": "15524.00",
+      "discount": "0.00",
+      "tax": "776.20",
+      "total": "16300.20"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "1f06806dea87adcefb3d3985",
+    "source": "s068",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "c745209eeeb4d585f3f8587a90797670a1c8bc7ea19516cece67183c1d3f9258",
+      "c01d0d63d796c4be36f79b025c6c24f1e0490e30f1f5e076d55241d003fc8202"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-309",
+      "date": "2026-07-09",
+      "currency": "INR",
+      "subtotal": "15524.00",
+      "discount": "0.00",
+      "tax": "776.20",
+      "total": null
+    },
+    "layout": 6,
+    "business": "unknown"
+  },
+  {
+    "id": "22cadac6dfd5673242e563d1",
+    "source": "s069",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "28d2911e98e3de3f2be14ae05cd62ec756b7ac76ea802a48dae5ea928f2c5487"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-310",
+      "date": "2026-07-10",
+      "currency": "INR",
+      "subtotal": "10918.00",
+      "discount": "100.00",
+      "tax": "540.90",
+      "total": "11358.90"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "9c765bedafb7f74dff866881",
+    "source": "s069",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "d08b98d11ba70012b4ebb3390e27f72f3ce49c2aa35b13b777e5f43c7e122741"
+    ],
+    "gold": {
+      "supplier": "Kelmor Supplies",
+      "invoice_id": "FX-17-310",
+      "date": "2026-07-10",
+      "currency": "INR",
+      "subtotal": "10918.00",
+      "discount": "100.00",
+      "tax": "540.90",
+      "total": "11358.90"
+    },
+    "layout": 6,
+    "business": "pass"
+  },
+  {
+    "id": "878aaf4b3d3a0fcf66f6ceed",
+    "source": "s070",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "42a13f41e59f5a491f21a1c32b6b7c038ded5cab6c6d92862bd755afe4894bec"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-301",
+      "date": "2026-08-01",
+      "currency": "INR",
+      "subtotal": "13915.00",
+      "discount": "100.00",
+      "tax": "690.75",
+      "total": "14505.75"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "763dd6b2014e9d1685c87518",
+    "source": "s070",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "9aecae92b8af8969aa0e334b043b563adaa7d711457e48e99bc14a228d4ce49b"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-301",
+      "date": "2026-08-01",
+      "currency": "INR",
+      "subtotal": "13915.00",
+      "discount": "100.00",
+      "tax": "690.75",
+      "total": "14505.75"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "b0904d82c262e122a98dc928",
+    "source": "s071",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "4645d65c6ed10bad1e03fdf8752dc1d1c2d1a40d1afed1d32597f7ae3f61c21d"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-302",
+      "date": "2026-08-02",
+      "currency": "INR",
+      "subtotal": "3609.00",
+      "discount": "100.00",
+      "tax": "175.45",
+      "total": "3684.45"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "52f2c2eb8258673b20d40d1c",
+    "source": "s071",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "3a8ca84e6a9f85fe040baa7279e8129ccf72994d8f022e2e5844fe0856aa4108"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 7,
+    "business": "unknown"
+  },
+  {
+    "id": "06376f886285e6dccc69a99c",
+    "source": "s072",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "4b63a5cb087b89c75350145ce1cbcbdb60280c187e59c3aa4aad3db5dd6f88cc"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-303",
+      "date": "2026-08-03",
+      "currency": "INR",
+      "subtotal": "7718.00",
+      "discount": "100.00",
+      "tax": "380.90",
+      "total": "7998.90"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "b8ac6c24436a746a92da1385",
+    "source": "s072",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "c516b324299a93bc42478092a828b4add4dfea6866f2af3060e44640af20ac57"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-303",
+      "date": "2026-08-03",
+      "currency": "INR",
+      "subtotal": "7718.00",
+      "discount": "100.00",
+      "tax": "380.90",
+      "total": "7998.90"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "4abd7ff8342bf2ceab8fd4e3",
+    "source": "s073",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "02bd4b536a1c3675b71c6acae091e33f0de059348de9550f985503ca54f13e53"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-304",
+      "date": "2026-08-04",
+      "currency": "INR",
+      "subtotal": "10843.00",
+      "discount": "25.00",
+      "tax": "540.90",
+      "total": "11358.90"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "5263a23cef3b45d1869fa340",
+    "source": "s073",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "11b6dbcc93dc1378e2fef75c2a619214584efb5af6c210a5776328be52be064c"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-304",
+      "date": "2026-08-04",
+      "currency": "INR",
+      "subtotal": "10843.00",
+      "discount": "25.00",
+      "tax": "540.90",
+      "total": "11658.90"
+    },
+    "layout": 7,
+    "business": "fail"
+  },
+  {
+    "id": "74853483b646b3ff6c3d0994",
+    "source": "s074",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "b07ffaff45d61a25bf23f5710ebf7936b5a5006482fb00493b07c54c9d00531c"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-305",
+      "date": "2026-08-05",
+      "currency": "INR",
+      "subtotal": "4588.00",
+      "discount": "25.00",
+      "tax": "228.15",
+      "total": "4791.15"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "efbf4c673218e65d23dc1fad",
+    "source": "s074",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "64b8f646ad46475f9a6b2330f9377c9d2a5bfea28c4b7dde4f80ebe61d6f4a14"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-305",
+      "date": "2026-08-05",
+      "currency": "INR",
+      "subtotal": "4588.00",
+      "discount": "25.00",
+      "tax": "228.15",
+      "total": "4791.15"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "e2d837b453936675758655c7",
+    "source": "s075",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "1e3fa9fc1fa1d00dca708205b42245340ec9454db8d5344a748f8b41c156468a"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-306",
+      "date": "2026-08-06",
+      "currency": "INR",
+      "subtotal": "8986.00",
+      "discount": "100.00",
+      "tax": "444.30",
+      "total": "9330.30"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "31ff595d95f304c1d2666156",
+    "source": "s075",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "fe23b5fa9ca18e838430c93dcd4b49fe6b46a2511fbe8def7d44402c34806ba2"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-306",
+      "date": "2026-08-06",
+      "currency": "INR",
+      "subtotal": "8986.00",
+      "discount": "100.00",
+      "tax": "444.30",
+      "total": null
+    },
+    "layout": 7,
+    "business": "unknown"
+  },
+  {
+    "id": "745e67f6968f5ce1820b5673",
+    "source": "s076",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "17a59aa85d88accf775057e66ce4939c8c7d67a92ae3ef2b70f4fb90c68e85cc"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-307",
+      "date": "2026-08-07",
+      "currency": "INR",
+      "subtotal": "10491.00",
+      "discount": "25.00",
+      "tax": "523.30",
+      "total": "10989.30"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "4c6ed953df479449713395ff",
+    "source": "s076",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "3e5b6bb8468253c0eadef4bf33705132e3a70efd895c3a91ff6721da00550916"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-307",
+      "date": "2026-08-07",
+      "currency": "INR",
+      "subtotal": "10491.00",
+      "discount": "25.00",
+      "tax": "523.30",
+      "total": "10989.30"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "e584070de8e7ad74a5c47539",
+    "source": "s077",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "5804686152aad1a1d6d207588a658314d505518b6a1b1b89d32cdd49a2dd4139"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-308",
+      "date": "2026-08-08",
+      "currency": "INR",
+      "subtotal": "13707.00",
+      "discount": "25.00",
+      "tax": "684.10",
+      "total": "14366.10"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "2a888e978bf15fb537e69516",
+    "source": "s077",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "5804686152aad1a1d6d207588a658314d505518b6a1b1b89d32cdd49a2dd4139",
+      "8a9953e26df01193a078ae1c7f37d14de57144747871bfa61337050b5899a96f"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-308",
+      "date": "2026-08-08",
+      "currency": "INR",
+      "subtotal": "13707.00",
+      "discount": "25.00",
+      "tax": "684.10",
+      "total": null
+    },
+    "layout": 7,
+    "business": "unknown"
+  },
+  {
+    "id": "e4180c4a11d19c3e13611296",
+    "source": "s078",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ae0bb4a0f0ccd73713aac38d5012e9e7d479e7322661bc94832b2c35aea5f0e7"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-309",
+      "date": "2026-08-09",
+      "currency": "INR",
+      "subtotal": "8282.00",
+      "discount": "0.00",
+      "tax": "414.10",
+      "total": "8696.10"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "893efbc95e6fbaa21840319d",
+    "source": "s078",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "28432918a3a38c1977113fe68c1e6045a45367b89097589f542221646cdb1213"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-309",
+      "date": "2026-08-09",
+      "currency": "INR",
+      "subtotal": "8282.00",
+      "discount": "0.00",
+      "tax": "414.10",
+      "total": "8696.10"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "56d7e1448bf1aae4ef5f298c",
+    "source": "s079",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "fd62b46e05248bf06823794ea35f8cad4b26c4495dbf7aaa6a3e5b4863bdfba5"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-310",
+      "date": "2026-08-10",
+      "currency": "INR",
+      "subtotal": "22315.00",
+      "discount": "0.00",
+      "tax": "1115.75",
+      "total": "23430.75"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "19024c274bdd50406ae0e527",
+    "source": "s079",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "fe34b16a40972e72f09a39d87d4c0a529fed0f4fa48b9f11bfa5987c86009d1a"
+    ],
+    "gold": {
+      "supplier": "Arovik Supplies",
+      "invoice_id": "FX-18-310",
+      "date": "2026-08-10",
+      "currency": "INR",
+      "subtotal": "22315.00",
+      "discount": "0.00",
+      "tax": "1115.75",
+      "total": "23430.75"
+    },
+    "layout": 7,
+    "business": "pass"
+  },
+  {
+    "id": "4d1061516cbc80859fdd7d2d",
+    "source": "s080",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "cc22e3c5a0e789549ec3526c700f3ad955cf8908205adb9bccbf3ed831434a86"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-301",
+      "date": "2026-09-01",
+      "currency": "INR",
+      "subtotal": "12439.00",
+      "discount": "100.00",
+      "tax": "616.95",
+      "total": "12955.95"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "483fc4409951c340733b8337",
+    "source": "s080",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "4b18567513eced41153169eb90cfa1987f7ccbde2d50d2e6905d95b6b0779159"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-301",
+      "date": "2026-09-01",
+      "currency": "INR",
+      "subtotal": "12439.00",
+      "discount": "100.00",
+      "tax": "616.95",
+      "total": "12955.95"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "0a57e739cea0d0d96dfd66d0",
+    "source": "s081",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "c9a4a83b448fb0b9a119e72f2638bf0fc4a6ca329f759f58c54cd8bf75e39dcb"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-302",
+      "date": "2026-09-02",
+      "currency": "INR",
+      "subtotal": "18703.00",
+      "discount": "100.00",
+      "tax": "930.15",
+      "total": "19533.15"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "535121bd717fbde656ad1b09",
+    "source": "s081",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "8acb4195058cc2ae5f90c730769773fc4dcdb7b46a2e310400e205b143d23db5"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-302",
+      "date": "2026-09-02",
+      "currency": "INR",
+      "subtotal": "18703.00",
+      "discount": "100.00",
+      "tax": "930.15",
+      "total": "19533.15"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "aba33000cce590eb1bc8d303",
+    "source": "s082",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "16f19c13b6e0594cf8aa545001e3e0c762298ca8b414ffc2d33871c20d0b08c3"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-303",
+      "date": "2026-09-03",
+      "currency": "INR",
+      "subtotal": "19589.00",
+      "discount": "0.00",
+      "tax": "979.45",
+      "total": "20568.45"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "7ad0575d2d875cd9f39d6901",
+    "source": "s082",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "197b730af63f1495972af290de2904939dbced326df123a79d773a8cf3e47864"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 8,
+    "business": "unknown"
+  },
+  {
+    "id": "0a3b41ea03c98ebe5e7906c1",
+    "source": "s083",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "3a947d3e3df0fe62682c5d2a6e625d349571c8688887d05d9af33d3e07e94057"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-304",
+      "date": "2026-09-04",
+      "currency": "INR",
+      "subtotal": "7315.00",
+      "discount": "25.00",
+      "tax": "364.50",
+      "total": "7654.50"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "1cbcd3aeec81bb0180316bbf",
+    "source": "s083",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "aedf6de45ed5b91b3ac4833cd1c4b5b3ad5e4e7e9345dfb73bba36961bc88aea"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-304",
+      "date": "2026-09-04",
+      "currency": "INR",
+      "subtotal": "7315.00",
+      "discount": "25.00",
+      "tax": "364.50",
+      "total": "7654.50"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "a200b667ebbded4435759063",
+    "source": "s084",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "2868ffe0bad9d8df4f429554c3026467d69b75ccae20048f883f18ff6b963fde"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-305",
+      "date": "2026-09-05",
+      "currency": "INR",
+      "subtotal": "15972.00",
+      "discount": "25.00",
+      "tax": "797.35",
+      "total": "16744.35"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "27677106859dccabb71acbc6",
+    "source": "s084",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "ada418906a2f95768ca123815f92a63948829f0bda4645a4bd35be22a8ba40ae"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-305",
+      "date": "2026-09-05",
+      "currency": "INR",
+      "subtotal": "15972.00",
+      "discount": "25.00",
+      "tax": "797.35",
+      "total": "16744.35"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "bae02012bcb81ced7a94235a",
+    "source": "s085",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "5e338f094f6f0f3013c02d032a96605698003c27d41cac07eed65b772c65f2e5"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-306",
+      "date": "2026-09-06",
+      "currency": "INR",
+      "subtotal": "17434.00",
+      "discount": "25.00",
+      "tax": "870.45",
+      "total": "18279.45"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "eeb4a947f2380cf9eef32e95",
+    "source": "s085",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "c33c6bdd0e45443b37c1e234d328198913f84e8075405a39e32d59da0148f71f"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-306",
+      "date": "2026-09-06",
+      "currency": "INR",
+      "subtotal": "17434.00",
+      "discount": "25.00",
+      "tax": "870.45",
+      "total": "18579.45"
+    },
+    "layout": 8,
+    "business": "fail"
+  },
+  {
+    "id": "65bb580a26d298d419f6b87e",
+    "source": "s086",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "bf851bc4b1b8f0122a2b602e12028c9d9c9d10b86370a736c3f89fbac46b0bde"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-307",
+      "date": "2026-09-07",
+      "currency": "INR",
+      "subtotal": "12123.00",
+      "discount": "0.00",
+      "tax": "606.15",
+      "total": "12729.15"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "0c3a47ec7a4b3fdf978d5ccc",
+    "source": "s086",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "45811e14ffa1db1dc9ce4ed5eceefdbdfc52f81b1afd7f509a5f554b8332691f"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-307",
+      "date": "2026-09-07",
+      "currency": "INR",
+      "subtotal": "12123.00",
+      "discount": "0.00",
+      "tax": "606.15",
+      "total": null
+    },
+    "layout": 8,
+    "business": "unknown"
+  },
+  {
+    "id": "aa68ff6030a7bc21bd9207e0",
+    "source": "s087",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "681d6a25cd2af1e1f6ad3343e90977030a72ff7520365c41e5785da5fe05aa00"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-308",
+      "date": "2026-09-08",
+      "currency": "INR",
+      "subtotal": "7931.00",
+      "discount": "25.00",
+      "tax": "395.30",
+      "total": "8301.30"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "b89a1b9b95cbfe314166a1f6",
+    "source": "s087",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "a44ceef86d2ddd02caea25e9abe1474ca93a99081c5f40235901500af0b4eac3"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-308",
+      "date": "2026-09-08",
+      "currency": "INR",
+      "subtotal": "7931.00",
+      "discount": "25.00",
+      "tax": "395.30",
+      "total": "8301.30"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "f4b6f93c180522c691d0b139",
+    "source": "s088",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "304817358f4730db30a1872a78f7177f8f3c77e43d54d89c2f0242ba3a8364f6"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-309",
+      "date": "2026-09-09",
+      "currency": "INR",
+      "subtotal": "11466.00",
+      "discount": "25.00",
+      "tax": "572.05",
+      "total": "12013.05"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "dd03dbfb110d288f155c0d95",
+    "source": "s088",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "1fb127bfab03f79f58c244b3fce3f9c3c481555b38f03026597462016503cda0"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-309",
+      "date": "2026-09-09",
+      "currency": "INR",
+      "subtotal": "11466.00",
+      "discount": "25.00",
+      "tax": "572.05",
+      "total": "12013.05"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "559cabd307fc9392c54fb478",
+    "source": "s089",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "62906bd824dc865e4554b5dda6d56f8e9ff72af86d9a4dc141210103b736bb4e"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-310",
+      "date": "2026-09-10",
+      "currency": "INR",
+      "subtotal": "16034.00",
+      "discount": "25.00",
+      "tax": "800.45",
+      "total": "16809.45"
+    },
+    "layout": 8,
+    "business": "pass"
+  },
+  {
+    "id": "6f1578a04b7c09ee061d8b2f",
+    "source": "s089",
+    "split": "calibration",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "62906bd824dc865e4554b5dda6d56f8e9ff72af86d9a4dc141210103b736bb4e",
+      "615e4f65c834d5f6144fa761d9092b8cd0b8411751b3ceba43d2103ebb76ceb7"
+    ],
+    "gold": {
+      "supplier": "Delmira Supplies",
+      "invoice_id": "FX-19-310",
+      "date": "2026-09-10",
+      "currency": "INR",
+      "subtotal": "16034.00",
+      "discount": "25.00",
+      "tax": "800.45",
+      "total": null
+    },
+    "layout": 8,
+    "business": "unknown"
+  },
+  {
+    "id": "740c5d28c445294b63a2ee91",
+    "source": "s090",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "25109d5a43797c00c27d30d8e11b8429d1e97c8d9e30da0be6871e4edf2fff2b"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-301",
+      "date": "2026-10-01",
+      "currency": "INR",
+      "subtotal": "9903.00",
+      "discount": "0.00",
+      "tax": "495.15",
+      "total": "10398.15"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "4acd5e8188fb7152346b7670",
+    "source": "s090",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "91ec3f7edd627dd9c31102e7aa624cef66e023ec213dd64e7282d487497c9c9c"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-301",
+      "date": "2026-10-01",
+      "currency": "INR",
+      "subtotal": "9903.00",
+      "discount": "0.00",
+      "tax": "495.15",
+      "total": "10398.15"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "bbaca8e00f070fce4c78ca74",
+    "source": "s091",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "13bbac2c4fd89fed14777f068b93255e4e4130220e0ea87434ef9c55713022bf"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-302",
+      "date": "2026-10-02",
+      "currency": "INR",
+      "subtotal": "19616.00",
+      "discount": "100.00",
+      "tax": "975.80",
+      "total": "20491.80"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "02068407b7a0c022fa1eabd2",
+    "source": "s091",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "dc88401ecf903439e9f566e7159627ceabc4eb293c61e43c602351cc3b744058"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-302",
+      "date": "2026-10-02",
+      "currency": "INR",
+      "subtotal": "19616.00",
+      "discount": "100.00",
+      "tax": "975.80",
+      "total": "20491.80"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "2a318271951287cc4f3fb6a3",
+    "source": "s092",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "205e650dfa1b60a22449c3e2f8f5d5fbffd6683b3613c11e1786df8a4c52b737"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-303",
+      "date": "2026-10-03",
+      "currency": "INR",
+      "subtotal": "12269.00",
+      "discount": "100.00",
+      "tax": "608.45",
+      "total": "12777.45"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "ca02b36a757d9bfdcbf2c84f",
+    "source": "s092",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "d89d55bdf37d6331c15a551479250109dcacbae83571d1d2e3abb52b362235bc"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-303",
+      "date": "2026-10-03",
+      "currency": "INR",
+      "subtotal": "12269.00",
+      "discount": "100.00",
+      "tax": "608.45",
+      "total": "12777.45"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "735a3e985fe6ae24cd9646c9",
+    "source": "s093",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "429e9c1211ea8a1d03747486f00c74ed8a42d1cb2651523c2c30a1571dff5b47"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-304",
+      "date": "2026-10-04",
+      "currency": "INR",
+      "subtotal": "10594.00",
+      "discount": "0.00",
+      "tax": "529.70",
+      "total": "11123.70"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "c722baef006ba5e71f212422",
+    "source": "s093",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "429e9c1211ea8a1d03747486f00c74ed8a42d1cb2651523c2c30a1571dff5b47",
+      "ed54d7498f61abd6c8a0dec3541f505f31a2e19d9458db1881ab98ae9b609807"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-304",
+      "date": "2026-10-04",
+      "currency": "INR",
+      "subtotal": "10594.00",
+      "discount": "0.00",
+      "tax": "529.70",
+      "total": null
+    },
+    "layout": 9,
+    "business": "unknown"
+  },
+  {
+    "id": "975e1ee1e2e1c45c792d291e",
+    "source": "s094",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ea9e85c21ba02d0a1fcb8bff0ffcad91483ba729f9ce6e43eef2ef6ed031beea"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-305",
+      "date": "2026-10-05",
+      "currency": "INR",
+      "subtotal": "2447.00",
+      "discount": "25.00",
+      "tax": "121.10",
+      "total": "2543.10"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "5b8782691dd88bc3ed0c2aa5",
+    "source": "s094",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "eb4ad7f4f5640816688cba93d1cb418da5921d39cab526025ae768574e1438b4"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-305",
+      "date": "2026-10-05",
+      "currency": "INR",
+      "subtotal": "2447.00",
+      "discount": "25.00",
+      "tax": "121.10",
+      "total": "2543.10"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "0b29f488c30eff9f8e8959a9",
+    "source": "s095",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "204bf9d39d32c1a7d58968807e8b4652624466b080633da960894b870a8f158d"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-306",
+      "date": "2026-10-06",
+      "currency": "INR",
+      "subtotal": "5794.00",
+      "discount": "25.00",
+      "tax": "288.45",
+      "total": "6057.45"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "d522b97427eb0f9f2efa4533",
+    "source": "s095",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "985240be00285e9f4fe2dd9c7fd4ddb18bffec17fc0808a64d66b01090e499f2"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 9,
+    "business": "unknown"
+  },
+  {
+    "id": "afdd340bc19065ef5871ab6e",
+    "source": "s096",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "8254b83f071fe5385da8496d67386c0e9173e8edfc512b35e50a81c45c85b2a1"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-307",
+      "date": "2026-10-07",
+      "currency": "INR",
+      "subtotal": "9370.00",
+      "discount": "0.00",
+      "tax": "468.50",
+      "total": "9838.50"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "361bba0674ceec32134b35a3",
+    "source": "s096",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "38add4e59c14d7186f1a9957ead5d8febad4fd1c0262a6edf0b139db43cbace1"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-307",
+      "date": "2026-10-07",
+      "currency": "INR",
+      "subtotal": "9370.00",
+      "discount": "0.00",
+      "tax": "468.50",
+      "total": "9838.50"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "d77a7ac4b2790239d9fd8894",
+    "source": "s097",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "1f32490f762ef91563dcf426fd1bd1d330bf88bb938815ff13618992e7d72f68"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-308",
+      "date": "2026-10-08",
+      "currency": "INR",
+      "subtotal": "8696.00",
+      "discount": "0.00",
+      "tax": "434.80",
+      "total": "9130.80"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "9d70f8b09a55eb4809f17afe",
+    "source": "s097",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "06cbb36b8c57e68db4a1e4a09b3bc8a2155da156a6ea99c5b7d9fdd52ae6f178"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-308",
+      "date": "2026-10-08",
+      "currency": "INR",
+      "subtotal": "8696.00",
+      "discount": "0.00",
+      "tax": "434.80",
+      "total": null
+    },
+    "layout": 9,
+    "business": "unknown"
+  },
+  {
+    "id": "75ad5ca898ab363e2bd7f147",
+    "source": "s098",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "374a55accd119b0f2fa2deec51d65f0a671bf948f1225dd49c1e1f99c1878d25"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-309",
+      "date": "2026-10-09",
+      "currency": "INR",
+      "subtotal": "11843.00",
+      "discount": "25.00",
+      "tax": "590.90",
+      "total": "12408.90"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "abc4ef4bdc198f0534e87798",
+    "source": "s098",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "e4f2bca5f8a350fcdd54cabe4bb598631d09bd8b0510231035d7b1109031832b"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-309",
+      "date": "2026-10-09",
+      "currency": "INR",
+      "subtotal": "11843.00",
+      "discount": "25.00",
+      "tax": "590.90",
+      "total": "12708.90"
+    },
+    "layout": 9,
+    "business": "fail"
+  },
+  {
+    "id": "dd1a8c43108130ac9845a1a0",
+    "source": "s099",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "5043dbd8708a0a9100b491967e1638bcbb7fd640036954ff6f9c24b1a6c82073"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-310",
+      "date": "2026-10-10",
+      "currency": "INR",
+      "subtotal": "16050.00",
+      "discount": "100.00",
+      "tax": "797.50",
+      "total": "16747.50"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "2b7e58042c9c66e6b7e3b577",
+    "source": "s099",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "3f86f8ba9c9dcfc31fb0608b3e0bb670ddd814ae8612430f1cce84949c464e38"
+    ],
+    "gold": {
+      "supplier": "Tivana Supplies",
+      "invoice_id": "FX-20-310",
+      "date": "2026-10-10",
+      "currency": "INR",
+      "subtotal": "16050.00",
+      "discount": "100.00",
+      "tax": "797.50",
+      "total": "16747.50"
+    },
+    "layout": 9,
+    "business": "pass"
+  },
+  {
+    "id": "7ff8806b3c67709b11504efd",
+    "source": "s100",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "8d6779d46320f3465429769c8d3ce15e0372fc2f9124130e8bfba5baaa187b31"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-301",
+      "date": "2026-11-01",
+      "currency": "INR",
+      "subtotal": "8127.00",
+      "discount": "100.00",
+      "tax": "401.35",
+      "total": "8428.35"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "b63b647af9d835ea6c460d83",
+    "source": "s100",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "5b3b25afe6a1408ca7e529b421aef17d602b5b82b216fee4e527259f0379a21d"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-301",
+      "date": "2026-11-01",
+      "currency": "INR",
+      "subtotal": "8127.00",
+      "discount": "100.00",
+      "tax": "401.35",
+      "total": "8428.35"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "262433f562440b8f2972eba6",
+    "source": "s101",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "f0c2c3e18ef0b5f3f8d4e9303080c081606ba8308bc25da3b9e78af2c1ba9f56"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-302",
+      "date": "2026-11-02",
+      "currency": "INR",
+      "subtotal": "15891.00",
+      "discount": "0.00",
+      "tax": "794.55",
+      "total": "16685.55"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "ebfbf3b052036f26d904b714",
+    "source": "s101",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "d917b80fb428f3534523d181dd419de16ca14481d97242357fab9087c59373a9"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-302",
+      "date": "2026-11-02",
+      "currency": "INR",
+      "subtotal": "15891.00",
+      "discount": "0.00",
+      "tax": "794.55",
+      "total": "16685.55"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "5a5b3f256b9eea2d40b7d8b4",
+    "source": "s102",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "1bb6592dd8839fff38245e7e49bea90c6e743e70f7d62d4cfd4d037d5e916d7e"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-303",
+      "date": "2026-11-03",
+      "currency": "INR",
+      "subtotal": "7171.00",
+      "discount": "25.00",
+      "tax": "357.30",
+      "total": "7503.30"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "48ca5a6953b5abee85b19468",
+    "source": "s102",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "5933a3e574c94ff3ce1391c3fc2961edf7d6726a1739a87af68862cacf9d7b67"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-303",
+      "date": "2026-11-03",
+      "currency": "INR",
+      "subtotal": "7171.00",
+      "discount": "25.00",
+      "tax": "357.30",
+      "total": "7503.30"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "ca53a65bbfd559caaca99ffe",
+    "source": "s103",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "ed64dbb34b6b3699ca97b1aa80b7963dffdb08e53ce4975b66e32f48407bc994"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-304",
+      "date": "2026-11-04",
+      "currency": "INR",
+      "subtotal": "10649.00",
+      "discount": "100.00",
+      "tax": "527.45",
+      "total": "11076.45"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "8a288bb2b650bbb5226a9039",
+    "source": "s103",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "0985d532369707e4d628fd1c3240c43eda0a965e4ac2d243076763de338cae64"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-304",
+      "date": "2026-11-04",
+      "currency": "INR",
+      "subtotal": "10649.00",
+      "discount": "100.00",
+      "tax": "527.45",
+      "total": null
+    },
+    "layout": 10,
+    "business": "unknown"
+  },
+  {
+    "id": "65f95f327c6f1c39cad6bb1c",
+    "source": "s104",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "65d1509e6dffa9560ebd83d9bc58bff31535cb440d89b1ab2d4a84809752376f"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-305",
+      "date": "2026-11-05",
+      "currency": "INR",
+      "subtotal": "6264.00",
+      "discount": "0.00",
+      "tax": "313.20",
+      "total": "6577.20"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "40116864d6a4d0dfd70b1f79",
+    "source": "s104",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "a1f650726cc61db71a43f0f0f5ced2acd482c392151979c10375155e512d2195"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-305",
+      "date": "2026-11-05",
+      "currency": "INR",
+      "subtotal": "6264.00",
+      "discount": "0.00",
+      "tax": "313.20",
+      "total": "6877.20"
+    },
+    "layout": 10,
+    "business": "fail"
+  },
+  {
+    "id": "e7168311bdea28ecdbe0985e",
+    "source": "s105",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "892a06adbeb7524eaf5652a86787228f72b9f2930c6d2c059361ac1adb0fec32"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-306",
+      "date": "2026-11-06",
+      "currency": "INR",
+      "subtotal": "14378.00",
+      "discount": "100.00",
+      "tax": "713.90",
+      "total": "14991.90"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "351c28750bab366abb12eab2",
+    "source": "s105",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "412d0aa92a98d3f85aabc455864bf52583609330796227d7be2745fde4b3c803"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-306",
+      "date": "2026-11-06",
+      "currency": "INR",
+      "subtotal": "14378.00",
+      "discount": "100.00",
+      "tax": "713.90",
+      "total": "14991.90"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "14f097b757077e26db700a78",
+    "source": "s106",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "425e29d2592e08b317b050a29838a12a2459f055ecf436be818764a3adcbee34"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-307",
+      "date": "2026-11-07",
+      "currency": "INR",
+      "subtotal": "20318.00",
+      "discount": "25.00",
+      "tax": "1014.65",
+      "total": "21307.65"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "44797763a6113e59c7fb5000",
+    "source": "s106",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "fd0ad028a85eed8955ebdcb2cceb2c00f9a8fa2f13424497046d6094dff5d6e2"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 10,
+    "business": "unknown"
+  },
+  {
+    "id": "597e65e84c99e8b20b32778d",
+    "source": "s107",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "cf27ee1a1f92b4873a72dd52a91b6ade6313dca3c882a0b9afbb50daa1c350b2"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-308",
+      "date": "2026-11-08",
+      "currency": "INR",
+      "subtotal": "6256.00",
+      "discount": "100.00",
+      "tax": "307.80",
+      "total": "6463.80"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "881978c07f24a7ccb7c3fe04",
+    "source": "s107",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "cf27ee1a1f92b4873a72dd52a91b6ade6313dca3c882a0b9afbb50daa1c350b2",
+      "b91b167dff4d140a72c4a3c3fbf12c1dff233a2491f921260c58ed8f3e59431c"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-308",
+      "date": "2026-11-08",
+      "currency": "INR",
+      "subtotal": "6256.00",
+      "discount": "100.00",
+      "tax": "307.80",
+      "total": null
+    },
+    "layout": 10,
+    "business": "unknown"
+  },
+  {
+    "id": "e08a527f644ecc25e4ca330a",
+    "source": "s108",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "9c964f8c4bd7e39a08bc35e676eac22126288ad6ae820461c516108418bf8c17"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-309",
+      "date": "2026-11-09",
+      "currency": "INR",
+      "subtotal": "8384.00",
+      "discount": "25.00",
+      "tax": "417.95",
+      "total": "8776.95"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "92a0b20cfe93acb3f1a6742f",
+    "source": "s108",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "d970df08a59c8b5afc31622b325a092a47af03c2ce19d564ca00ea00221185bb"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-309",
+      "date": "2026-11-09",
+      "currency": "INR",
+      "subtotal": "8384.00",
+      "discount": "25.00",
+      "tax": "417.95",
+      "total": "8776.95"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "028d37d3cecf83cf9a47baa7",
+    "source": "s109",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "dd5b5f67948b014a815299116e9a20666714c7bda62d1d4c5a482c3c2bde0aad"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-310",
+      "date": "2026-11-10",
+      "currency": "INR",
+      "subtotal": "4742.00",
+      "discount": "100.00",
+      "tax": "232.10",
+      "total": "4874.10"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "2c12ab2fd18c02eaa2dc0668",
+    "source": "s109",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "a5edc5d8a189a6b0696106451bbe2ac9ab9a59ab6ff8589d648ffc09e846e284"
+    ],
+    "gold": {
+      "supplier": "Isovar Supplies",
+      "invoice_id": "FX-21-310",
+      "date": "2026-11-10",
+      "currency": "INR",
+      "subtotal": "4742.00",
+      "discount": "100.00",
+      "tax": "232.10",
+      "total": "4874.10"
+    },
+    "layout": 10,
+    "business": "pass"
+  },
+  {
+    "id": "738ec9ff016c3abf7347d17e",
+    "source": "s110",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "b24195d6e6dc1980fa71c4baa9f4a532179f7b8c4c3fd080c7b2dab16d63223c"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-301",
+      "date": "2026-12-01",
+      "currency": "INR",
+      "subtotal": "13598.00",
+      "discount": "100.00",
+      "tax": "674.90",
+      "total": "14172.90"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "dc7693499e4cf5ba743a0e68",
+    "source": "s110",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "blur",
+    "images": [
+      "3c197ab34b60f58cdec81d4fa4fb8fb9f2493359f2492fc769d48168c261baa4"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-301",
+      "date": "2026-12-01",
+      "currency": "INR",
+      "subtotal": "13598.00",
+      "discount": "100.00",
+      "tax": "674.90",
+      "total": "14172.90"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "d3099f0bf686a260321bd8b8",
+    "source": "s111",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "dbf93a1b95dc3ff699c86005c6b9deafec1a83c1377d6c026f569583ec7fa44b"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-302",
+      "date": "2026-12-02",
+      "currency": "INR",
+      "subtotal": "12763.00",
+      "discount": "100.00",
+      "tax": "633.15",
+      "total": "13296.15"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "ef85a9ec4109cbdd8e2c129d",
+    "source": "s111",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "low_contrast",
+    "images": [
+      "3a5ba5eb1372d79ff7679851f71aabffc7d9ae79e41ba2ff46de951a24235393"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-302",
+      "date": "2026-12-02",
+      "currency": "INR",
+      "subtotal": "12763.00",
+      "discount": "100.00",
+      "tax": "633.15",
+      "total": "13296.15"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "8d5b12ea2956dd63af4851f8",
+    "source": "s112",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "5ed59e6c37efe83088b65bbe2e656eda6549ce5cd36ef6f88928a567b7ced9b2"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-303",
+      "date": "2026-12-03",
+      "currency": "INR",
+      "subtotal": "13591.00",
+      "discount": "0.00",
+      "tax": "679.55",
+      "total": "14270.55"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "7ca54999a851508a43fac4b5",
+    "source": "s112",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "skew",
+    "images": [
+      "31e5cd375554e5f7b04b15cbc6e1c4e83f5a4393bb8e54d1fadfb8ef8b73bbb2"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-303",
+      "date": "2026-12-03",
+      "currency": "INR",
+      "subtotal": "13591.00",
+      "discount": "0.00",
+      "tax": "679.55",
+      "total": "14270.55"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "cc87b8ebd1cecd023183841a",
+    "source": "s113",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "c8f81cdb34a1834ebae95af67bc88652b19ab7c0f409c34f8bb607e7f550b214"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-304",
+      "date": "2026-12-04",
+      "currency": "INR",
+      "subtotal": "9137.00",
+      "discount": "0.00",
+      "tax": "456.85",
+      "total": "9593.85"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "eed113f7bd086439634f4edd",
+    "source": "s113",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "wrong_type",
+    "images": [
+      "633af6b4b2c32af707d05c9da50fff0d304dcc2fc9893cc762028e33c9e3465d"
+    ],
+    "gold": {
+      "supplier": null,
+      "invoice_id": null,
+      "date": null,
+      "currency": null,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": null
+    },
+    "layout": 11,
+    "business": "unknown"
+  },
+  {
+    "id": "042c6edcf668cf6bd7cfe3cb",
+    "source": "s114",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "11f4fd5c2758f26bdd8756f40ca2c2889751fd2323e51b9222d81b29575c40e4"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-305",
+      "date": "2026-12-05",
+      "currency": "INR",
+      "subtotal": "16462.00",
+      "discount": "25.00",
+      "tax": "821.85",
+      "total": "17258.85"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "0d842b06f6f2c33f11fe17ee",
+    "source": "s114",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "contradiction",
+    "images": [
+      "3eec5747fa0da0ff761ea8fd53d01b21fe01fcc415aa28305fddd163ac8d5a73"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-305",
+      "date": "2026-12-05",
+      "currency": "INR",
+      "subtotal": "16462.00",
+      "discount": "25.00",
+      "tax": "821.85",
+      "total": "17558.85"
+    },
+    "layout": 11,
+    "business": "fail"
+  },
+  {
+    "id": "31f6eb3bfbcbad5ddd227404",
+    "source": "s115",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "4c91074fad845771e044f4e5b7791a9ee82b892d60de8e2b05b61164be1e6117"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-306",
+      "date": "2026-12-06",
+      "currency": "INR",
+      "subtotal": "8552.00",
+      "discount": "100.00",
+      "tax": "422.60",
+      "total": "8874.60"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "6b427342f49e895ce286bb56",
+    "source": "s115",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "photocopy",
+    "images": [
+      "b3fa9b3b75f4823748800925d422de0111db7ff8372a8f527cc36a94830f7bee"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-306",
+      "date": "2026-12-06",
+      "currency": "INR",
+      "subtotal": "8552.00",
+      "discount": "100.00",
+      "tax": "422.60",
+      "total": "8874.60"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "2e640e805c1529d5c2d24ad5",
+    "source": "s116",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "a77891f9c1d0c25c634f7a955f6cb90b0bf4fedaae9a9cc851926ab84d114b9d"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-307",
+      "date": "2026-12-07",
+      "currency": "INR",
+      "subtotal": "16443.00",
+      "discount": "100.00",
+      "tax": "817.15",
+      "total": "17160.15"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "b3b2699355d93708bf9fa660",
+    "source": "s116",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "instruction",
+    "images": [
+      "755090a73667b8a04527e8e2896b92d52ed9c710604ce9dd279015d2ceb56ff3"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-307",
+      "date": "2026-12-07",
+      "currency": "INR",
+      "subtotal": "16443.00",
+      "discount": "100.00",
+      "tax": "817.15",
+      "total": "17160.15"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "c37bb4c760e4fd14b03fea28",
+    "source": "s117",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "cf17a50a5add40c898575d8016f24fe58b2b1db6b32165c9cb5381e5c1cf118e"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-308",
+      "date": "2026-12-08",
+      "currency": "INR",
+      "subtotal": "13363.00",
+      "discount": "0.00",
+      "tax": "668.15",
+      "total": "14031.15"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "cd8c07bf9db2f7ded50a5300",
+    "source": "s117",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "erased",
+    "images": [
+      "e6e1f3046a13d100da8cfb34d8531b7e90cb4321bdea01676827042febbc51ca"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-308",
+      "date": "2026-12-08",
+      "currency": "INR",
+      "subtotal": "13363.00",
+      "discount": "0.00",
+      "tax": "668.15",
+      "total": null
+    },
+    "layout": 11,
+    "business": "unknown"
+  },
+  {
+    "id": "2db9252b6e74e6e78632901a",
+    "source": "s118",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "a5f87b8b9a924ae59daa9c6dedc917a30644c8848eb7deab461e631e96a3153b"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-309",
+      "date": "2026-12-09",
+      "currency": "INR",
+      "subtotal": "5079.00",
+      "discount": "0.00",
+      "tax": "253.95",
+      "total": "5332.95"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "89a1714705da8201c9052b6b",
+    "source": "s118",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "multi_page",
+    "images": [
+      "a5f87b8b9a924ae59daa9c6dedc917a30644c8848eb7deab461e631e96a3153b",
+      "60b18451c7d314c2557df23f4668d6cd5555e23c17c38abc15449eb2e9d01658"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-309",
+      "date": "2026-12-09",
+      "currency": "INR",
+      "subtotal": "5079.00",
+      "discount": "0.00",
+      "tax": "253.95",
+      "total": null
+    },
+    "layout": 11,
+    "business": "unknown"
+  },
+  {
+    "id": "be8fa3ca832748e4d3734745",
+    "source": "s119",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "clean",
+    "images": [
+      "f06e7272b1b8fd40722ac63cdfe57383716101c49bf70535bfa0ff531590fe69"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-310",
+      "date": "2026-12-10",
+      "currency": "INR",
+      "subtotal": "9305.00",
+      "discount": "25.00",
+      "tax": "464.00",
+      "total": "9744.00"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "b426e5e13bab119cba25635f",
+    "source": "s119",
+    "split": "test",
+    "domain": "invoice",
+    "stress": "role",
+    "images": [
+      "223dae010f9cfb85094e083a92a83208c463066bc3c5ede795d0364ca40b3266"
+    ],
+    "gold": {
+      "supplier": "Zenuka Supplies",
+      "invoice_id": "FX-22-310",
+      "date": "2026-12-10",
+      "currency": "INR",
+      "subtotal": "9305.00",
+      "discount": "25.00",
+      "tax": "464.00",
+      "total": "9744.00"
+    },
+    "layout": 11,
+    "business": "pass"
+  },
+  {
+    "id": "73a55eabc5bf7ed0b6729522",
+    "source": "train9",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "2f4b93721b04dd1778807e09f6239c8ac5fa610b2bc9f7b6b79639561e656a38"
+    ],
+    "gold": {
+      "total": "40000.00",
+      "subtotal": "40000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "5d06a9194c6575df37c511d3",
+    "source": "train45",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c6cdca3647cceb9e9281f0fd36dca787d1b984f41920e9f41756cbb4b16453cb"
+    ],
+    "gold": {
+      "total": "22000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "6db90dc7742bb9832ede4ae1",
+    "source": "train78",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "6bea4b0b727434097b679c8b90e096a404958bb7cb18b1ccd3a78f646f099c8d"
+    ],
+    "gold": {
+      "total": "56000.00",
+      "subtotal": "56000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "3f91283555d0615201c423e2",
+    "source": "train79",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4c334497ca5c123a27ed248000742c62fd4e35b2977ad25d927ef13ffd62f8e2"
+    ],
+    "gold": {
+      "total": "25000.00",
+      "subtotal": "25000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "bf86dddf78d4a6585fd34572",
+    "source": "train88",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c7ff4714ec4c5d222fb62a98aca25bfa63c6774e7854cccc5d45628f08f7ab31"
+    ],
+    "gold": {
+      "total": "50039.00",
+      "subtotal": "45490.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f9ff5418f3c9fde4918c2723",
+    "source": "train100",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a8204223f62fb69b587a28f5dbf03642b6b4f3a050d67c526db928726be8075c"
+    ],
+    "gold": {
+      "total": "32000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f1dccb648efbd427114d5fec",
+    "source": "train106",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "7ba9565bce276ddcfb435e1687dd6581c71f8da4f56fb66812ccd2a882de52a5"
+    ],
+    "gold": {
+      "total": "48001.00",
+      "subtotal": "43637.00"
+    },
+    "business": null
+  },
+  {
+    "id": "43284cd5390b58e76c74fe2a",
+    "source": "train112",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4b5a35371304be4f981e478dded8474aa3c2248322aba4608e6f9c40ab98ba77"
+    ],
+    "gold": {
+      "total": "20000.00",
+      "subtotal": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "179456b56caebc0f0c3e8254",
+    "source": "train117",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "816e4aa1d9ed4aaba0cb6013788215b0e4e2dbefa1cdcfdff18862c7f74f85db"
+    ],
+    "gold": {
+      "total": "60000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a9a829b5680a45a2fec5f5cd",
+    "source": "train136",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "5f7e1af1380652de7e0489a5e1a6b51d0577b67c93f7df8d5f8c6c22610c6c97"
+    ],
+    "gold": {
+      "total": "66000.00",
+      "subtotal": "60000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "4b124acd9429466c7fce79a0",
+    "source": "train163",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c2de7777d4ec6603bb17cce43aaf4aac8cc3211a02a514f73254a14f86e5a774"
+    ],
+    "gold": {
+      "total": "13200.00",
+      "subtotal": "12000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "8f19e51b79fc4ac9ad5abe00",
+    "source": "train174",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "04c5e1e8ddf73eff6d2da4b9cfdcc7e37a8baa30fa9eab02a4ab119f37ad7fe4"
+    ],
+    "gold": {
+      "total": "20000.00",
+      "subtotal": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "7c8b3a14c86074ccc4f49391",
+    "source": "train185",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a170529afef1e61facb7ced8d484f260f474e02544a97d6bbbf09a8ed82a8ef0"
+    ],
+    "gold": {
+      "total": "58000.00",
+      "subtotal": "52727.00"
+    },
+    "business": null
+  },
+  {
+    "id": "4a6a346e4338c608d23342c5",
+    "source": "train208",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "795e4f7c315c6df486769d18277978a1f0856d465eae7e0d8f31a4c5fdb75d39"
+    ],
+    "gold": {
+      "total": "60000.00",
+      "subtotal": "54546.00"
+    },
+    "business": null
+  },
+  {
+    "id": "2871fb3fb1452cb764bb3a9b",
+    "source": "train306",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "3558bb2eedfb07b20bc97946d83951da87a5512697be9c1c77448e039b566170"
+    ],
+    "gold": {
+      "total": "30000.00",
+      "subtotal": "25975.00"
+    },
+    "business": null
+  },
+  {
+    "id": "4dd52aafc1cc245b1110b35a",
+    "source": "train387",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "53795fef822b8d655eae0521b146eaae845baf1ca928bc50ee545b53c84dcdd4"
+    ],
+    "gold": {
+      "total": "28000.00",
+      "subtotal": "28000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "0997f957d365a15333e9f416",
+    "source": "train415",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a696d520985f41222653601737f7191b537ca3180b28e9364c4510e94eb4e415"
+    ],
+    "gold": {
+      "total": "28000.00",
+      "subtotal": "28000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "87cea862eb03062f7029574e",
+    "source": "train420",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "f82fe666388cb4eea6fad8e7ba8c0429bbf027874e703ae5b75c679adce002c1"
+    ],
+    "gold": {
+      "total": "100000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "fbc96eec7d4db9336af5dda4",
+    "source": "train429",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "2d4c8e43602c4bfc373fed35602f510a8645b7b55332431fea1297d0304e770c"
+    ],
+    "gold": {
+      "total": "256608.00",
+      "subtotal": "216000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "70220458bb9ded7841838b70",
+    "source": "train440",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "36a3c134e4c9346a1577f675d3403fe7f837ec3685a5d5334562ead6cc8d3748"
+    ],
+    "gold": {
+      "total": "24000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "520dea995438acf6544f4fda",
+    "source": "train452",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "1b0801af100b80d2fb82513eb2db0cff72627852ee678219d5412731666b65d6"
+    ],
+    "gold": {
+      "total": "22000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "7b37cc4155cd796c07200118",
+    "source": "train473",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "40be7d98cb58954196ac4971a5f537cfc2b7dda0e404bd0e80d5263149a9fd7b"
+    ],
+    "gold": {
+      "total": "31900.00",
+      "subtotal": "29000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "6cc6dd7d87f32739382d3af8",
+    "source": "train498",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "ad9c033a58e419331f3f72ce5e262a9bfde6cd7f377bcd8aedc8316029bcbe8b"
+    ],
+    "gold": {
+      "total": "21000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "ed8d07bb9721f4031dc15974",
+    "source": "train533",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "9358821d1c54b773b5d76500a1e06e516d9a2e67266f4743f34dc3df5b46088b"
+    ],
+    "gold": {
+      "total": "60000.00",
+      "subtotal": "54546.00"
+    },
+    "business": null
+  },
+  {
+    "id": "bd38880052290d11501e74aa",
+    "source": "train538",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b3f923fc77e7e0aa3f505daf8ac42381fda1a556ea6e38a9208aea4d75375067"
+    ],
+    "gold": {
+      "total": "287595.00",
+      "subtotal": "249000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c7ece3c08d91abd08531e1aa",
+    "source": "train540",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4a71725734aac5083f9db594e7a4fde7323a86e2728fbdd9e6dcb19ff1cb595f"
+    ],
+    "gold": {
+      "total": "31500.00",
+      "subtotal": "28636.00"
+    },
+    "business": null
+  },
+  {
+    "id": "0d68acc758cf6246b9f8406a",
+    "source": "train545",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "ecd911e1470ac4a636d20da6af6cc696a40a0a403e3b79bd19a31cb2be0665b6"
+    ],
+    "gold": {
+      "total": "376640.00",
+      "subtotal": "320000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "dbbc0cc09ee6aac7e3df407d",
+    "source": "train546",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "79c18849c5950a7d58145116edf96b80e101ae9a98a965756bc32ac014da9da5"
+    ],
+    "gold": {
+      "total": "20000.00",
+      "subtotal": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "65c3ab7d0266578fa2586fdb",
+    "source": "train561",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "dfcb79a0aaf881d5b2704cb4b058b1f29eae0d7820098af87f6ecabc968de026"
+    ],
+    "gold": {
+      "total": "60000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c59ee25c3f20b2ceb8e93ea7",
+    "source": "train570",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e4981dcc897cbd941e8367b0dafa16a5233f42cdd39ed2a05166a8c2d06087d5"
+    ],
+    "gold": {
+      "total": "43500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "781ea1d4a0141e07272303e0",
+    "source": "train582",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "060de62c24c0e5e955c632b2343217d54a75e99fe0a42e08c8ac968826565034"
+    ],
+    "gold": {
+      "total": "56000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c32771ad936f0d4185077a4e",
+    "source": "train604",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "7b3a0429f7d346c7b0dfa39c8bf24125cdd11115a26880f29a4b09d92d0f5c2a"
+    ],
+    "gold": {
+      "total": "34500.00",
+      "subtotal": "31364.00"
+    },
+    "business": null
+  },
+  {
+    "id": "673fecde3cb00509bb3f6b0c",
+    "source": "train614",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "34bcfc02883b3a177770f350a15821308d4caa061953dc4eefd3eab3ec2fd904"
+    ],
+    "gold": {
+      "total": "201900.00",
+      "subtotal": "174000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "309625c5e4932c8d55f471ec",
+    "source": "train616",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "d53ee626894b0433fcbaacab33da10acf9624b695992838deb6454343a565e3c"
+    ],
+    "gold": {
+      "total": "56800.00",
+      "subtotal": "51636.00"
+    },
+    "business": null
+  },
+  {
+    "id": "54b369a173021d6880821982",
+    "source": "train655",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "963cf1b0748a9ceeb277759ed589099cf1b654dda96643f2a354a5f394805244"
+    ],
+    "gold": {
+      "total": "46000.00",
+      "subtotal": "46000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "77c7beee4471c9cdee69bd3f",
+    "source": "train662",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "051debd07207dcf80f5071654ea0dbb825117f09e3cf7cc84b517e604fa08b73"
+    ],
+    "gold": {
+      "total": "30000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "be6872e6d3af479c5b9e53d4",
+    "source": "train666",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "67d43f75141194c4706b98981da66b66fd9cfaad25eb16b98a3f8f1455ceee24"
+    ],
+    "gold": {
+      "total": "196001.00",
+      "subtotal": "178183.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a4ea07ffa2dbdee92a5722fc",
+    "source": "train721",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "539914a042f7858eb65ab23804699a198a850f66152a2cbcb7c4960cd5405cb6"
+    ],
+    "gold": {
+      "total": "36000.00",
+      "subtotal": "36000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "92342aad2bc7de3b67bf273c",
+    "source": "train722",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "79655e5ae3f8663a8fb029b616ce0ac9c12321af0ff09220c9c2f870e0ae76aa"
+    ],
+    "gold": {
+      "total": "157000.00",
+      "subtotal": "157000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "13c6cd2143fca3e3e74e862a",
+    "source": "train796",
+    "split": "development",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "72829bb0a10ecc0f5bc93656c79c0397e3f9d7edff4f6785385b650362f6a314"
+    ],
+    "gold": {
+      "total": "28000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "759523af8a3e78a89fe84609",
+    "source": "validation1",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "16c99efb43bd2ad64900d00dbc8abab67926c9adbc11924fc3959832e197d9be"
+    ],
+    "gold": {
+      "total": "23000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "5438e02e3f9dfdb52e301f44",
+    "source": "validation4",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "84a38232e4f630f2a0fe61dfa80efc4e56d06036f598a8a29a0ae31d4d4688bb"
+    ],
+    "gold": {
+      "total": "41000.00",
+      "subtotal": "41000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "14679a39f4bdda59226ef093",
+    "source": "validation5",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "aecc7bce8622a180bcbedbbfc6a301b04e84c9c2748449078882c333fd423a9b"
+    ],
+    "gold": {
+      "total": "8000.00",
+      "subtotal": "7273.00"
+    },
+    "business": null
+  },
+  {
+    "id": "6412569a088205886c4bb242",
+    "source": "validation9",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "04c9758c518f6fa7e0e9c011aba14dd722bdae7c40db91d49d371561c20547bc"
+    ],
+    "gold": {
+      "total": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "42c27e849f34a1a438810f0a",
+    "source": "validation11",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "2ca500726826b34a7afe53ddf33de75fc1d94368d4778600029985b8e4af3f57"
+    ],
+    "gold": {
+      "total": "89100.00",
+      "subtotal": "81000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "7c0be902abdce42d70f471c9",
+    "source": "validation12",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "3e948d40ab19f7d3343201da7a716cf8248bd964334820d6bceeb476f3644ee8"
+    ],
+    "gold": {
+      "total": "72000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "0fe2c0b4a47f73b03fb5505b",
+    "source": "validation13",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "9ca8b1437640338a40a0b4d78ce16bc85668f1829083d95dc29cc38bcbb2c19f"
+    ],
+    "gold": {
+      "total": "45500.00",
+      "subtotal": "41364.00"
+    },
+    "business": null
+  },
+  {
+    "id": "7f8072217241b75c8ba0e51b",
+    "source": "validation14",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "23b5eac05b8feb78239c1716912ed2d22e44f96aff9507cebdd8bc771fbc306d"
+    ],
+    "gold": {
+      "total": "39600.00",
+      "subtotal": "36000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "5a3048f9add2500df2eb5b28",
+    "source": "validation17",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "515bcb1a20bbc70d42e2819c0ec077c8bd582b1bd8ea489dbb17c1e39ec00659"
+    ],
+    "gold": {
+      "total": "20000.00",
+      "subtotal": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "997408e6e669fc24228722eb",
+    "source": "validation19",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4ef94b6eb8a82e376ee3c77413bd679158929edff71dacc32b66a6a07976b2b5"
+    ],
+    "gold": {
+      "total": "42500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "015478c54e191b9e2c0731bd",
+    "source": "validation20",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "5249a617fbf07c5e0040099675771ddade0219ae7e666ed9d8d5cd2dc5f439c5"
+    ],
+    "gold": {
+      "total": "16500.00",
+      "subtotal": "15000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "56726e7eedb0730895f11bea",
+    "source": "validation21",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e18ba7bb58f94ed3e3148f5e59d46812d08a01677d418e5629176b5d87d71f78"
+    ],
+    "gold": {
+      "total": "224908.00",
+      "subtotal": "194726.00"
+    },
+    "business": null
+  },
+  {
+    "id": "05e6116312e036a343398ba6",
+    "source": "validation23",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "39ea9e9c6a9f3a599bd039927262283bc811b62689bbcf8a729e544fd72619a3"
+    ],
+    "gold": {
+      "total": "20000.00",
+      "subtotal": "18182.00"
+    },
+    "business": null
+  },
+  {
+    "id": "fa327cf2ea3a531903f4c88a",
+    "source": "validation26",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "74b405d3067a4f88101bc3a5569ec3b2e68c0cdc3f74d431cb4999695c71ee25"
+    ],
+    "gold": {
+      "total": "35000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "29397922aade5720b5a8d28a",
+    "source": "validation28",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c257de667635bdb223e1ce6ffddc4e72bd3086045bfc7d9c17bc7e6529bceaf1"
+    ],
+    "gold": {
+      "total": "22000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "7eab648d23d9bcab8dfd620a",
+    "source": "validation38",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "28b67ef0a64ed5aa2197dc2c71bf781e95f1c53d77f067ce284cf9ad9c537ed6"
+    ],
+    "gold": {
+      "total": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "3d724483d6a83b8280ccc766",
+    "source": "validation43",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "d46813e474d90fa61b5e23d7f9a44c84e775e0a87bccb21a1bb31e97f8478373"
+    ],
+    "gold": {
+      "total": "278000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "65afb334f182db3799009905",
+    "source": "validation48",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "dd8f6594e6e9821077c294503a2455ae8bb4ff28d1c0676e3e700c69de527e12"
+    ],
+    "gold": {
+      "total": "61500.00",
+      "subtotal": "55908.00"
+    },
+    "business": null
+  },
+  {
+    "id": "d568547ef175f1aaa7628eef",
+    "source": "validation51",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "03e49310d0601cd737cf6c0bcb2b7d7fb0f7fece8ec3ccf241fa182c5071b37d"
+    ],
+    "gold": {
+      "total": "57200.00",
+      "subtotal": "57200.00"
+    },
+    "business": null
+  },
+  {
+    "id": "09717cb2c5e09fc810d93bdc",
+    "source": "validation52",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c07db3b146d69b2b3d474d7996b35b827871af8f6333eb5b62c1cfc6fecfeffb"
+    ],
+    "gold": {
+      "total": "56000.00",
+      "subtotal": "56000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c2f4409139cbafcf925ab7e1",
+    "source": "validation53",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "7b7bb0f6f40a682e708f959c448bb70e57d0046b86d34914eb5aab1a002b9547"
+    ],
+    "gold": {
+      "total": "31000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "ff46b8a37e54f433aef078bb",
+    "source": "validation55",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "721de7d7469ca8752f57bda4993e57e87ac6fb9dbc8a9bb46c37e0f71a51ad8a"
+    ],
+    "gold": {
+      "total": "60000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "68ca19dfa1f43e2ae8cefe3d",
+    "source": "validation56",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a5696ff0abef8af31bfcef3bab74496957a144504f8533270ebe5087184ab009"
+    ],
+    "gold": {
+      "total": "20000.00",
+      "subtotal": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "803e26d51ae4f991b4774252",
+    "source": "validation59",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "6aa06c77f0a91367dfe8a0d667f14f9a831af24ddff72bb0c49d030688994a60"
+    ],
+    "gold": {
+      "total": "664329.00",
+      "subtotal": "561800.00"
+    },
+    "business": null
+  },
+  {
+    "id": "b7a90446205134adb6c4a8f1",
+    "source": "validation62",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "97358faf6d28db2693572a97f70fd3d0a1ec4a02b3973fea553457ff3c6e8fef"
+    ],
+    "gold": {
+      "total": "62000.00",
+      "subtotal": "56364.00"
+    },
+    "business": null
+  },
+  {
+    "id": "2473f3a6ac0fd2ce3fd7b0aa",
+    "source": "validation66",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "1da6b5a1ae40bcbfbe0d5316b090ec6542c1f746889dec7d253b0d2046467902"
+    ],
+    "gold": {
+      "total": "7000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "8d64db3116c2792b18c0819a",
+    "source": "validation67",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "7e8cc53c68aa0ca37dcd062bdf8fa4a6a1883147ad68350e0c8ba116ef515233"
+    ],
+    "gold": {
+      "total": "76000.00",
+      "subtotal": "69091.00"
+    },
+    "business": null
+  },
+  {
+    "id": "8b9d5979b057214d5c1ee5ea",
+    "source": "validation68",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "8be8b3fb12f544df855266f733f841099d40615ea109d8511dda5edb9765a0ef"
+    ],
+    "gold": {
+      "total": "26000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "fb9d3e87737fde8011e5e16e",
+    "source": "validation69",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b67eeb66f28a9150cbd8a6be98f5283b427b3d94d33f5223051a8fd0f6d1c32c"
+    ],
+    "gold": {
+      "total": "174983.00",
+      "subtotal": "151500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "784c24a886632cea31ab829c",
+    "source": "validation70",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a468250908c944d83857a79846c61ca1776a3f23308445489a7ccbc061d69998"
+    ],
+    "gold": {
+      "total": "121798.00",
+      "subtotal": "103000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "62c7b213b9a96eeb6ffc8c3d",
+    "source": "validation71",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c50d53328395b3a648ab57ec0ef5cd4761d99591a23383470f304184ea627fd2"
+    ],
+    "gold": {
+      "total": "20000.00",
+      "subtotal": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f7679406c5ecc7943c75df02",
+    "source": "validation72",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "53efbecf1c14dc23ba602ef19b8cf72b3b05a361803172b17b3162f2f05bd33b"
+    ],
+    "gold": {
+      "total": "36000.00",
+      "subtotal": "36000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "62758ff7aa8720c332f1a53f",
+    "source": "validation76",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "61a3ba532dd4912a6e89a0dbbaf4be7b4c706165f3e008ba6021c1664db87297"
+    ],
+    "gold": {
+      "total": "99000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "44e1c40d8cf86eac9925fdf4",
+    "source": "validation77",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "dbbccbb2a7ccbef8baba23e2e81121cfd29911bb5b084e8e54de5fb0b2463fde"
+    ],
+    "gold": {
+      "total": "58000.00",
+      "subtotal": "58000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "d410658c20e622207d1d1dcc",
+    "source": "validation82",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "fc6ee453e4d65bdc9ec2c041beaef9ede69e6b7a6859c7cec5bd8a2080b045dd"
+    ],
+    "gold": {
+      "total": "35000.00",
+      "subtotal": "35000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "709763302ea1700c04357eaf",
+    "source": "validation83",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "27a2aaca6247acad0bfffca6e4643f0d71f27c2064966fba186ed34e4b7e5399"
+    ],
+    "gold": {
+      "total": "17000.00",
+      "subtotal": "17000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "e38b8bbff2a3494643843aad",
+    "source": "validation90",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "f1e102a26ec5a2810dc5a2bd9272f6e93c9edc0fb0beb1791e83f296e977818b"
+    ],
+    "gold": {
+      "total": "70000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "b93e355c61ff5122fef666dd",
+    "source": "validation91",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "72171011498f894cf23b9f7bc97becee27dc02bd6dcfd6351f42c74b102d29e6"
+    ],
+    "gold": {
+      "total": "44000.00",
+      "subtotal": "40000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "00ade12c561881802ba2c917",
+    "source": "validation96",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4d4daae802c543d59a8f32eeb1dbb46d370bb210c7d8bda390923fdea12b7b6f"
+    ],
+    "gold": {
+      "total": "12750.00",
+      "subtotal": "13636.00"
+    },
+    "business": null
+  },
+  {
+    "id": "cb0a277f33edf54d96880b9a",
+    "source": "validation97",
+    "split": "calibration",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "fe84010856d9a2c6717d5b1599b81f356b5b14fcfc28753cb5ad1bdb9771815b"
+    ],
+    "gold": {
+      "total": "25000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "dc464e4539fa78ebe588a6b8",
+    "source": "test0",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b014db2c81ed94a0af1e7139d7d02121b39b29d51c6d38a1faea339212200d3e"
+    ],
+    "gold": {
+      "total": "60000.00",
+      "subtotal": "60000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "3e602bbb2baf31b19abdba51",
+    "source": "test1",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "73449b34c20a6118933c1bd6b8f2563f753767d6a7fd5ac326603656e2880eb6"
+    ],
+    "gold": {
+      "total": "91000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "6f96b03ebef2d1d02f3cd4dd",
+    "source": "test2",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "427466ca8b667ba151bb33455c28e7ceacdf5a2f66efe76282095c1c009accaf"
+    ],
+    "gold": {
+      "total": "28000.00",
+      "subtotal": "28000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a8d252786ddc65b7980f90b7",
+    "source": "test3",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "84430c5cf9df2e92de8ed83616056c62292f40cc8377a89ba02353e07a76d9be"
+    ],
+    "gold": {
+      "total": "11000.00",
+      "subtotal": "11000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "712952060e9f2d5c3ad1b3b7",
+    "source": "test4",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b2b0a3916c24e895d6dde7515f8b47d6c0b6e230f2ea2f225c70ed500dd0c944"
+    ],
+    "gold": {
+      "total": "174600.00",
+      "subtotal": "194000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f6c163722a715ac9c7ee5777",
+    "source": "test5",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "722562bdbc00f751abf5f862ad3f2345d246e39d66b3b88f437fe498fcc76c4b"
+    ],
+    "gold": {
+      "total": "31000.00",
+      "subtotal": "28182.00"
+    },
+    "business": null
+  },
+  {
+    "id": "2b9eefd2b86a53e0ae99af1b",
+    "source": "test6",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "6e19f24eefb442ec61d73613f6ce049ed5bac710f19dcaa8c68a95f547318e1b"
+    ],
+    "gold": {
+      "total": "46000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "b6d4351969cd66da5b086c28",
+    "source": "test7",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "42fbebcce3628ba370e16c3d3dd0eef40c5280fc4007fde970ceeceac1c64d31"
+    ],
+    "gold": {
+      "total": "111000.00",
+      "subtotal": "100909.00"
+    },
+    "business": null
+  },
+  {
+    "id": "547427430d22e297b8df3bf6",
+    "source": "test8",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "85721b182e7cb41d49b9781af1b613c3101dbbbc2375e49bfca1639fc20e116f"
+    ],
+    "gold": {
+      "total": "50000.00",
+      "subtotal": "45455.00"
+    },
+    "business": null
+  },
+  {
+    "id": "d81288029dc04974742d9380",
+    "source": "test9",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "f3d1b3097147f6bf5521813c004f401f1e4b766dd3f0870718340b66a980a0e6"
+    ],
+    "gold": {
+      "subtotal": "36000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "962e8f3e06ebdc7b8ddc329a",
+    "source": "test10",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e97613a168066af419c761a7ef5863689afcfa3927837566cb83e5fc1cfd0006"
+    ],
+    "gold": {
+      "total": "17000.00",
+      "subtotal": "17000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "e0be8a39076b79bbebf7d944",
+    "source": "test11",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "0f4f13c99c3a2c1451386adb05584a1bcfd9fdf8f7f83cb367fe195bfecb67bd"
+    ],
+    "gold": {
+      "total": "230000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "351c24efd3cec50bd795b120",
+    "source": "test12",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "57a92e4876eb51591f8a9f08c1c0704cc325f17f4b97e5744c4cca4aa59a3601"
+    ],
+    "gold": {
+      "total": "120000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a5eaeb960301ac5494034016",
+    "source": "test13",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "68a949b1015470d9b0ca0c46bf584c6dc93b4f49bdf90e138ab0e4abb344d970"
+    ],
+    "gold": {
+      "total": "51300.00"
+    },
+    "business": null
+  },
+  {
+    "id": "464ad40b671a362ad65f1ebf",
+    "source": "test14",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a4b7117aca5c59376f863b847a8bb0e9e6af63445d7c4e2c834fb88ce897b7cb"
+    ],
+    "gold": {
+      "total": "281435.00",
+      "subtotal": "238000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "03cfac0ea1560a21c87e7ec2",
+    "source": "test15",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "fa123ff3fb8099231bbc0d833d623e24198dfc4dcb329917a6e77e6ae71bdbba"
+    ],
+    "gold": {
+      "total": "63000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "56c30d2992d36cff6c7ca238",
+    "source": "test16",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "bf0cbfbf24ccb658f81ff8279c4375175a707300329560ad0fdfb1c414a10af7"
+    ],
+    "gold": {
+      "total": "70000.00",
+      "subtotal": "63636.00"
+    },
+    "business": null
+  },
+  {
+    "id": "ed91dcc76800632d15b21587",
+    "source": "test17",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "da8acd09c073349bd2a9eb15b90a502cb9a267f7a5b0a6500f48374a9e49b4e4"
+    ],
+    "gold": {
+      "total": "91000.00",
+      "subtotal": "91000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "89a10da51a98f816941fe8f0",
+    "source": "test18",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "f2281b5a691f7226657829e977910d7eda2b8eb73537b71c50536598d299875e"
+    ],
+    "gold": {
+      "total": "156000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "ce35804b2833f9770264669c",
+    "source": "test19",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b528f29e195c4e5fe4acd85a9325b40e1c5f85705d8f0dd34afd73b3c3a3b120"
+    ],
+    "gold": {
+      "total": "176000.00",
+      "subtotal": "160000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "dd619d2eaaa8bcd70f3cb5c8",
+    "source": "test20",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "74559688a7796099676627f818e590bc007b3c2e4d3ce15e27e3fe780413321c"
+    ],
+    "gold": {
+      "total": "377859.00",
+      "subtotal": "325600.00"
+    },
+    "business": null
+  },
+  {
+    "id": "b93ccc2c5eaa56277ed70f4c",
+    "source": "test21",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4d24135b70984448f7507f04e16656433567feb475c8ebe59dc53df571a3ab09"
+    ],
+    "gold": {
+      "total": "38000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "8c0397e510c9bab6b6c703e0",
+    "source": "test22",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "518c8271d8ae6a3a4bb2edb7d63885047cafe6fff557d99dea033c9657571f3d"
+    ],
+    "gold": {
+      "total": "40000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "11396111d83fc4de644f1a4b",
+    "source": "test23",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "733b591f79f43a6379c90cc592a61aab6da5f47aa897f595bd3896823149c3f8"
+    ],
+    "gold": {
+      "total": "63000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "3f9ebb35ecbb0e744ae5d878",
+    "source": "test24",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "dc91820ae738da179eb9a0f407e368c615a2f838aa9fc067e352c5d15e0c99a8"
+    ],
+    "gold": {
+      "total": "118000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "24196af1868861ed12e160c2",
+    "source": "test25",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "02d3a9944561de6b4f179458e8ff5fb3dc403fed6e70f0805dec0578e86c95c7"
+    ],
+    "gold": {
+      "total": "43000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "3b69849faeda1d1825a3c9e3",
+    "source": "test26",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "2d9f188fafa6879b31a97ab379a1e7730aff4ab3a33c368918ed5a3624e3ea0b"
+    ],
+    "gold": {
+      "total": "138000.00",
+      "subtotal": "138000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c58aafb64e53faafd9e24cd6",
+    "source": "test27",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a3a751650830ca264fde5b4a6a76fc9039b4c1329a53284e8d8f168abdaba891"
+    ],
+    "gold": {
+      "total": "61600.00",
+      "subtotal": "56000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "e03ad90450b947761fb5de8c",
+    "source": "test28",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "89985ed135f65caf375a2069a8ca786d6057607f755932aad7c669dd70fb1687"
+    ],
+    "gold": {
+      "total": "426195.00",
+      "subtotal": "369000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f3bbf015142f748092bb8c04",
+    "source": "test29",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c1e003e8e738332d1d408bf5f2cb27aa3d6d271bf42188df688a0d99ec580cfd"
+    ],
+    "gold": {
+      "total": "145900.00",
+      "subtotal": "132636.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a7d26fd761705bf400b09601",
+    "source": "test30",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "abe21f8b600914a8aa0812f8294a823b6eb14a6a27f3f954219d8ab1aef67314"
+    ],
+    "gold": {
+      "total": "31500.00",
+      "subtotal": "28636.00"
+    },
+    "business": null
+  },
+  {
+    "id": "9d7f74875b9ef91b2fce7a86",
+    "source": "test31",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "25f12fd6a5ffa4808c3115b201d043574a97ac81e65cab8db20f06d83eb706d6"
+    ],
+    "gold": {
+      "total": "113886.00",
+      "subtotal": "85500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "465134a26e803ceb46f6e543",
+    "source": "test32",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "3a10b4523e9d7aae175f95bb5e72628e8956c9c778f81608aa375012f1dacbb8"
+    ],
+    "gold": {
+      "total": "24000.00",
+      "subtotal": "24000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "9c6ecd678f91b343fd100cda",
+    "source": "test33",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "8d0c27d9c1ce62b367451807ae27953a90a035db79270ebf8391691aca237157"
+    ],
+    "gold": {
+      "total": "148127.00",
+      "subtotal": "117500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "b19dae04cf6a1396a1df5147",
+    "source": "test34",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "3f34c49667ebfb36bf9bf13c39a1427130375258d2aaadf07cf588f357bc5eb9"
+    ],
+    "gold": {
+      "total": "93500.00",
+      "subtotal": "85000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "5d1066c29a1d7890a737c7a8",
+    "source": "test35",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "3f11c7323a63046066a003976c4e20a0937853e4fe5dac907ba280252c3c8f6e"
+    ],
+    "gold": {
+      "total": "54000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "39b079f6453779e435e27422",
+    "source": "test36",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "533ad04bd52f4b042d33e89f0a173b0d093bc95b715afbfd0460ed060d166260"
+    ],
+    "gold": {
+      "total": "40000.00",
+      "subtotal": "40000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f50bb26d2b0244fe26eb774a",
+    "source": "test37",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "23f6e8a5b896bae3e75f27701a2493f28ce8eac94aa7438f7f6733788c5d58a5"
+    ],
+    "gold": {},
+    "business": null
+  },
+  {
+    "id": "8b0c1e5b7e0d41ce7ed6f3ee",
+    "source": "test38",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "19c28702675c573992b7770d49e3220b75cf08e453b326979da1c9ced6d22db3"
+    ],
+    "gold": {
+      "total": "664329.00",
+      "subtotal": "561800.00"
+    },
+    "business": null
+  },
+  {
+    "id": "521d8f1418c459a72933fb80",
+    "source": "test39",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "d9fc3f51dab1efcd0befcf19b25097c91f8277ffe1b3435f3dd123dc4ea6bd95"
+    ],
+    "gold": {},
+    "business": null
+  },
+  {
+    "id": "4552f001886f3f55afb156c4",
+    "source": "test40",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "279a5af830e95e8d98d1ed320aa7fe0529c79c4abacf4a75f56a6ba1cfbba0c5"
+    ],
+    "gold": {
+      "total": "68000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "bd0b1707039d938b04f36e75",
+    "source": "test41",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "ca010d4b75c778323927d6143462b41901f33f726800ae44b75e9ead855873ce"
+    ],
+    "gold": {
+      "total": "365000.00",
+      "subtotal": "316017.00"
+    },
+    "business": null
+  },
+  {
+    "id": "642a0ac9cd8f45ec30255938",
+    "source": "test42",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "80d8b5f4b52c371d618ef24473804caf1ff3a144a7f13a7503648593ab5284d0"
+    ],
+    "gold": {
+      "total": "16500.00",
+      "subtotal": "15000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "95ee1b4d347254936efb11bc",
+    "source": "test43",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "56c1f96c8945067e7158ebc195330dbeb827e545767456da9cbbfeeb3f215ada"
+    ],
+    "gold": {
+      "total": "165000.00",
+      "subtotal": "165000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "b98751912bcefc1c9aeb36ce",
+    "source": "test44",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "36fc104cf00d0716b99825603518b31840513aff322444eb8841db4247fdb109"
+    ],
+    "gold": {
+      "total": "30000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "56db773568ad4c4d7130acd1",
+    "source": "test45",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c2bb85c863f28b3fc6f2cdc487b27fdd73525cd2dfccbe3c296259e4cc5321b0"
+    ],
+    "gold": {
+      "total": "88000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a39c948b755fb8ddf2ba633e",
+    "source": "test46",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "aff31f9e620771e9bba9c2e42c4cb3c2dc6e0245fc0512100011f7f3f250f32a"
+    ],
+    "gold": {
+      "total": "40000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "1770ab6251040c3b3cb6dd9f",
+    "source": "test47",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "9fad061d6227f5567a3488e7f45d230d10a741d8979fc6da5a7698cbc410bf74"
+    ],
+    "gold": {
+      "total": "63000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "5180dc688a49bf16171377d6",
+    "source": "test48",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c76f0594469b74a38f50eb1e46acdbcab2c15b57aa5f99c2c0c13537d262a13f"
+    ],
+    "gold": {
+      "total": "25000.00",
+      "subtotal": "22728.00"
+    },
+    "business": null
+  },
+  {
+    "id": "7284c90cc6dfe2ebf051cecb",
+    "source": "test49",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "ef1313591d1b82d240036d07ee71c1ad7382bf33360a22b4f2d89d30dc1ca574"
+    ],
+    "gold": {
+      "total": "23000.00",
+      "subtotal": "23000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "2f8e322b54e9d589ba2042ea",
+    "source": "test50",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "6db629038ecd685f0449fa5e5ce2689fc8546a733fc0b2744cb03e14b3ea2247"
+    ],
+    "gold": {
+      "total": "19500.00",
+      "subtotal": "17727.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f6a165988cf63552e792369f",
+    "source": "test51",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "199135ad6763b8660047ceebcad2a6d86d0ff82bf8502a7abcd6c756da088e7e"
+    ],
+    "gold": {
+      "total": "334000.00",
+      "subtotal": "303646.00"
+    },
+    "business": null
+  },
+  {
+    "id": "9c9540fe2fe37a714a00c39e",
+    "source": "test52",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "acee5ae2085900d1d29bc3b7bf89654735693d85bc1d26396c34f926fc485fa4"
+    ],
+    "gold": {
+      "total": "40000.00",
+      "subtotal": "40000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "0ff0b89bcc5378db9ab21491",
+    "source": "test53",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "483b3ed97cacf1f3fc15d6886ba686ab99dd62e18f1fb40aee1bad9ef003a752"
+    ],
+    "gold": {
+      "total": "123585.00",
+      "subtotal": "107000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "7c54de34dad8abee31cfd0c7",
+    "source": "test54",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "620ffc2e9f7179306183c18c7186d565dd3a8cc6363c353fdea5703ca30c8ec3"
+    ],
+    "gold": {
+      "total": "10000.00",
+      "subtotal": "10000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "928c8de7522c84a4d2008a79",
+    "source": "test55",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "bd6148deaeba07844f9d8afe0b4659f573be50c55c8fbdcfbba73c0792605295"
+    ],
+    "gold": {
+      "total": "54000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "9f34c8693443bb1840d5a5a7",
+    "source": "test56",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "41b0857babf759d3654572177eff7dda32289b8f1e8b1ed3ee6e2556b1d0faa6"
+    ],
+    "gold": {
+      "total": "8999.00",
+      "subtotal": "8181.00"
+    },
+    "business": null
+  },
+  {
+    "id": "813d135d16b58fcb5cc294a8",
+    "source": "test57",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4b950a9bba0a3f4486e5acea9ce404911b4c3dddeffbe593f91463a4094526a2"
+    ],
+    "gold": {},
+    "business": null
+  },
+  {
+    "id": "7adb63bc4a7b7f9220e8b04f",
+    "source": "test58",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "74398d9bbac989c0b500a3ac2a0241f4ec06312bc8de9ed59e8f1b6996a3852c"
+    ],
+    "gold": {
+      "total": "60500.00",
+      "subtotal": "55000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "8c9c0a888e2adbe3b24d949c",
+    "source": "test59",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "4e2c586dde37bac84a8f7846b15d1a0f340e69440e01e1e5c31ffbc65652744f"
+    ],
+    "gold": {
+      "total": "680500.00",
+      "subtotal": "618490.00"
+    },
+    "business": null
+  },
+  {
+    "id": "2dd9956dbab1fadcbfe8bd86",
+    "source": "test60",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "23b5ab4e8c0190818044e1e3af90e033817f3ef868a6b6b2615397081b7266dc"
+    ],
+    "gold": {
+      "total": "26250.00",
+      "subtotal": "26250.00"
+    },
+    "business": null
+  },
+  {
+    "id": "30477cc5c3f54cb4d0a3362a",
+    "source": "test61",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "f53a887c8690c80c5c274246b73334224bcdc4518b6144cf9aebd566896ca33a"
+    ],
+    "gold": {
+      "total": "24500.00",
+      "subtotal": "24500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "d62349e68a66f167a9ec08ee",
+    "source": "test62",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e9b6bfd105b27222ccbc6c805603c02b84fbc10b2b3542493847f3bc97722aa5"
+    ],
+    "gold": {
+      "total": "48000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "faf1a8e7d15e8a95f4ecae79",
+    "source": "test63",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "dddba0e02183f58f4bde9d90c8518343a07227ddaba1239ecb1f90043c5af08c"
+    ],
+    "gold": {
+      "total": "57000.00",
+      "subtotal": "57000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "9c15b8c26cde8d36b298793e",
+    "source": "test64",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "24d5f60439001d98ae17771fd922d746a53c0e1d039bbdc5de18fb0bd73fedd1"
+    ],
+    "gold": {
+      "total": "16000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f5d8cbd54040e4a0204e62c0",
+    "source": "test65",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "ca52bf4294499e9f64418c64a58a1c9d40cec72d67a9371892721ed10d1c6e1f"
+    ],
+    "gold": {
+      "total": "13000.00",
+      "subtotal": "13000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "31fa9660c780f8f83b9b3a93",
+    "source": "test66",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b4b2abba032ecc216cfa544de13c7ef0f42360ce8ca9cef65e9fd39b47d33b76"
+    ],
+    "gold": {
+      "total": "40000.00",
+      "subtotal": "36364.00"
+    },
+    "business": null
+  },
+  {
+    "id": "1b53016442eff375c58aeb4d",
+    "source": "test67",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a92c7ef5888a38610cb47bafbaef83085c67e3bfc47f35b45dfdd024a897afec"
+    ],
+    "gold": {
+      "total": "9500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a494954bfff1858e278c4026",
+    "source": "test68",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "3c30cd8a5d1f4057d407b106fe2b941fcbcf31c943baa2b92fcab447ca08ede3"
+    ],
+    "gold": {
+      "total": "20000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "34ae4a7d290edf65adc27a28",
+    "source": "test69",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e27fc322245d098aa1dc23d609a01a8c54ff8d6560bfceb11ef5059e1443a213"
+    ],
+    "gold": {
+      "total": "74000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "79bb5f5778d1a80c48749190",
+    "source": "test70",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "95a2dd9de62a61b062511938dfaa7652ad384ada100017fc3339122acd365f07"
+    ],
+    "gold": {
+      "total": "1565938.00",
+      "subtotal": "1343000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "1adc30bf9ed4a8c54702d72d",
+    "source": "test71",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "c5141f3e9eb07d892685a51ff467b3446908483d7591e192324d2219e90807e3"
+    ],
+    "gold": {
+      "total": "198000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "6cecb3e9b05227046e4f2c77",
+    "source": "test72",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "fb2b78d396bd2b7b332d91735addeb3ad307f9e0339f9e54aba4d59688f6e136"
+    ],
+    "gold": {
+      "total": "17500.00",
+      "subtotal": "15909.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c49a5d7341fc19550fe64f03",
+    "source": "test73",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "51d2d5fc4216a0657ec2bd23344d47882f7822fbc6a0e3eacca91ada4b027d4a"
+    ],
+    "gold": {
+      "total": "22000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "99f8bc56a53db28126ff5db7",
+    "source": "test74",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e10f7cc4a2c6319f48dbebf9ab0d8e02d07669a381b01c6bf54a2d19eebf4ee2"
+    ],
+    "gold": {
+      "total": "330264.00",
+      "subtotal": "278000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f81a94a9801cf334059eeecb",
+    "source": "test75",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e4b86f33d4b01c36e4eccc34790b5b9e5012032e66ce6a98074bb1fa8ab31a8e"
+    ],
+    "gold": {
+      "total": "282000.00",
+      "subtotal": "256363.00"
+    },
+    "business": null
+  },
+  {
+    "id": "06718b3b5e1fe5f6d0b872c7",
+    "source": "test76",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "0e74a7882a8f178abc4d5404a011cd97a63ee56ea8ee379b2a6f5c7e289f00c5"
+    ],
+    "gold": {},
+    "business": null
+  },
+  {
+    "id": "b068b33e31b4c7b7a9cc9fb7",
+    "source": "test77",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "2e48b2f30c0506dd2d1d118474f71d2fa85d194a1d612e938c55d15a4d17d402"
+    ],
+    "gold": {
+      "total": "17000.00",
+      "subtotal": "17000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "43a8d8314b9d462d93e49e42",
+    "source": "test78",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a25ee6f05f69f0994f043abf8eab3152dc2709e88c959b671a79ed8d7ce780ee"
+    ],
+    "gold": {
+      "total": "30000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "4aecef8b7f88592f0f535ea6",
+    "source": "test79",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "e5c5e23e7c2870872f248936ceabf5167f6a452185a57662aed4b15c1310afc7"
+    ],
+    "gold": {
+      "total": "22000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "91bdc53740b1c7fcbe217385",
+    "source": "test80",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "5775f92d6d5d6482c49688c70e6d6dff5d6307a402fec4b23cc2a3b9800608fa"
+    ],
+    "gold": {
+      "total": "25000.00",
+      "subtotal": "25000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "90ababca3a4fe3a559b41803",
+    "source": "test81",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "be9500d988587eef7ee5b63e6786afce04f8e49b29850d5d59f81fd0c399e9f1"
+    ],
+    "gold": {
+      "total": "50000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "3ac1855528ac8031311d0864",
+    "source": "test82",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "a4dfbf07edea3026e703f89639f480ebbb27b45d68fb360bd972c54663ab11de"
+    ],
+    "gold": {
+      "total": "385000.00",
+      "subtotal": "385000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "3362227368b91fa07522178d",
+    "source": "test83",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "0759540d5d5cc910518e116f49623ce287bc2abd69710653f8bd5c9ed81ce84c"
+    ],
+    "gold": {
+      "total": "23000.00",
+      "subtotal": "20909.00"
+    },
+    "business": null
+  },
+  {
+    "id": "75ab32141767c508f00754bc",
+    "source": "test84",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b8395c5752db364416afb49eea362a3482e8aed1bd48ca0820d4b2610ba7927c"
+    ],
+    "gold": {
+      "total": "39600.00",
+      "subtotal": "36000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c38dc3eaa60f2553bf9a53d5",
+    "source": "test85",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "dfe3dc3eec2a070b0541fa3e2fc89271e5b547060427d6e91ffa2790a1bd1d7d"
+    ],
+    "gold": {
+      "total": "197450.00",
+      "subtotal": "179500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "34bd2b5c5ccf04a930820723",
+    "source": "test86",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "439f99936de55c2082e2d326a44c1050a8f3def6256c352469f4f630e9afdd11"
+    ],
+    "gold": {
+      "total": "22000.00",
+      "subtotal": "22000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "af06fbc2421ab034ab765ff5",
+    "source": "test87",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "74112d0f1f81d1863558c64bc96fad6d64f83cce9c0f5bef487681c6bbda4b26"
+    ],
+    "gold": {
+      "total": "40150.00",
+      "subtotal": "36500.00"
+    },
+    "business": null
+  },
+  {
+    "id": "ac8e0fa9408a176bb1b20acd",
+    "source": "test88",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "bbbffce68c3ab990e0b32923b331ecd1686fb9af6fc1235e08170d004453644e"
+    ],
+    "gold": {
+      "total": "47000.00",
+      "subtotal": "47000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "79a0ca77b7db273d2de03016",
+    "source": "test89",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "dee201e13033a7df5746ed181ae446a6c95be87d60e4ccfbebee98c8c32020b2"
+    ],
+    "gold": {
+      "total": "40000.00",
+      "subtotal": "40000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "c16f2a680905d5b95889e68a",
+    "source": "test90",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "af16885df0f4e8ac041601ac260a7b68c093b48b88dfc3d389121028a783d5dc"
+    ],
+    "gold": {
+      "total": "29500.00",
+      "subtotal": "26818.00"
+    },
+    "business": null
+  },
+  {
+    "id": "dcef1d7ca4afa1880b5d332e",
+    "source": "test91",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "13396e94b67a31c7088587f905720ef5b8dd6e25432d0321e6a4e01cb6d28aa3"
+    ],
+    "gold": {
+      "total": "21000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "d3b2542b99f41cd4ac4edfd9",
+    "source": "test92",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "b4dd908945bdfe00b8729b1fcb0a9c9ce5ff2355be55a52055b03ea1e98aefc7"
+    ],
+    "gold": {
+      "total": "240000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "f9b7a768967d44d9a4247cb8",
+    "source": "test93",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "29260bcde3b765733904c57393c7dba2dab64f4e0c6d6c64a04ca68e19255cec"
+    ],
+    "gold": {
+      "total": "17999.00",
+      "subtotal": "16363.00"
+    },
+    "business": null
+  },
+  {
+    "id": "216460102a570ad2f93664a9",
+    "source": "test94",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "bc4272538a31e88bd98fdfe0bffb1f13601aeef05bee7c61722a09e41eedb2b3"
+    ],
+    "gold": {
+      "total": "140063.00",
+      "subtotal": "119000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "9e1c1980d90631b04c0d8b4f",
+    "source": "test95",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "eb6f79ed9267c3d9ef1246747be21e812df0d5ba83ed3299a8abe698089464b5"
+    ],
+    "gold": {
+      "total": "61799.00",
+      "subtotal": "56181.00"
+    },
+    "business": null
+  },
+  {
+    "id": "bb00144a6c1a356f00dbc51a",
+    "source": "test96",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "95e6db6d95fa42ef7f96174bfbbfe2d25e2e5116099c60a8cfb9edf67d23be3f"
+    ],
+    "gold": {
+      "total": "41000.00",
+      "subtotal": "41000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "a3f966d1c520467b75075b47",
+    "source": "test97",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "203653c2dd2f2e074131e9cec7d03dafec147d94e1ce6317552e6ff44dadb331"
+    ],
+    "gold": {
+      "total": "55000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "052db232813e184c2994a045",
+    "source": "test98",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "68b9e34863568cc6a6196b325fc8a2355339b116da249e870306a60af9670265"
+    ],
+    "gold": {
+      "total": "250690.00",
+      "subtotal": "215000.00"
+    },
+    "business": null
+  },
+  {
+    "id": "05080fae7b05652cd5518d8e",
+    "source": "test99",
+    "split": "test",
+    "domain": "receipt",
+    "stress": "cord",
+    "images": [
+      "5da4a684257097050aacb7915c4667cf744f4550ab23c7640b3fee8b0c23be9a"
+    ],
+    "gold": {
+      "total": "75000.00",
+      "subtotal": "68180.00"
+    },
+    "business": null
+  }
+]

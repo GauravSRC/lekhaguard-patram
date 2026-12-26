@@ -1,0 +1,472 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "invoice",
+            "receipt",
+            "other",
+            "unclear"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "fields": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Fields",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "fields"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "FieldResult": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw"
+        },
+        "normalized": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normalized"
+        },
+        "status": {
+          "enum": [
+            "accept",
+            "review",
+            "abstain"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "page": {
+          "title": "Page",
+          "type": "integer"
+        },
+        "crop": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Crop"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "evidence_type": {
+          "enum": [
+            "page",
+            "context_band",
+            "none"
+          ],
+          "title": "Evidence Type",
+          "type": "string"
+        },
+        "limitations": {
+          "title": "Limitations",
+          "type": "string"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "reads": {
+          "title": "Reads",
+          "type": "integer"
+        },
+        "risk": {
+          "title": "Risk",
+          "type": "integer"
+        },
+        "alternatives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "required": [
+        "key",
+        "raw",
+        "normalized",
+        "status",
+        "reasons",
+        "page",
+        "crop",
+        "evidence",
+        "evidence_type",
+        "limitations",
+        "checks",
+        "reads",
+        "risk",
+        "alternatives",
+        "provenance"
+      ],
+      "title": "FieldResult",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 180,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "label": {
+          "maxLength": 140,
+          "title": "Label",
+          "type": "string"
+        },
+        "context": {
+          "maxLength": 320,
+          "title": "Context",
+          "type": "string"
+        },
+        "ambiguous": {
+          "title": "Ambiguous",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value",
+        "label",
+        "context",
+        "ambiguous"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "default": "bharatgenai/Patram1.5-7B",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_revision": {
+          "default": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "title": "Model Revision",
+          "type": "string"
+        },
+        "processor_revision": {
+          "default": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "title": "Processor Revision",
+          "type": "string"
+        },
+        "prompt_version": {
+          "default": "structured-1",
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "preprocessing": {
+          "default": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "title": "Preprocessing",
+          "type": "string"
+        },
+        "policy_version": {
+          "default": "bands-1",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "precision": {
+          "title": "Precision",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "fixture",
+            "recorded",
+            "live"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "arm": {
+          "title": "Arm",
+          "type": "string"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "integer"
+        },
+        "max_new_tokens": {
+          "title": "Max New Tokens",
+          "type": "integer"
+        },
+        "per_page_additional_reads": {
+          "title": "Per Page Additional Reads",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "precision",
+        "run_id",
+        "origin",
+        "arm",
+        "threshold",
+        "max_new_tokens",
+        "per_page_additional_reads"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Read": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "crop": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crop"
+        },
+        "targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "pixels": {
+          "title": "Pixels",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Answer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "page",
+        "targets",
+        "pixels",
+        "elapsed_ms"
+      ],
+      "title": "Read",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "input_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "domain": {
+      "enum": [
+        "invoice",
+        "receipt"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "required": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "accept",
+        "review",
+        "abstain"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "business": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "title": "Business",
+      "type": "array"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/FieldResult"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "reads": {
+      "items": {
+        "$ref": "#/$defs/Read"
+      },
+      "title": "Reads",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    }
+  },
+  "required": [
+    "schema_version",
+    "input_sha256",
+    "domain",
+    "required",
+    "status",
+    "business",
+    "fields",
+    "reads",
+    "provenance"
+  ],
+  "title": "Result",
+  "type": "object"
+}

@@ -1,0 +1,9 @@
+# Model card and feasibility gate
+
+The only intended reader is [BharatGen Patram1.5-7B](https://huggingface.co/bharatgenai/Patram1.5-7B), pinned by [model metadata](https://huggingface.co/api/models/bharatgenai/Patram1.5-7B) to 02bef1fe7f87ee19288aacca852a7314567e3d96. The [author introduction](https://bharatgen.com/blogs/introducing-patram-1-5/) describes the document model. The [API page](https://bharatgen.com/api-waitlist/) presents a waitlist. No API key flow or substitute reader exists here.
+
+Access was denied for config.json, examples/inference_hf.py, examples/hf_examples.py, chat template, processor and modeling files. No gated code or weights were incorporated or executed. The reader protocol deliberately raises Unavailable until reviewed. After authorization inspect all Python files, templates and imports at this SHA, check the exact image/message shape and roles, greedy generation, EOS and token accounting, and record the review before enabling trust_remote_code at the pinned model and processor revisions. Avoid a system role unless confirmed. Use the author's Transformers path. The patched vLLM route is outside this pilot.
+
+Reference versions are torch 2.10.0 and transformers 4.57.6. Validate the installed torch/torchvision pair before changing either. Use the matching official CUDA wheels and restart the kernel if a change is required. Single-device batch one only. [NF4 guidance](https://huggingface.co/docs/transformers/quantization/bitsandbytes) does not establish support in a custom architecture. Confirm eligible linear layers, compute dtype and processor compatibility, then test individually on Kaggle. BF16 is a different experiment. No weight training. No inference, compatibility, latency or accuracy has been established on T4 or ZeroGPU.
+
+The interface supports English and Hindi. Test documents currently cover fictional English layouts and Indonesian receipts. No measured language or handwriting claim.

@@ -1,0 +1,7 @@
+# Data card
+
+Synthetic generator v1 uses seed 20261226. Twelve fictional vendor and layout families each have ten sources. Families 0–5, 6–8 and 9–11 form development, calibration and test. Each clean invoice and one stress variant share a source. Each family has one of each stress type. Skew, blur, photocopy noise and low contrast preserve the intended labels. Erasure removes total support, conflicting pages make it ambiguous, quotations invalidate all invoice fields, and contradictory arithmetic preserves the printed total. Additional cases test instructions and cash versus amended totals. No handwriting, delivery-note benchmark or customer records.
+
+CORD v2 by NAVER CLOVA, Park et al., [dataset](https://huggingface.co/datasets/naver-clova-ix/cord-v2/tree/7f0115a4b758a71d6473b8d085751692da2fef98), [project](https://github.com/clovaai/cord), [CC BY 4.0](https://github.com/clovaai/cord/blob/master/LICENSE-CC-BY). Images are resized to RGB. The scorer maps gt_parse.total.total_price and gt_parse.sub_total.subtotal_price, normalizing digit grouping. Unannotated, ambiguous structure or unparsable labels remain unknown. Fixed indices are sampled without replacement using Python random.Random(seed) on train/validation/test for 40/40/100. Indonesian receipt transfer is separate from invoice evaluation. Only the scorer sees labels. Do not redistribute images in the website.
+
+Materials are fictional or public under their licences. Keep raw experiments private. Original project assets have no third-party model or dataset rights attached.
