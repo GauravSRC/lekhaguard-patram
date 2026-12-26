@@ -11,7 +11,8 @@ from .contracts import CORD, CORD_REV, MODEL, REQUIRED, REV
 from .data import SPLITS, load, save, stable
 
 ARMS = ["B0", "B1", "B2", "B3", "B4"]
-GRID = [0, 5, 15, 20, 99]
+GRID = [5, 15, 20, 30]
+MINIMUM = {"answers": 10, "sources": 5, "recovered_answers": 5, "recovered_sources": 3}
 
 
 def ratio(a, b):
@@ -20,6 +21,7 @@ def ratio(a, b):
 
 def summary(planned, records, field=None, cut=None, intervals=True):
     n = Counter()
+    recovered_sources = set()
     groups = defaultdict(lambda: [0, 0])
     for case in planned:
         keys = [k for k in case["gold"] if not field or k == field]
@@ -40,6 +42,10 @@ def summary(planned, records, field=None, cut=None, intervals=True):
             (x["input_tokens"] or 0) + (x["output_tokens"] or 0) for x in res["reads"]
         )
         n["model_ms"] += sum(x["elapsed_ms"] for x in res["reads"])
+        n["crop_calls"] += sum(bool(x.get("crop")) for x in res["reads"])
+        n["failed_calls"] += sum(bool(x.get("error")) for x in res["reads"])
+        for name in ["preprocessing_ms", "generation_ms", "decode_ms"]:
+            n[name] += sum(x.get(name, 0) for x in res["reads"])
         fields = {f["key"]: f for f in res["fields"]}
         correct = {}
         accepted = {}
@@ -64,11 +70,15 @@ def summary(planned, records, field=None, cut=None, intervals=True):
             if accepted[k]:
                 n["correct"] += int(ok)
                 n["false_accept"] += int(v is None)
+                if f.get("risk") == 30:
+                    recovered_sources.add(case["source"])
+                    n["recovered"] += 1
+                    n["recovered_errors"] += int(not ok)
                 pair = groups[case["source"]]
                 pair[0] += int(ok)
                 pair[1] += 1
         req = REQUIRED[case["domain"]]
-        if not field and set(req) <= set(keys):
+        if cut is None and not field and set(req) <= set(keys):
             ok = all(correct[k] for k in req)
             n["critical_scored"] += 1
             n["critical_correct"] += int(ok)
@@ -93,7 +103,7 @@ def summary(planned, records, field=None, cut=None, intervals=True):
     n["unresolved"] = n["attempted_fields"] - n["scored"]
     acc = ratio(n["correct"], n["accept"])
     ci = None
-    if groups and intervals:
+    if len(groups) > 1 and intervals and acc not in (0, 1):
         v = np.array(list(groups.values()))
         rng = np.random.default_rng(20261226)
         sums = v[rng.integers(0, len(v), (1000, len(v)))].sum(axis=1)
@@ -101,8 +111,12 @@ def summary(planned, records, field=None, cut=None, intervals=True):
     return {
         **{
             k: n[k]
-            for k in "planned attempted completed failed unattempted planned_fields attempted_fields scored unresolved accept correct review abstain supported extracted unsupported false_accept critical_scored critical_correct auto_docs auto_correct business_cases business_correct clean false_reviews calls tokens pixels model_ms".split()
+            for k in "planned attempted completed failed unattempted planned_fields attempted_fields scored unresolved accept correct review abstain supported extracted unsupported false_accept critical_scored critical_correct auto_docs auto_correct business_cases business_correct clean false_reviews calls tokens pixels model_ms recovered recovered_errors failed_calls crop_calls preprocessing_ms generation_ms decode_ms".split()
         },
+        "recovered_sources": len(recovered_sources),
+        "required_doc_errors": n["critical_scored"] - n["critical_correct"],
+        "automatic_doc_errors": n["auto_docs"] - n["auto_correct"],
+        "auto_doc_coverage": ratio(n["auto_docs"], n["critical_scored"]),
         "accuracy": acc,
         "risk": 1 - acc if acc is not None else None,
         "coverage": ratio(n["accept"], n["attempted_fields"]),
@@ -126,24 +140,67 @@ def summary(planned, records, field=None, cut=None, intervals=True):
     }
 
 
-def calibrate(plan, rows):
-    # Maximize accepted count subject to no observed accepted errors on calibration only.
-    locked = {}
+def calibration(plan, rows):
+    thresholds = {}
+    support = {}
     for domain in ("invoice", "receipt"):
         items = [
             c for c in plan if c["domain"] == domain and c["split"] == "calibration"
         ]
-        thresholds = {"B0": 99, "B3": 99}
+        thresholds[domain] = {"B0": 99, "B3": 99}
+        support[domain] = {}
         for arm in ("B1", "B2", "B4"):
             records = {r["id"]: r for r in rows if r["arm"] == arm}
-            points = [
-                (t, summary(items, records, cut=t, intervals=False)) for t in GRID
-            ]
-            thresholds[arm] = max(
-                (t for t, s in points if s["correct"] == s["accept"]), default=0
+            grid = []
+            for t in GRID:
+                s = summary(items, records, cut=t, intervals=False)
+                eligible = (
+                    s["accept"] >= MINIMUM["answers"]
+                    and s["accepted_sources"] >= MINIMUM["sources"]
+                    and s["correct"] == s["accept"]
+                    and (
+                        t < 30
+                        or (
+                            s["recovered"] >= MINIMUM["recovered_answers"]
+                            and s["recovered_sources"] >= MINIMUM["recovered_sources"]
+                        )
+                    )
+                )
+                grid.append(
+                    dict(
+                        threshold=t,
+                        accepted=s["accept"],
+                        errors=s["accept"] - s["correct"],
+                        sources=s["accepted_sources"],
+                        recovered=s["recovered"],
+                        recovered_sources=s["recovered_sources"],
+                        recovered_errors=s["recovered_errors"],
+                        eligible=eligible,
+                    )
+                )
+            selected = max(
+                (p for p in grid if p["eligible"]),
+                key=lambda p: (p["accepted"], -p["threshold"]),
+                default=None,
             )
-        locked[domain] = thresholds
-    return locked
+            threshold = selected["threshold"] if selected else -1
+            thresholds[domain][arm] = threshold
+            support[domain][arm] = dict(
+                state="selected" if selected else "insufficient_calibration_evidence",
+                threshold=threshold,
+                selected=selected,
+                points=grid,
+            )
+    return dict(
+        thresholds=thresholds,
+        calibration=support,
+        minimum=MINIMUM,
+        rule="Most accepted with zero observed errors and minimum support. Break ties toward lower rank. -1 disables acceptance.",
+    )
+
+
+def calibrate(plan, rows):
+    return calibration(plan, rows)["thresholds"]
 
 
 def metrics(plan, rows):
@@ -239,7 +296,7 @@ def metrics(plan, rows):
                                 )
                             )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "slices": slices,
         "curves": curves,
         "failures": failures,
@@ -257,7 +314,7 @@ def report(out, plan, rows, cfg):
             w.writeheader()
             w.writerows(stats["slices"])
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
         "experiment_fingerprint": cfg["experiment_fingerprint"],
         "repo_ref": cfg["repo_ref"],
         "model": MODEL,
@@ -269,6 +326,10 @@ def report(out, plan, rows, cfg):
         "predictions_hash": stable(rows),
         "shared_first": True,
         "physical_calls": cfg.get("physical_calls"),
+        "physical_cost": cfg.get("physical_cost"),
+        "runtime": cfg.get("runtime"),
+        "protocol": cfg.get("protocol"),
+        "cost_scope": "Logical reads per arm. Physical calls use B0 plus B2 and B3 repeats. Smoke and cold loads separate.",
         "interrupted": cfg.get("interrupted", {}),
         "processor_revision": REV,
         "settings": rows[0]["result"]["provenance"] if rows else None,
@@ -314,5 +375,26 @@ def report(out, plan, rows, cfg):
                 fig.suptitle(f"{domain} / {split} • attempted only, shared first pass")
                 fig.savefig(root / f"{domain}-{split}.png")
                 plt.close(fig)
-    print(json.dumps([r for r in stats["slices"] if r["slice"] == "all"], indent=1))
+    print(
+        "Paired cases",
+        len(rows) // len(ARMS),
+        "/",
+        len(plan),
+        "physical calls",
+        cfg.get("physical_calls"),
+        "test",
+        manifest["test"],
+    )
+    for r in stats["slices"]:
+        if r["attempted"] and r["slice"] == "all" and r["arm"] == "B4":
+            print(
+                r["domain"],
+                r["split"],
+                "correct / accepted",
+                r["correct"],
+                "/",
+                r["accept"],
+                "attempted fields",
+                r["attempted_fields"],
+            )
     return stats

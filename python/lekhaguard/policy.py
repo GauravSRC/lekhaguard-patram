@@ -4,8 +4,11 @@ from datetime import datetime
 from decimal import Decimal
 from time import perf_counter
 
-from .contracts import KEYS, MONEY, REQUIRED, Answer, Check, FieldResult, Read, Result
-from .patram import Unavailable, prompt
+from .contracts import KEYS, MONEY, REQUIRED, Check, FieldResult, Read, Result
+from . import diagnostics as diag
+from .wire import parse, prompt
+from .patram import JournalMismatch
+from PIL import ImageOps
 
 LABELS = {
     "supplier": r"seller|supplier|from|vendor|supplied by",
@@ -85,11 +88,21 @@ def unique(pairs):
 
 
 def read(
-    reader, image, page, domain, keys, max_tokens, crop=None, raw=None, repeat=False
+    reader,
+    image,
+    page,
+    domain,
+    keys,
+    max_tokens,
+    crop=None,
+    raw=None,
+    repeat=False,
+    selection="initial",
 ):
+    size = list(image.size)
     if crop:
-        x, y, w, h = crop
-        if not (0 <= x < w <= image.width and 0 <= y < h <= image.height):
+        x, y, right, bottom = crop
+        if not (0 <= x < right <= image.width and 0 <= y < bottom <= image.height):
             raise ValueError("crop_bounds")
         image = image.crop(tuple(crop))
     r = Read(
@@ -98,76 +111,134 @@ def read(
         targets=list(keys),
         pixels=image.width * image.height,
         elapsed_ms=0,
+        page_size=size,
+        selection=selection,
+        region="margin_trim"
+        if crop
+        else "uniform"
+        if selection == "uniform"
+        else "full_fallback"
+        if repeat
+        else "page",
     )
     start = perf_counter()
+    phase = "generate"
+    excerpt = None
     try:
-        question = prompt(keys, domain, bool(crop))
-        if repeat:
-            question = (
-                "Match each candidate to the printed label before copying it. "
-                + question
-            )
-        out = reader.generate(image, question, max_tokens)
+        out = reader.generate(
+            image, prompt(keys, domain, bool(crop), repeat), max_tokens
+        )
         r.input_tokens, r.output_tokens = out.input_tokens, out.output_tokens
-        if raw is not None and not re.search(
-            r"<think|chain.of.thought|reasoning", out.text, re.I
-        ):
-            raw.append(out.text)
+        r.preprocessing_ms, r.generation_ms, r.decode_ms = (
+            out.preprocessing_ms,
+            out.generation_ms,
+            out.decode_ms,
+        )
+        phase = "suffix_decode"
         if out.truncated:
             r.error = "truncated"
-        else:
-            a = Answer.model_validate(json.loads(out.text, object_pairs_hook=unique))
-            if set(a.fields) != set(keys):
-                raise ValueError("wrong keys")
-            r.answer = a
-    except (Unavailable, TimeoutError):
+            raise ValueError("token_limit_without_eos")
+        if diag.HIDDEN.search(out.text) or diag.SENSITIVE.search(out.text):
+            raise ValueError("non_answer_text")
+        if not out.text:
+            raise ValueError("empty_suffix")
+        phase = "json_parse"
+        excerpt = out.text
+        obj = json.loads(
+            out.text,
+            object_pairs_hook=unique,
+            parse_constant=lambda _: (_ for _ in ()).throw(ValueError("non_finite")),
+        )
+        phase = "schema_validation"
+        r.answer = parse(obj, keys)
+    except (JournalMismatch, TimeoutError):
         raise
-    except (TypeError, ValueError):
-        r.error = "malformed_json"
-    except Exception:
-        r.error = "provider_failure"
+    except Exception as exc:
+        batch = getattr(getattr(reader, "reader", reader), "last_tensors", None)
+        r.failure_phase = diag.record(phase, exc, batch=batch, excerpt=excerpt)
+        r.exception = type(exc).__name__
+        r.error = r.error or {
+            "json_parse": "malformed_json",
+            "schema_validation": "invalid_schema",
+            "suffix_decode": "decode_failure",
+        }.get(r.failure_phase, "provider_failure")
+    engine = getattr(reader, "reader", reader)
+    if hasattr(engine, "last_tensors"):
+        engine.last_tensors = None
     r.elapsed_ms = getattr(reader, "last_ms", round((perf_counter() - start) * 1000))
     return r
 
 
+def observation(r, k, domain):
+    if r.error:
+        return r.error
+    if not r.answer or r.answer.kind not in (domain, "unclear"):
+        return "wrong_document"
+    a = r.answer.fields[k]
+    if a.ambiguous or (
+        a.value
+        and a.value.strip().lower()
+        in {"unclear", "unknown", "illegible", "unreadable", "?", "n/a", "null"}
+    ):
+        return "unreadable"
+    if not a.value:
+        return "absent"
+    return "valid" if normalize(k, a.value, domain) else "invalid_format"
+
+
 def decide(digest, domain, reads, prov):
+    with diag.phase("decision"):
+        return _decide(digest, domain, reads, prov)
+
+
+def _decide(digest, domain, reads, prov):
     simple = prov.arm == "B0"
     required = list(REQUIRED[domain])
     fields = []
+    for page in {r.page for r in reads}:
+        per_page = [r for r in reads if r.page == page]
+        if (
+            len(per_page) > 1 + prov.per_page_additional_reads
+            or per_page[0].crop
+            or set(per_page[0].targets) != set(KEYS[domain])
+        ):
+            raise ValueError("read_plan_or_cap")
+    unsupported = any(
+        r.answer and r.answer.kind not in (domain, "unclear") for r in reads
+    )
+    unclear = any(r.answer and r.answer.kind == "unclear" and not r.crop for r in reads)
     for k in KEYS[domain]:
         relevant = [r for r in reads if k in r.targets]
-        obs = [
+        states = [observation(r, k, domain) for r in relevant]
+        observations = [
             (r, r.answer.fields[k])
             for r in relevant
             if r.answer and r.answer.fields[k].value
         ]
-        chosen, o = obs[0] if obs else (relevant[0], None)
+        valid = [
+            (r, a) for r, a in observations if observation(r, k, domain) == "valid"
+        ]
+        chosen, o = (valid or observations or [(relevant[0], None)])[0]
         raw = o.value if o else None
         value = normalize(k, raw, domain)
-        values = {normalize(k, a.value, domain) for r, a in obs}
+        values = {normalize(k, a.value, domain) for _, a in valid}
         reasons = []
         if not o:
-            reasons.append("missing_answer")
-        elif value is None:
-            reasons.append("invalid_format")
+            reasons.append("missing_answer" if k in required else "optional_absence")
+        elif not valid:
+            reasons.append("invalid_format" if not value else "unusable_candidate")
         if len(values) > 1:
             reasons.append("contradictory_values")
-        if any(a.ambiguous for _, a in obs):
+        if "unreadable" in states:
             reasons.append("ambiguous_read")
-        unsupported = any(
-            r.answer and r.answer.kind not in (domain, "unclear") and not r.crop
-            for r in reads
-        )
         if unsupported:
             reasons.append("wrong_document")
-        if any(
-            r.answer and r.answer.kind == "unclear" and not r.crop for r in relevant
-        ):
+        if unclear:
             reasons.append("unclear_document")
         if any(
             not re.search(LABELS[k], a.label.strip(), re.I)
             or re.search(BAD.get(k, r"(?!)"), a.label, re.I)
-            for _, a in obs
+            for _, a in observations
         ):
             reasons.append("ambiguous_label")
         if any(
@@ -176,42 +247,60 @@ def decide(digest, domain, reads, prov):
                 a.context + " " + a.label + " " + a.value,
                 re.I,
             )
-            for _, a in obs
+            for _, a in observations
         ):
             reasons.append("instruction_in_evidence")
-        if any(a.value not in a.context for _, a in obs):
+        if any(a.value not in a.context for _, a in observations):
             reasons.append("missing_context")
         reasons += sorted({r.error for r in relevant if r.error})
-        crop = next(
-            (r.crop for r in relevant if r.crop and r.page == chosen.page), None
-        )
-        if (
-            len(relevant) > 1
-            and o
+        idx = next(i for i, r in enumerate(relevant) if r is chosen)
+        recovered = bool(
+            valid
+            and idx
             and any(
-                r.page == chosen.page and r.answer and not r.answer.fields[k].value
-                for r in relevant
+                r.page == chosen.page and state in ("absent", "invalid_format")
+                for r, state in zip(relevant[:idx], states)
             )
+        )
+        if valid and any(
+            r.page == chosen.page and state in ("absent", "invalid_format")
+            for r, state in zip(relevant[idx + 1 :], states[idx + 1 :])
         ):
             reasons.append("missing_on_repeat")
-        # Candidates remain available even on a veto. Only a genuine missing value may be recovered.
-        risk = 100 if reasons else (5 if len(obs) > 1 else 15 if k in MONEY else 20)
+        if valid and "invalid_format" in states and not recovered:
+            reasons.append("invalid_format")
+        risk = (
+            100
+            if reasons
+            else 30
+            if recovered
+            else 5
+            if len(valid) > 1
+            else 15
+            if k in MONEY
+            else 20
+        )
         if simple:
             status = "accept" if raw else "abstain"
         elif not o or unsupported:
             status = "abstain"
-        elif reasons or risk > prov.threshold:
-            status = "review"
         else:
-            status = "accept"
+            status = "review" if reasons or risk > prov.threshold else "accept"
         if not reasons:
             reasons = [
-                "threshold"
-                if status == "review"
+                "recovered_on_repeat"
+                if recovered
                 else "consistent_reads"
-                if len(obs) > 1
+                if len(valid) > 1
                 else "visible_value"
             ]
+            if status == "review":
+                reasons.append(
+                    "insufficient_calibration_evidence"
+                    if prov.threshold < 0
+                    else "threshold"
+                )
+        crop = chosen.crop if o else None
         fields.append(
             FieldResult(
                 key=k,
@@ -222,10 +311,8 @@ def decide(digest, domain, reads, prov):
                 page=chosen.page,
                 crop=crop,
                 evidence=o.context if o else "",
-                evidence_type="context_band" if crop and o else "page" if o else "none",
-                limitations="Band is the actual re-read area, not a verified box."
-                if crop
-                else "Page context only. No verified box.",
+                evidence_type="context_band" if crop else "page" if o else "none",
+                limitations="Model label and value. Region shows the actual input, without verified localization.",
                 checks=[
                     Check(
                         name="format",
@@ -242,7 +329,11 @@ def decide(digest, domain, reads, prov):
                 ],
                 reads=len(relevant),
                 risk=risk,
-                alternatives=list(dict.fromkeys(a.value for _, a in obs)),
+                alternatives=list(dict.fromkeys(a.value for _, a in observations)),
+                primary_read=next(i for i, r in enumerate(reads) if r is chosen)
+                if o
+                else None,
+                observation_states=states,
                 provenance=prov,
             )
         )
@@ -256,7 +347,7 @@ def decide(digest, domain, reads, prov):
         else "accept"
     )
     return Result(
-        schema_version=1,
+        schema_version=2,
         input_sha256=digest,
         domain=domain,
         required=required,
@@ -268,35 +359,61 @@ def decide(digest, domain, reads, prov):
     )
 
 
-def bands(page, image, domain, first, prov):
-    # Calibration changes acceptance only. Keep the read plan identical to offline B3.
-    one = decide("0" * 64, domain, [first], prov.model_copy(update={"threshold": 99}))
-    groups = [
-        ("supplier", "invoice_id", "date", "currency"),
-        ("total", "subtotal", "tax", "discount"),
-    ]
-    ranked = []
-    for i, g in enumerate(groups):
-        candidates = [
-            f
-            for f in one.fields
-            if f.key in g
-            and (f.status != "accept" or (i and one.business[0].status == "fail"))
-        ]
-        if not candidates:
-            continue
-        score = max(
-            f.risk + 200 * (f.key in one.required) + 50 * (f.raw is not None)
-            for f in candidates
+def trim_margins(image):
+    # No semantic locator. Keep the bounding extent of all visible ink plus surrounding paper.
+    gray = ImageOps.grayscale(image)
+    if (
+        min(
+            gray.getpixel(p)
+            for p in [
+                (0, 0),
+                (0, gray.height - 1),
+                (gray.width - 1, 0),
+                (gray.width - 1, gray.height - 1),
+            ]
         )
-        box = [
-            0,
-            0 if not i else image.height * 35 // 100,
-            image.width,
-            image.height * 65 // 100 if not i else image.height,
-        ]
-        ranked.append((score, box, [k for k in g if k in KEYS[domain]]))
-    return sorted(ranked, reverse=True)[: prov.per_page_additional_reads]
+        < 246
+    ):
+        return None
+    box = gray.point(lambda x: 255 if x < 244 else 0).getbbox()
+    if not box:
+        return None
+    l, t, r, b = box
+    pad = max(12, round(min(gray.size) * 0.018))
+    box = [
+        max(0, l - pad),
+        max(0, t - pad),
+        min(gray.width, r + pad),
+        min(gray.height, b + pad),
+    ]
+    area = (box[2] - box[0]) * (box[3] - box[1])
+    return (
+        box
+        if 0.12 * gray.width * gray.height <= area <= 0.95 * gray.width * gray.height
+        else None
+    )
+
+
+def bands(page, image, domain, first, prov):
+    if not prov.per_page_additional_reads:
+        return []
+    one = decide("0" * 64, domain, [first], prov.model_copy(update={"threshold": 99}))
+    if any("wrong_document" in f.reasons for f in one.fields):
+        return []
+    targets = {
+        f.key
+        for f in one.fields
+        if f.status != "accept"
+        and (f.key in one.required or f.raw or f.reasons != ["optional_absence"])
+    }
+    inconsistent = one.business[0].status == "fail"
+    if inconsistent or targets & MONEY:
+        targets.update(MONEY.intersection(KEYS[domain]))
+    if not targets:
+        return []
+    reason = "arithmetic" if inconsistent else "uncertain_fields"
+    # Exhausting a larger cap is unnecessary. All targets share one call.
+    return [(reason, trim_margins(image), [k for k in KEYS[domain] if k in targets])]
 
 
 def infer(doc, reader, domain, prov, first=None, raw=None, checkpoint=None):
@@ -311,15 +428,24 @@ def infer(doc, reader, domain, prov, first=None, raw=None, checkpoint=None):
         )
         reads.append(base)
         if prov.arm == "B2":
-            plans = [(0, None, KEYS[domain])] * prov.per_page_additional_reads
+            plans = [("uniform", None, KEYS[domain])] * prov.per_page_additional_reads
         elif prov.arm in ("B3", "B4"):
             plans = bands(page, im, domain, base, prov)
         else:
             plans = []
-        for _, box, keys in plans:
+        for reason, box, keys in plans:
             reads.append(
                 read(
-                    reader, im, page, domain, keys, prov.max_new_tokens, box, raw, True
+                    reader,
+                    im,
+                    page,
+                    domain,
+                    keys,
+                    prov.max_new_tokens,
+                    box,
+                    raw,
+                    True,
+                    reason,
                 )
             )
         if checkpoint:

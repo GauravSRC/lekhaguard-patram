@@ -87,7 +87,7 @@ export const fixtures: Example[] = [
     };
   });
   const result: Result = {
-    schema_version: 1,
+    schema_version: 2,
     input_sha256: "0".repeat(64),
     domain: "invoice",
     required: ["supplier", "invoice_id", "date", "total"],

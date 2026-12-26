@@ -1,5 +1,4 @@
 import json
-import os
 import re
 import signal
 import subprocess
@@ -14,11 +13,14 @@ from PIL import Image
 from pydantic import Field
 
 from .contracts import CORD_REV, Provenance, Strict
+from .runtime import signature
+from . import diagnostics as diag
 from .data import freeze, load, prepare, save, stable
 from .ingest import Document
-from .patram import Generation, Unavailable, load_reader
-from .policy import decide, infer, read
-from .score import ARMS, GRID, calibrate, report
+from .patram import Generation, Unavailable, load_reader, JournalMismatch
+from .policy import decide, infer
+from .smoke import execute as smoke, check as smoke_check
+from .score import ARMS, GRID, calibration, report
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGES = (
@@ -43,7 +45,9 @@ class Execution(Strict):
 
 
 class Config(Strict):
-    schema_version: Literal[1]
+    schema_version: Literal[2]
+    runtime: dict
+    protocol: dict
     repo_url: str
     repo_ref: str = Field(pattern="^[a-f0-9]{40}$")
     model_id: str
@@ -86,6 +90,7 @@ def validate(c, stage):
     cfg = Config.model_validate(c)
     for k in (
         "schema_version",
+        "protocol",
         "repo_url",
         "model_id",
         "model_revision",
@@ -119,21 +124,23 @@ def git_sha():
 
 
 def gate(cfg):
-    if (
-        not Path("/kaggle/working").is_dir()
-        or not os.getenv("KAGGLE_KERNEL_RUN_TYPE")
-        and not Path("/kaggle/input").is_dir()
-    ):
-        raise Unavailable("GPU stages require Kaggle")
+    if not cfg.runtime or signature() != cfg.runtime:
+        raise Unavailable(
+            "Runtime identity missing or changed. Reinstall dependencies and select matching evidence."
+        )
     if git_sha() != cfg.repo_ref or subprocess.check_output(
-        ["git", "status", "--porcelain"], cwd=ROOT
+        ["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT
     ):
         raise Unavailable("Clean pinned checkout required")
+    if not cfg.runtime["devices"]:
+        raise Unavailable("CUDA device required")
 
 
 def provenance(cfg, arm, threshold=99):
     return Provenance(
         precision=cfg.precision,
+        code_revision=cfg.repo_ref,
+        runtime_signature=stable(cfg.runtime),
         run_id=cfg.experiment_fingerprint,
         origin="recorded",
         arm=arm,
@@ -180,7 +187,8 @@ def document(folder, images):
 class Journal:
     """One immutable record per attempted call. Interrupted calls become failures on resume."""
 
-    def __init__(self, reader, path, budget):
+    def __init__(self, reader, path, budget, invocation="offline"):
+        self.invocation = invocation
         self.reader = reader
         self.path = path
         self.budget = budget
@@ -196,23 +204,38 @@ class Journal:
         if p.exists():
             item = load(p)
             if item["key"] != key:
-                raise Unavailable("Interrupted read identity mismatch")
+                raise JournalMismatch("Interrupted read identity mismatch")
             self.last_ms = item.get("ms", 0)
             if not item.get("out"):
                 raise RuntimeError("prior_failure")
             return Generation(**item["out"])
-        save(p, dict(key=key))
+        save(
+            p,
+            dict(
+                key=key, invocation=self.invocation, pixels=image.width * image.height
+            ),
+        )
         start = time.monotonic()
         try:
             response = self.reader.generate(image, prompt, max_tokens)
-            if re.search(r"<think|chain.of.thought|reasoning", response.text, re.I):
+            if diag.HIDDEN.search(response.text) or diag.SENSITIVE.search(
+                response.text
+            ):
                 raise RuntimeError("unexpected_reasoning")
             self.last_ms = round(1000 * (time.monotonic() - start))
-            save(p, dict(key=key, out=vars(response), ms=self.last_ms))
+            save(
+                p,
+                dict(
+                    key=key,
+                    invocation=self.invocation,
+                    out=vars(response),
+                    ms=self.last_ms,
+                ),
+            )
             return response
         except Exception:
             self.last_ms = round(1000 * (time.monotonic() - start))
-            save(p, dict(key=key, ms=self.last_ms))
+            save(p, dict(key=key, invocation=self.invocation, ms=self.last_ms))
             raise
 
 
@@ -228,69 +251,33 @@ def measure(doc, domain, cfg, reader, limits):
     return [base, checked, uniform, adaptive, locked]
 
 
-def smoke(out, folder, plan, cfg, budget):
-    import torch
-
-    start = time.monotonic()
-    reader = load_reader(cfg.precision)
-    load_ms = round((time.monotonic() - start) * 1000)
-    sample = [
-        c for c in plan if c["split"] == "development" and c["stress"] == "clean"
-    ][:2]
-    runs = []
-    for i, c in enumerate(sample):
-        doc = document(folder, c["images"])
-        budget.tick()
-        start = time.monotonic()
-        result = infer(doc, reader, "invoice", provenance(cfg, "B3"))
-        elapsed = round((time.monotonic() - start) * 1000)
-        if i == 0 and not any(r.crop for r in result.reads):
-            im = doc.pages[0]
-            result.reads.append(
-                read(
-                    reader,
-                    im,
-                    1,
-                    "invoice",
-                    ["total"],
-                    cfg.max_new_tokens,
-                    [0, im.height // 3, im.width, im.height],
-                )
+def physical(rows):
+    # The first pass is shared. Each B2/B3 repeat is an independent physical attempt.
+    reads = [
+        r
+        for item in rows
+        if item["arm"] in ("B0", "B2", "B3")
+        for r in item["result"]["reads"]
+        if item["arm"] == "B0" or r["region"] != "page"
+    ]
+    return dict(
+        calls=len(reads),
+        failed=sum(bool(r["error"]) for r in reads),
+        crops=sum(bool(r["crop"]) for r in reads),
+        missing_token_counts=sum(r["output_tokens"] is None for r in reads),
+        **{
+            key: sum(r[key] or 0 for r in reads)
+            for key in (
+                "input_tokens",
+                "output_tokens",
+                "pixels",
+                "preprocessing_ms",
+                "generation_ms",
+                "decode_ms",
+                "elapsed_ms",
             )
-        runs.append(
-            dict(
-                id=c["id"],
-                fresh_ms=elapsed,
-                reads=[r.model_dump() for r in result.reads],
-            )
-        )
-    calls = [r for x in runs for r in x["reads"]]
-    ok = (
-        len(runs) == 2
-        and any(r["crop"] for r in calls)
-        and all(r["answer"] for r in calls)
+        },
     )
-    pages = sum(len(c["images"]) for c in plan)
-    estimate = (
-        pages
-        * (1 + 2 * cfg.per_page_additional_reads)
-        * sum(r["elapsed_ms"] for r in calls)
-        / max(1, len(calls))
-        / 60000
-    )
-    save(
-        out / "reports/smoke.json",
-        dict(
-            success=ok,
-            run_id=cfg.experiment_fingerprint,
-            load_ms=load_ms,
-            examples=runs,
-            estimate_minutes=estimate,
-            peak_bytes=torch.cuda.max_memory_allocated(),
-        ),
-    )
-    if not ok:
-        raise Unavailable("Smoke failed; inspect reports/smoke.json")
 
 
 def preflight(out, cfg):
@@ -299,6 +286,9 @@ def preflight(out, cfg):
     if not torch.cuda.is_available():
         raise Unavailable("CUDA unavailable")
     info = dict(
+        invocation_id=cfg.execution.invocation_id,
+        run_id=cfg.experiment_fingerprint,
+        runtime=cfg.runtime,
         devices=[
             dict(
                 name=torch.cuda.get_device_name(i),
@@ -337,6 +327,7 @@ def preflight(out, cfg):
     } <= set(batch):
         raise Unavailable("Patram processor did not emit image tensors")
     info.update(
+        tensors=diag.tensors(batch),
         model_revision=reader.model.config._commit_hash,
         device=str(reader.model.device),
         precision=cfg.precision,
@@ -357,7 +348,9 @@ def policy_lock(plan, rows, cfg):
         run=cfg.experiment_fingerprint,
         manifest=stable(plan),
         evidence=stable(fitted),
-        thresholds=calibrate(plan, fitted),
+        **calibration(plan, fitted),
+        runtime=cfg.runtime,
+        protocol=cfg.protocol,
         features=[
             "format",
             "role",
@@ -406,6 +399,7 @@ def prediction_file(out, rows):
 def bundle(out, folder=None):
     names = [
         "experiment.json",
+        "split_lock.json",
         "splits.json",
         "policy/locked_policy.json",
         "predictions.jsonl",
@@ -445,7 +439,39 @@ def bundle(out, folder=None):
                         and "demo/" + asset.name not in z.namelist()
                     ):
                         z.write(asset, "demo/" + asset.name)
+        for stage in ("smoke", "preflight"):
+            for p in sorted((out / "attempts" / stage).glob("*.json")):
+                z.write(p, p.relative_to(out).as_posix())
+    with zipfile.ZipFile(target.with_suffix(".tmp"), "a", zipfile.ZIP_DEFLATED) as z:
+        hashes = {name: sha256(z.read(name)).hexdigest() for name in z.namelist()}
+        z.writestr(
+            "receipt.json",
+            json.dumps(
+                dict(
+                    schema_version=2,
+                    files=hashes,
+                    export=load(out / "stage_status/export.json"),
+                )
+            ),
+        )
     target.with_suffix(".tmp").replace(target)
+    diagnostics = target.with_name("lekhaguard_diagnostics.zip")
+    with zipfile.ZipFile(
+        diagnostics.with_suffix(".tmp"), "w", zipfile.ZIP_DEFLATED
+    ) as z:
+        for name in (
+            "experiment.json",
+            "runtime_before_install.json",
+            "dependency_versions.json",
+            "reports/preflight.json",
+            "reports/smoke.json",
+        ):
+            if (out / name).is_file():
+                z.write(out / name, name)
+        for folder_name in ("stage_status", "diagnostics", "attempts"):
+            for p in (out / folder_name).rglob("*.json"):
+                z.write(p, p.relative_to(out).as_posix())
+    diagnostics.with_suffix(".tmp").replace(diagnostics)
 
 
 def run(cfg, out, budget, counts):
@@ -466,6 +492,17 @@ def run(cfg, out, budget, counts):
         preflight(out, cfg)
         return
     if stage == "prepare":
+        if cfg.runtime and cfg.runtime != signature():
+            raise Unavailable("Preparation runtime changed")
+        if (
+            sha256(
+                (ROOT / "configs/expected_splits.json")
+                .read_text(encoding="utf8")
+                .encode()
+            ).hexdigest()
+            != cfg.protocol["split_sha256"]
+        ):
+            raise Unavailable("Frozen split definition changed")
         plan = prepare(out, cache, cfg.seed)
         expected = load(ROOT / "configs/expected_splits.json")
         if [{k: v for k, v in x.items() if k != "images"} for x in plan] != [
@@ -504,27 +541,31 @@ def run(cfg, out, budget, counts):
                     uid: len(list((out / "private" / uid).glob("*.json")))
                     for uid in partial
                 },
+                physical_cost=physical(rows),
                 physical_calls=sum(1 for p in (out / "private").glob("*/*.json")),
                 test_label=load(out / "test_lock.json")["label"]
                 if (out / "test_lock.json").exists()
                 else "unrun",
             ),
         )
-        if stage == "export":
-            bundle(out, folder)
         return "completed" if plan and len(rows) == len(plan) * len(ARMS) else "partial"
     if not plan:
         raise Unavailable("Run prepare first")
     smoke_path = out / "reports/smoke.json"
     if stage == "smoke":
-        if not smoke_path.exists() or not load(smoke_path)["success"]:
-            smoke(out, folder, plan, cfg, budget)
+        if smoke_path.exists():
+            previous = load(smoke_path)
+            if previous.get("success") and not smoke_check(previous, plan, cfg):
+                counts["reused_invocation"] = previous["invocation_id"]
+                return
+        smoke(out, folder, plan, cfg, budget, load_reader, document, provenance)
         return
     if (
         cfg.profile != "full"
         or not smoke_path.exists()
         or not load(smoke_path)["success"]
         or load(smoke_path)["run_id"] != cfg.experiment_fingerprint
+        or smoke_check(load(smoke_path), plan, cfg)
     ):
         raise Unavailable("Matching smoke and full profile required")
     if stage == "calibrate" and any(
@@ -546,25 +587,29 @@ def run(cfg, out, budget, counts):
             budget.tick()
             reader = reader or load_reader(cfg.precision)
             doc = document(folder, c["images"])
-            proxy = Journal(reader, out / "private" / c["id"], budget)
-            results = measure(doc, c["domain"], cfg, proxy, limits.get(c["domain"], {}))
-            freeze(
-                path,
-                [
-                    dict(
-                        id=c["id"],
-                        arm=r.provenance.arm,
-                        failed=any(bool(a.error) for a in r.reads),
-                        result=r.model_dump(),
-                    )
-                    for r in results
-                ],
+            proxy = Journal(
+                reader, out / "private" / c["id"], budget, cfg.execution.invocation_id
             )
+            results = measure(doc, c["domain"], cfg, proxy, limits.get(c["domain"], {}))
+            with diag.phase("serialization"):
+                freeze(
+                    path,
+                    [
+                        dict(
+                            id=c["id"],
+                            arm=r.provenance.arm,
+                            failed=any(bool(a.error) for a in r.reads),
+                            result=r.model_dump(),
+                        )
+                        for r in results
+                    ],
+                )
         counts["attempted"] += 1
         counts[
             "failed" if any(row["failed"] for row in load(path)) else "completed"
         ] += 1
-        print(stage, counts, flush=True)
+        if counts["attempted"] % 10 == 0 or counts["attempted"] == len(subset):
+            print(stage, counts, flush=True)
     if stage == "calibrate":
         freeze(
             out / "policy/locked_policy.json",
@@ -585,6 +630,7 @@ def dispatch(c, stage):
     status = "failed"
     reason = ""
     budget = None
+    token = diag.start(out, c, stage, invocation)
     try:
         cfg = validate(c, stage)
         budget = Budget(out, cfg.max_gpu_minutes)
@@ -593,26 +639,52 @@ def dispatch(c, stage):
         status = run(cfg, out, budget, counts) or "completed"
         if status == "partial":
             reason = "Incomplete plan; see attempted counts"
-    except TimeoutError:
-        status, reason = "partial", "Cumulative budget exhausted or cancelled"
-    except Unavailable as e:
-        status, reason = "blocked", str(e)
     except Exception as e:
-        reason = type(e).__name__ + " at " + str(e.__traceback__.tb_lineno)
+        phase = diag.record(stage, e)
+        if isinstance(e, TimeoutError):
+            status, reason = "partial", "Cumulative budget exhausted or cancelled"
+        elif isinstance(e, Unavailable):
+            status, reason = "blocked", diag.clean(e)
+        else:
+            reason = f"{phase} failed ({type(e).__name__})"
     finally:
+        diagnostic = diag.summary()
+        diag.stop(token)
         if budget and stage in EXPENSIVE:
             budget.tick(False)
-        if stage == "smoke" and not (out / "reports/smoke.json").exists():
-            save(out / "reports/smoke.json", dict(success=False, reason=reason))
+        if stage in ("smoke", "preflight") and "reused_invocation" not in counts:
+            latest = out / "reports" / (stage + ".json")
+            current = load(latest) if latest.exists() else {}
+            if current.get("invocation_id") != invocation:
+                current = {}
+            current.update(
+                invocation_id=invocation,
+                run_id=c.get("experiment_fingerprint"),
+                success=status == "completed",
+                reason=reason,
+                diagnostic=diagnostic,
+            )
+            save(latest, current)
+            save(out / "attempts" / stage / (invocation + ".json"), current)
         message = dict(
             stage=stage,
             status=status,
             reason=reason,
+            diagnostic=diagnostic,
             counts=counts,
             experiment_fingerprint=c.get("experiment_fingerprint", ""),
             invocation_id=invocation,
         )
-        save(history, message)
         save(path, message)
+        if stage == "export" and status in ("completed", "partial"):
+            try:
+                bundle(out, Path(cfg.cache_dir) / "images")
+            except Exception as exc:
+                status = "failed"
+                message.update(
+                    status=status, reason="Export failed (" + type(exc).__name__ + ")"
+                )
+                save(path, message)
+        save(history, message)
         print(message)
     return status

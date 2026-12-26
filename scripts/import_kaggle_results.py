@@ -10,19 +10,21 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 
-from lekhaguard.contracts import CORD, CORD_REV, MODEL, REV, Result
+from lekhaguard.contracts import CORD, CORD_REV, MODEL, REV, Result, KEYS
 from lekhaguard.data import invoice
 from lekhaguard.experiment import (
     DEFAULT,
     ROOT,
     load,
     policy_lock,
+    physical,
     provenance,
     save,
     stable,
     validate,
 )
 from lekhaguard.policy import decide
+from lekhaguard.smoke import check as smoke_check
 from lekhaguard.score import ARMS, metrics, report
 
 
@@ -40,7 +42,8 @@ def inspect_zip(z):
             info.orig_filename == name
             and (
                 "/" not in name
-                or name.split("/")[0] in {"stage_status", "policy", "reports", "demo"}
+                or name.split("/")[0]
+                in {"stage_status", "policy", "reports", "demo", "attempts"}
             ),
             "Unexpected member path",
         )
@@ -61,7 +64,95 @@ def inspect_zip(z):
         names.add(name.lower())
 
 
+def receipt(z):
+    doc = json.loads(z.read("receipt.json"))
+    require(
+        doc["schema_version"] == 2
+        and doc["files"]
+        == {
+            name: sha256(z.read(name)).hexdigest()
+            for name in z.namelist()
+            if name != "receipt.json"
+        },
+        "Archive receipt mismatch",
+    )
+    require(
+        doc["export"] == json.loads(z.read("stage_status/export.json")),
+        "Incorrect export invocation",
+    )
+
+
+def check_pairs(plan, rows, cfg):
+    by_id = {(r["id"], r["arm"]): r["result"]["reads"] for r in rows}
+    for case in plan:
+        uid = case["id"]
+        arms = [by_id[uid, a] for a in ARMS]
+        first, checked, uniform, adaptive, locked = arms
+        require(first == checked and adaptive == locked, "Inconsistent shared reads")
+        pages = list(range(1, len(case["images"]) + 1))
+        require([r["page"] for r in first] == pages, "Missing source page")
+        for seq in (uniform, adaptive):
+            require(
+                [r for r in seq if r["region"] == "page"] == first,
+                "Different first pass",
+            )
+            require(all(r["page"] in pages for r in seq), "Unknown page")
+            for page in pages:
+                calls = [r for r in seq if r["page"] == page]
+                size = calls[0]["page_size"]
+                require(
+                    1 <= len(calls) <= 1 + cfg.per_page_additional_reads, "Per-page cap"
+                )
+                if seq is uniform:
+                    require(
+                        len(calls) == 1 + cfg.per_page_additional_reads
+                        and all(x["region"] == "uniform" for x in calls[1:]),
+                        "Uniform baseline mismatch",
+                    )
+                else:
+                    require(
+                        len(calls) <= 2
+                        and all(
+                            x["region"] in ("margin_trim", "full_fallback")
+                            for x in calls[1:]
+                        ),
+                        "Invalid reread mode",
+                    )
+                for r in calls:
+                    require(
+                        size == r["page_size"] and len(size) == 2, "Page size mismatch"
+                    )
+                    w, h = size
+                    x, y, right, bottom = r["crop"] or [0, 0, w, h]
+                    require(
+                        0 <= x < right <= w
+                        and 0 <= y < bottom <= h
+                        and r["pixels"] == (right - x) * (bottom - y)
+                        and bool(r["crop"]) == (r["region"] == "margin_trim"),
+                        "Crop geometry mismatch",
+                    )
+                    require(
+                        bool(r["error"]) != bool(r["answer"]),
+                        "Read outcome missing or ambiguous",
+                    )
+                    targets = r["targets"]
+                    require(
+                        targets
+                        and len(targets) == len(set(targets))
+                        and set(targets) <= set(KEYS[case["domain"]]),
+                        "Unexpected targets",
+                    )
+                    if r["answer"]:
+                        require(
+                            set(r["answer"]["fields"]) == set(targets)
+                            and r["input_tokens"] > 0
+                            and 0 < r["output_tokens"] <= cfg.max_new_tokens,
+                            "Missing read evidence",
+                        )
+
+
 def verify(path, ref, precision):
+
     with zipfile.ZipFile(path) as z:
         inspect_zip(z)
 
@@ -69,6 +160,11 @@ def verify(path, ref, precision):
             return json.loads(z.read(name))
 
         c = get("experiment.json")
+        require(
+            c.get("schema_version") == 2 and "receipt.json" in z.namelist(),
+            "Diagnostic or legacy bundle cannot be published",
+        )
+        receipt(z)
         require(
             c["repo_ref"] == ref and c["precision"] == precision,
             "Commit or precision mismatch",
@@ -85,14 +181,64 @@ def verify(path, ref, precision):
             },
             "report",
         )
+        require(
+            "test_lock.json" in z.namelist()
+            and "policy/locked_policy.json" in z.namelist(),
+            "A diagnostic or incomplete run cannot be promoted to a locked evaluation",
+        )
         manifest = get("manifest.json")
+        pre = get("reports/preflight.json")
+        require(
+            pre.get("adapter_loaded")
+            and pre.get("success")
+            and pre["precision"] == precision
+            and pre["model_revision"] == REV
+            and pre["run_id"] == cfg.experiment_fingerprint
+            and pre["runtime"] == manifest["runtime"] == cfg.runtime
+            and manifest["protocol"] == cfg.protocol
+            and pre["device"].startswith("cuda")
+            and pre["cuda_sum"] == 2
+            and cfg.runtime["packages"] == get("dependency_versions.json")
+            and all(
+                cfg.runtime["packages"][k] == v for k, v in pre["packages"].items()
+            ),
+            "Missing valid device, runtime or model proof",
+        )
+        stages = {
+            k: get("stage_status/" + k + ".json")
+            for k in (
+                "preflight",
+                "prepare",
+                "smoke",
+                "develop",
+                "calibrate",
+                "test",
+                "report",
+                "export",
+            )
+        }
+        ids = set()
+        for stage, d in stages.items():
+            require(
+                d["stage"] == stage
+                and d["status"] == "completed"
+                and d["experiment_fingerprint"] == cfg.experiment_fingerprint
+                and re.fullmatch("[a-zA-Z0-9_-]{1,80}", d["invocation_id"])
+                and d["invocation_id"] not in ids,
+                "Missing completed stage or stale invocation",
+            )
+            ids.add(d["invocation_id"])
+        require(
+            pre["invocation_id"] == stages["preflight"]["invocation_id"],
+            "Stale preflight",
+        )
         plan = get("splits.json")
         rows = [json.loads(line) for line in z.read("predictions.jsonl").splitlines()]
         require(
             all(
                 manifest.get(k) == v
                 for k, v in dict(
-                    schema_version=1,
+                    schema_version=2,
                     experiment_fingerprint=cfg.experiment_fingerprint,
                     repo_ref=ref,
                     precision=precision,
@@ -108,6 +254,39 @@ def verify(path, ref, precision):
         )
         expected = load(ROOT / "configs/expected_splits.json")
         require(len(plan) == len(expected) == 420, "Wrong split count")
+        require(
+            len(rows) == 420 * len(ARMS) and not manifest["interrupted"],
+            "Only complete paired evaluations can be published",
+        )
+        require(
+            get("split_lock.json")
+            == dict(hash=stable(plan), run=cfg.experiment_fingerprint),
+            "Split lock mismatch",
+        )
+        linux = load(ROOT / "configs/kaggle_image_hashes.json")
+        require(
+            plan == expected
+            or (
+                stable(plan) == linux["plan_hash"]
+                and all(case["images"] == linux["images"][case["id"]] for case in plan)
+            ),
+            "Unreviewed rendering set",
+        )
+        require(
+            stages["prepare"]["counts"]["planned"] == 420
+            and stages["export"]["counts"]["attempted"] == 420,
+            "Missing stage counts",
+        )
+        for stage, split in [
+            ("develop", "development"),
+            ("calibrate", "calibration"),
+            ("test", "test"),
+        ]:
+            require(
+                stages[stage]["counts"]["attempted"]
+                == sum(c["split"] == split for c in plan),
+                "Incomplete split",
+            )
         for a, b in zip(plan, expected):
             require(
                 a == {**b, "images": a["images"]}
@@ -165,19 +344,28 @@ def verify(path, ref, precision):
                 and lock == manifest["policy"] == policy_lock(plan, rows, cfg),
                 "Invalid test lock",
             )
+        check_pairs(plan, rows, cfg)
+        require(
+            physical(rows) == manifest["physical_cost"]
+            and manifest["physical_calls"] == manifest["physical_cost"]["calls"],
+            "Physical accounting mismatch",
+        )
         stats = metrics(plan, rows)
         require(
             stats == get("reports/metrics.json"),
             "Metrics disagree with deterministic replay",
         )
         smoke = get("reports/smoke.json")
+        status = stages["smoke"]
         require(
             smoke.get("success") is True
-            and smoke["run_id"] == cfg.experiment_fingerprint
-            and len(smoke["examples"]) == 2
-            and any(r["crop"] for x in smoke["examples"] for r in x["reads"]),
+            and smoke == manifest["latency"]
+            and smoke["invocation_id"]
+            == status["counts"].get("reused_invocation", status["invocation_id"])
+            and smoke_check(smoke, plan, cfg) is None,
             "Successful model smoke required",
         )
+        require(stats["failures"] == get("reports/failures.json"), "Altered failures")
     return cfg, manifest, plan, rows, stats
 
 
@@ -188,6 +376,23 @@ def publish(path, ref, precision):
         ).strip()
         == ref,
         "Unknown Git commit",
+    )
+    require(
+        not subprocess.check_output(
+            [
+                "git",
+                "diff",
+                "--name-only",
+                ref,
+                "--",
+                "python/lekhaguard",
+                "configs",
+                "scripts/kaggle_runner.py",
+                "requirements/kaggle.txt",
+            ],
+            cwd=ROOT,
+        ),
+        "Evaluated implementation differs. Use its checkout for verification.",
     )
     cfg, m, plan, rows, stats = verify(path, ref, precision)
     require(rows, "No recorded evidence")
@@ -202,7 +407,7 @@ def publish(path, ref, precision):
     ):
         require(m["test"] == "retest", "Retest label required")
     recordings = []
-    by_id = {r["id"]: r for r in rows if r["arm"] == "B3" and not r["failed"]}
+    by_id = {r["id"]: r for r in rows if r["arm"] == "B3"}
     target.mkdir(exist_ok=True, parents=True)
     eligible = [
         c for c in plan if c["domain"] == "invoice" and c["split"] == "development"
@@ -234,17 +439,19 @@ def publish(path, ref, precision):
                 require(
                     decoded.size == im.size
                     and decoded.mode == im.mode
-                    and decoded.tobytes() == im.tobytes(),
-                    "Synthetic pixels differ",
+                    and digest == sha256(raw).hexdigest(),
+                    "Synthetic image format differs",
                 )
-            # Re-encode to strip metadata.
+                im = decoded.copy()
+                im.info.clear()
+            # Retain the verified Kaggle pixels while stripping metadata.
             im.save(target / name, "PNG")
             images.append("/evidence/" + name)
         recordings.append(
             dict(
                 id=case["id"],
                 title="Sample " + str(len(recordings) + 1),
-                subtitle="Recorded Patram · synthetic",
+                subtitle="Recorded Patram · B3 · synthetic",
                 result=by_id[case["id"]]["result"],
                 images=images,
             )
@@ -266,10 +473,14 @@ def publish(path, ref, precision):
             "scope",
             "shared_first",
             "physical_calls",
+            "physical_cost",
+            "protocol",
             "interrupted",
         )
     }
     public["fresh_ms"] = [x["fresh_ms"] for x in m["latency"]["examples"]]
+    public["calibration"] = m["policy"]["calibration"]
+    public["device"] = m["runtime"]["devices"]
     public["thresholds"] = m["policy"]["thresholds"] if m["policy"] else None
     with tempfile.TemporaryDirectory() as tmp:
         report(Path(tmp), plan, rows, cfg.model_dump())

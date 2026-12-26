@@ -1,11 +1,11 @@
-schema_version: 1
+schema_version: 2
 model_revision: 02bef1fe7f87ee19288aacca852a7314567e3d96
 precision: nf4_fp16
 max_new_tokens: 1024
 per_page_additional_reads: 1
 seed: 20261226
 max_gpu_minutes: 480
-output_dir: /kaggle/working/outputs/lekhaguard
-cache_dir: /tmp/patram-cache
-profile: full
+output_dir: outputs/judge
+cache_dir: outputs/cache
+profile: smoke
 run_locked_test: false

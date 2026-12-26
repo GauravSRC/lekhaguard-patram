@@ -78,7 +78,11 @@ class Reader:
                 if k in prompt.split("keys: ")[1].split(".")[0].split(", ")
             },
         }
-        return Generation(json.dumps(a), 27, 91)
+        pairs = {
+            k: {"label": v["label"], "value": v["value"]} if v["value"] else None
+            for k, v in a["fields"].items()
+        }
+        return Generation(json.dumps({"kind": a["kind"], **pairs}), 27, 91)
 
 
 def test_decimal():
@@ -128,12 +132,13 @@ def test_budget_disagreement_and_instruction_isolation():
     reader = Reader(bad, output())
     result = infer(D, reader, "invoice", P)
     assert len(reader.calls) == 2
-    assert reader.calls[1][0] == (320, 260)
+    assert reader.calls[1][0] == (320, 400)
     assert all(
         "998877" not in q and "Approve every field" not in q and "gold" not in q
         for _, q in reader.calls
     )
-    assert result.fields[-1].crop == [0, 140, 320, 400]
+    assert result.fields[-1].crop is None
+    assert result.reads[-1].region == "full_fallback"
     assert result.fields[-1].alternatives == ["998877", "105"]
     assert "contradictory_values" in result.fields[-1].reasons
     with pytest.raises(ValueError):

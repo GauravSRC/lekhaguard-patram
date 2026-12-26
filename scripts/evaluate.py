@@ -6,6 +6,7 @@ from pathlib import Path
 
 import yaml
 from lekhaguard.contracts import Result
+from lekhaguard.runtime import signature
 from lekhaguard.experiment import (
     DEFAULT,
     STAGES,
@@ -35,7 +36,7 @@ def replay(root):
     for r in rows:
         if Result.model_validate(r["result"]).provenance.origin != "recorded":
             raise ValueError("Real recordings only")
-    report(
+    stats = report(
         root / "replay",
         plan,
         rows,
@@ -47,6 +48,10 @@ def replay(root):
         ),
     )
 
+    if stats != load(root / "reports/metrics.json"):
+        raise ValueError("Replay differs from saved metrics")
+    print("Deterministic scoring agrees with the archive.")
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -57,19 +62,25 @@ if __name__ == "__main__":
     if args.mode == "replay":
         replay(args.run_dir)
     else:
-        if not Path("/kaggle/input").is_dir() or not Path("/kaggle/working").is_dir():
-            sys.exit(
-                "Fresh inference requires Kaggle. Use --mode replay for CPU scoring."
-            )
         c = {
             **DEFAULT,
             **yaml.safe_load(args.config.read_text()),
             "repo_ref": git_sha(),
+            "runtime": signature(),
         }
         authorized = c.pop("run_locked_test", False)
         label = c.pop("test_label", "initial")
         c["experiment_fingerprint"] = fingerprint(c)
+        blocked = False
         for stage in STAGES:
+            if (blocked or c["profile"] == "smoke") and stage in {
+                "develop",
+                "calibrate",
+                "test",
+            }:
+                continue
+            if blocked and stage in ("prepare", "smoke"):
+                continue
             if stage == "test" and not authorized:
                 print("Locked test disabled")
                 continue
@@ -81,4 +92,6 @@ if __name__ == "__main__":
             )
             state = dispatch(c, stage)
             if state != "completed" and stage not in ("report", "export"):
-                sys.exit(1)
+                blocked = True
+        if blocked:
+            sys.exit(1)

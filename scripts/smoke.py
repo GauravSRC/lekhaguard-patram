@@ -1,24 +1,26 @@
-"""Real preflight. CPU hosts check authorization only."""
+"""Run a fresh development-only smoke on a compatible CUDA host."""
 
 import sys
+import uuid
 from pathlib import Path
 
-from lekhaguard.patram import Unavailable, access
+from lekhaguard.experiment import DEFAULT, dispatch, fingerprint, git_sha
+from lekhaguard.runtime import signature
 
-try:
-    access()
-    if not Path("/kaggle/working").is_dir():
-        raise Unavailable(
-            "Authorized. Run notebook preflight and smoke on Kaggle for CUDA and two pages."
+if __name__ == "__main__":
+    c = dict(DEFAULT, repo_ref=git_sha(), runtime=signature(), profile="smoke")
+    c["experiment_fingerprint"] = fingerprint(c)
+    c.update(
+        output_dir=str(Path("outputs") / c["experiment_fingerprint"]),
+        cache_dir="outputs/cache",
+    )
+    failed = False
+    for stage in ("preflight", "prepare", "smoke", "report", "export"):
+        if failed and stage in ("prepare", "smoke"):
+            continue
+        c["execution"] = dict(
+            stage=stage, invocation_id=uuid.uuid4().hex, run_locked_test=False
         )
-    import uuid
-
-    from lekhaguard.experiment import dispatch, load
-
-    cfg = load(Path("/kaggle/working/outputs/lekhaguard/resolved_config.json"))
-    for stage in ("preflight", "prepare", "smoke"):
-        cfg["execution"].update(stage=stage, invocation_id=uuid.uuid4().hex)
-        if dispatch(cfg, stage) != "completed":
-            sys.exit(1)
-except Unavailable as e:
-    sys.exit("Unavailable: " + str(e))
+        if dispatch(c, stage) != "completed" and stage not in ("report", "export"):
+            failed = True
+    sys.exit(int(failed))

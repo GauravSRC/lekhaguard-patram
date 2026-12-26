@@ -30,6 +30,9 @@ def notebook(tmp_path, monkeypatch):
         )
         exec(compile(code, f"section-{n}", "exec"), state)  # noqa: S102 - run the project's own notebook
 
+        if n == 4:
+            state["select_evidence"]({})
+
     section(1)
     # CI only checks out the latest commit. Use its immutable SHA and real Git operations.
     state["REPO_REF"] = subprocess.check_output(
@@ -87,6 +90,8 @@ def test_recover_dirty_checkout_and_incompatible_outputs(notebook, tmp_path):
     section(6)
     assert state["CONFIG"]["profile"] == "full"
     assert not state["CONFIG"]["execution"]["run_locked_test"]
+    state["select_evidence"]({"torch": "new"})
+    assert state["OUTPUT_DIR"] != output
     state["MAX_NEW_TOKENS"] += 1
     section(4)
     assert state["OUTPUT_DIR"] not in (old, output)
@@ -99,18 +104,22 @@ def test_blocked_preflight_and_partial_export(notebook):
     for n in [4, 6, 7]:
         section(n)
     out = state["OUTPUT_DIR"]
-    # The real dispatcher must stop before loading a model outside Kaggle.
-    with pytest.raises(RuntimeError, match="GPU stages require Kaggle"):
-        section(8)
+    # No runtime identity. GPU work must be blocked while evidence export stays available.
+    section(8)
+    assert state["preflight_status"] == "blocked"
     assert not (out / "stage_status/prepare.json").exists()
-    with pytest.raises(RuntimeError, match="section 8"):
-        section(9)
+    section(9)
+    assert state["smoke_status"] == "not_run"
     state["budget_state"]["used_stage_seconds"] = state["MAX_GPU_MINUTES"] * 60
-    with pytest.raises(RuntimeError, match="budget exhausted"):
-        section(8)
+    section(8)
+    assert state["journal"][-1]["reason"] == "notebook_wall_time_budget_exhausted"
     section(12)
     with zipfile.ZipFile(out / "exports/lekhaguard_evidence.zip") as evidence:
         assert evidence.testzip() is None
+        assert (
+            json.loads(evidence.read("receipt.json"))["export"]["invocation_id"]
+            == state["CONFIG"]["execution"]["invocation_id"]
+        )
         assert (
             json.loads(evidence.read("stage_status/preflight.json"))["status"]
             == "blocked"

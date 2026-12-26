@@ -5,7 +5,7 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
-export type SchemaVersion = 1;
+export type SchemaVersion = 2;
 export type InputSha256 = string;
 export type Domain = "invoice" | "receipt";
 export type Required = string[];
@@ -25,12 +25,16 @@ export type EvidenceType = "page" | "context_band" | "none";
 export type Limitations = string;
 export type Checks = Check[];
 export type Reads = number;
+export type PrimaryRead = number | null;
+export type ObservationStates = string[];
 export type Risk = number;
 export type Alternatives = string[];
 export type ModelId = string;
 export type ModelRevision = string;
 export type ProcessorRevision = string;
 export type PromptVersion = string;
+export type CodeRevision = string;
+export type RuntimeSignature = string;
 export type Preprocessing = string;
 export type PolicyVersion = string;
 export type Precision = string;
@@ -46,6 +50,14 @@ export type Crop1 = [number, number, number, number] | null;
 export type Targets = string[];
 export type Pixels = number;
 export type ElapsedMs = number;
+export type PreprocessingMs = number;
+export type GenerationMs = number;
+export type DecodeMs = number;
+export type Region = "page" | "margin_trim" | "uniform" | "full_fallback";
+export type Selection = string;
+export type FailurePhase = string | null;
+export type Exception = string | null;
+export type PageSize = number[];
 export type InputTokens = number | null;
 export type OutputTokens = number | null;
 export type Kind = "invoice" | "receipt" | "other" | "unclear";
@@ -84,6 +96,8 @@ export interface FieldResult {
   limitations: Limitations;
   checks: Checks;
   reads: Reads;
+  primary_read?: PrimaryRead;
+  observation_states?: ObservationStates;
   risk: Risk;
   alternatives: Alternatives;
   provenance: Provenance;
@@ -93,6 +107,8 @@ export interface Provenance {
   model_revision?: ModelRevision;
   processor_revision?: ProcessorRevision;
   prompt_version?: PromptVersion;
+  code_revision?: CodeRevision;
+  runtime_signature?: RuntimeSignature;
   preprocessing?: Preprocessing;
   policy_version?: PolicyVersion;
   precision: Precision;
@@ -109,6 +125,14 @@ export interface Read {
   targets: Targets;
   pixels: Pixels;
   elapsed_ms: ElapsedMs;
+  preprocessing_ms?: PreprocessingMs;
+  generation_ms?: GenerationMs;
+  decode_ms?: DecodeMs;
+  region?: Region;
+  selection?: Selection;
+  failure_phase?: FailurePhase;
+  exception?: Exception;
+  page_size?: PageSize;
   input_tokens?: InputTokens;
   output_tokens?: OutputTokens;
   answer?: Answer | null;

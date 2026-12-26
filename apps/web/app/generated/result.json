@@ -143,6 +143,25 @@
           "title": "Reads",
           "type": "integer"
         },
+        "primary_read": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primary Read"
+        },
+        "observation_states": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observation States",
+          "type": "array"
+        },
         "risk": {
           "title": "Risk",
           "type": "integer"
@@ -236,8 +255,18 @@
           "type": "string"
         },
         "prompt_version": {
-          "default": "structured-1",
+          "default": "pairs-2",
           "title": "Prompt Version",
+          "type": "string"
+        },
+        "code_revision": {
+          "default": "",
+          "title": "Code Revision",
+          "type": "string"
+        },
+        "runtime_signature": {
+          "default": "",
+          "title": "Runtime Signature",
           "type": "string"
         },
         "preprocessing": {
@@ -246,7 +275,7 @@
           "type": "string"
         },
         "policy_version": {
-          "default": "bands-1",
+          "default": "margin-recovery-2",
           "title": "Policy Version",
           "type": "string"
         },
@@ -280,6 +309,8 @@
           "type": "integer"
         },
         "per_page_additional_reads": {
+          "maximum": 2,
+          "minimum": 0,
           "title": "Per Page Additional Reads",
           "type": "integer"
         }
@@ -330,12 +361,79 @@
           "type": "array"
         },
         "pixels": {
+          "exclusiveMinimum": 0,
           "title": "Pixels",
           "type": "integer"
         },
         "elapsed_ms": {
+          "minimum": 0,
           "title": "Elapsed Ms",
           "type": "integer"
+        },
+        "preprocessing_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Preprocessing Ms",
+          "type": "integer"
+        },
+        "generation_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Generation Ms",
+          "type": "integer"
+        },
+        "decode_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Decode Ms",
+          "type": "integer"
+        },
+        "region": {
+          "default": "page",
+          "enum": [
+            "page",
+            "margin_trim",
+            "uniform",
+            "full_fallback"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "selection": {
+          "default": "initial",
+          "title": "Selection",
+          "type": "string"
+        },
+        "failure_phase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Phase"
+        },
+        "exception": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exception"
+        },
+        "page_size": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Page Size",
+          "type": "array"
         },
         "input_tokens": {
           "anyOf": [
@@ -398,7 +496,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": 1,
+      "const": 2,
       "title": "Schema Version",
       "type": "integer"
     },

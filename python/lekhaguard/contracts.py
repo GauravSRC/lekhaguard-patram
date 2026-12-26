@@ -35,16 +35,18 @@ class Provenance(Strict):
     model_id: str = MODEL
     model_revision: str = REV
     processor_revision: str = REV
-    prompt_version: str = "structured-1"
+    prompt_version: str = "pairs-2"
+    code_revision: str = ""
+    runtime_signature: str = ""
     preprocessing: str = "RGB EXIF transpose; PDF 144 dpi; longest side <=1800"
-    policy_version: str = "bands-1"
+    policy_version: str = "margin-recovery-2"
     precision: str
     run_id: str
     origin: Literal["fixture", "recorded", "live"]
     arm: str
     threshold: int
     max_new_tokens: int
-    per_page_additional_reads: int
+    per_page_additional_reads: int = Field(ge=0, le=2)
 
 
 class Observation(Strict):
@@ -63,8 +65,16 @@ class Read(Strict):
     page: int = Field(ge=1, le=5)
     crop: list[int] | None = Field(default=None, min_length=4, max_length=4)
     targets: list[str]
-    pixels: int
-    elapsed_ms: int
+    pixels: int = Field(gt=0)
+    elapsed_ms: int = Field(ge=0)
+    preprocessing_ms: int = Field(default=0, ge=0)
+    generation_ms: int = Field(default=0, ge=0)
+    decode_ms: int = Field(default=0, ge=0)
+    region: Literal["page", "margin_trim", "uniform", "full_fallback"] = "page"
+    selection: str = "initial"
+    failure_phase: str | None = None
+    exception: str | None = None
+    page_size: list[int] = Field(default_factory=list)
     input_tokens: int | None = None
     output_tokens: int | None = None
     answer: Answer | None = None
@@ -89,13 +99,15 @@ class FieldResult(Strict):
     limitations: str
     checks: list[Check]
     reads: int
+    primary_read: int | None = None
+    observation_states: list[str] = Field(default_factory=list)
     risk: int
     alternatives: list[str]
     provenance: Provenance
 
 
 class Result(Strict):
-    schema_version: Literal[1]
+    schema_version: Literal[2]
     input_sha256: str = Field(pattern="^[a-f0-9]{64}$")
     domain: Literal["invoice", "receipt"]
     required: list[str]

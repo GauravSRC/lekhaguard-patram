@@ -106,8 +106,9 @@ def test_notebook():
         OUTPUT_DIR=DEFAULT["output_dir"],
         CACHE_DIR=DEFAULT["cache_dir"],
     )
-    env["json"] = json
+    env.update(json=json, plan=DEFAULT.copy(), plan_hash=fingerprint)
     exec(nb.cells[2].source, env)
+    assert env["REPO_REF"]=="IMPLEMENTATION_SHA"
     env["resolved_model_sha"] = env["MODEL_REVISION"]
     exec(nb.cells[12].source.split("if CONFIG_PATH.exists()")[0], env)
     assert env["CONFIG"]["experiment_fingerprint"] == fingerprint(DEFAULT)

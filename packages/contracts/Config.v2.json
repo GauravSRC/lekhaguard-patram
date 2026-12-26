@@ -1,0 +1,194 @@
+{
+  "$defs": {
+    "Execution": {
+      "additionalProperties": false,
+      "properties": {
+        "run_locked_test": {
+          "title": "Run Locked Test",
+          "type": "boolean"
+        },
+        "invocation_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+          "title": "Invocation Id",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "test_label": {
+          "default": "initial",
+          "enum": [
+            "initial",
+            "retest"
+          ],
+          "title": "Test Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_locked_test",
+        "invocation_id",
+        "stage"
+      ],
+      "title": "Execution",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "runtime": {
+      "additionalProperties": true,
+      "title": "Runtime",
+      "type": "object"
+    },
+    "protocol": {
+      "additionalProperties": true,
+      "title": "Protocol",
+      "type": "object"
+    },
+    "repo_url": {
+      "title": "Repo Url",
+      "type": "string"
+    },
+    "repo_ref": {
+      "pattern": "^[a-f0-9]{40}$",
+      "title": "Repo Ref",
+      "type": "string"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_revision": {
+      "title": "Model Revision",
+      "type": "string"
+    },
+    "precision": {
+      "enum": [
+        "nf4_fp16",
+        "bf16",
+        "fp16"
+      ],
+      "title": "Precision",
+      "type": "string"
+    },
+    "max_new_tokens": {
+      "maximum": 4096,
+      "minimum": 64,
+      "title": "Max New Tokens",
+      "type": "integer"
+    },
+    "per_page_additional_reads": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Per Page Additional Reads",
+      "type": "integer"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "profile": {
+      "enum": [
+        "smoke",
+        "full"
+      ],
+      "title": "Profile",
+      "type": "string"
+    },
+    "resume": {
+      "const": true,
+      "title": "Resume",
+      "type": "boolean"
+    },
+    "output_dir": {
+      "minLength": 1,
+      "title": "Output Dir",
+      "type": "string"
+    },
+    "cache_dir": {
+      "minLength": 1,
+      "title": "Cache Dir",
+      "type": "string"
+    },
+    "max_gpu_minutes": {
+      "exclusiveMinimum": 0,
+      "title": "Max Gpu Minutes",
+      "type": "integer"
+    },
+    "public_dataset": {
+      "title": "Public Dataset",
+      "type": "string"
+    },
+    "public_dataset_plan": {
+      "additionalProperties": true,
+      "title": "Public Dataset Plan",
+      "type": "object"
+    },
+    "synthetic_plan": {
+      "additionalProperties": true,
+      "title": "Synthetic Plan",
+      "type": "object"
+    },
+    "extra_datasets": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Extra Datasets",
+      "type": "array"
+    },
+    "safety": {
+      "additionalProperties": true,
+      "title": "Safety",
+      "type": "object"
+    },
+    "reference_versions": {
+      "additionalProperties": true,
+      "title": "Reference Versions",
+      "type": "object"
+    },
+    "execution": {
+      "$ref": "#/$defs/Execution"
+    },
+    "experiment_fingerprint": {
+      "title": "Experiment Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "runtime",
+    "protocol",
+    "repo_url",
+    "repo_ref",
+    "model_id",
+    "model_revision",
+    "precision",
+    "max_new_tokens",
+    "per_page_additional_reads",
+    "seed",
+    "profile",
+    "resume",
+    "output_dir",
+    "cache_dir",
+    "max_gpu_minutes",
+    "public_dataset",
+    "public_dataset_plan",
+    "synthetic_plan",
+    "extra_datasets",
+    "safety",
+    "reference_versions",
+    "execution",
+    "experiment_fingerprint"
+  ],
+  "title": "Config",
+  "type": "object"
+}

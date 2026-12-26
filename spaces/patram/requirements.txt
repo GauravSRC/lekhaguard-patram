@@ -3,11 +3,12 @@ gradio==6.17.3
 torch==2.10.0
 torchvision==0.25.0
 transformers==4.57.6
-huggingface-hub>=0.36,<1
-bitsandbytes>=0.48,<1
-accelerate>=1.11,<2
+huggingface-hub==0.36.2
+bitsandbytes==0.51.0
+accelerate==1.15.0
 einops
 pillow>=11,<13
 pydantic>=2.11,<3
 pypdfium2>=4.30,<6
 supabase>=2,<3
+lm-format-enforcer==0.11.3

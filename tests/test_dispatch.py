@@ -14,14 +14,14 @@ def test_fake_checkpoint_and_shared_read_journal(tmp_path, monkeypatch):
         def generate(self, image, prompt, max_tokens):
             self.calls += 1
             fields = {
-                k: dict(value=None, ambiguous=False, label="", context="")
-                for k in prompt.split("keys: ")[1].split(".")[0].split(", ")
+                k: None for k in prompt.split("keys: ")[1].split(".")[0].split(", ")
             }
-            return Generation(json.dumps(dict(kind="invoice", fields=fields)), 20, 30)
+            return Generation(json.dumps(dict(kind="invoice", **fields)), 20, 30)
 
     fake = Fake()
     monkeypatch.setattr(exp, "load_reader", lambda precision: fake)
     monkeypatch.setattr(exp, "gate", lambda cfg: None)
+    monkeypatch.setattr(exp, "smoke_check", lambda *args: None)
     cache = tmp_path / "cache"
     gen = synthetic(cache / "images", 20261226)
     sample = []
