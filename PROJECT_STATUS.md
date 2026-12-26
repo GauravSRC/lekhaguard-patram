@@ -1,5 +1,7 @@
 # LekhaGuard handoff · 26 December 2026
 
+**Kaggle preflight update** · The owner's saved run on 3ea7577 confirmed gated config access, Torch 2.11.0+cu130, two separate T4 devices and Transformers 4.57.6. The original stub stopped the run after CUDA setup. Source access and review now succeeded. The shared loader replaces that stub. Run the corrected notebook to validate actual GPU loading and smoke before enabling full evaluation. Earlier fixture deployment and submission materials below describe the initial build.
+
 **Engineering preview deployed. Patram measurements blocked.** [Demo](https://lekhaguard-patram.vercel.app/demo) and [evaluation](https://lekhaguard-patram.vercel.app/evaluation) serve the apps/web tree from d2879c57cd46adf02ad4c93715c34f670b0830af on Vercel Hobby. Root redirects to the demo. [CI](https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51929633911) passed on the same code. The packaging commit adds docs, an exact notebook pin and submission assets.
 
 - Implemented a bilingual fixture workspace, original and revision history, approval invalidation, CSV/JSON, explicit upload unavailability, conditional private job integration, bounded ingestion, schema validation, deterministic roles and arithmetic, ranked contextual bands, dispatcher, score/replay and import paths. No learned component or other document reader.

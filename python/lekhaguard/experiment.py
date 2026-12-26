@@ -16,7 +16,7 @@ from pydantic import Field
 from .contracts import CORD_REV, Provenance, Strict
 from .data import freeze, load, prepare, save, stable
 from .ingest import Document
-from .patram import Generation, Unavailable, access, load_reader
+from .patram import Generation, Unavailable, load_reader
 from .policy import decide, infer, read
 from .score import ARMS, GRID, calibrate, report
 
@@ -296,7 +296,6 @@ def smoke(out, folder, plan, cfg, budget):
 def preflight(out, cfg):
     import torch
 
-    access()
     if not torch.cuda.is_available():
         raise Unavailable("CUDA unavailable")
     info = dict(
@@ -325,7 +324,28 @@ def preflight(out, cfg):
         raise Unavailable("Transformers version mismatch")
     if cfg.precision == "bf16" and not torch.cuda.is_bf16_supported():
         raise Unavailable("BF16 unavailable")
-    load_reader(cfg.precision)
+    reader = load_reader(cfg.precision)
+    batch = reader.inputs(
+        Image.new("RGB", (160, 192), "white"), "Read the invoice number."
+    )
+    if not {
+        "input_ids",
+        "pixel_values",
+        "image_token_pooling",
+        "image_grids",
+        "image_num_crops",
+    } <= set(batch):
+        raise Unavailable("Patram processor did not emit image tensors")
+    info.update(
+        model_revision=reader.model.config._commit_hash,
+        device=str(reader.model.device),
+        precision=cfg.precision,
+        adapter_loaded=True,
+        processor_input_tokens=int(batch["input_ids"].shape[1]),
+        peak_bytes=torch.cuda.max_memory_allocated(0),
+        inference="pending smoke",
+    )
+    save(out / "reports/preflight.json", info)
 
 
 def policy_lock(plan, rows, cfg):
