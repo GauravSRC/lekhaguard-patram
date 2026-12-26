@@ -29,7 +29,11 @@ def run(base, record=False):
             page.set_default_timeout(12000)
             errors = []
             page.on("pageerror", lambda err: errors.append(str(err)))
-            page.goto(base + "/demo", wait_until="networkidle")
+            page.goto(base + "/demo", wait_until="domcontentloaded", timeout=60000)
+            expect(page.locator(".quiet")).to_contain_text(
+                "Saved in tab", timeout=45000
+            )
+            page.evaluate("document.fonts.ready")
 
             def wait():
                 page.wait_for_timeout(2700 if capture else 180)

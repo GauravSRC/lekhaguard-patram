@@ -268,6 +268,10 @@ def report(out, plan, rows, cfg):
         "plan_hash": stable(plan),
         "predictions_hash": stable(rows),
         "shared_first": True,
+        "physical_calls": cfg.get("physical_calls"),
+        "interrupted": cfg.get("interrupted", {}),
+        "processor_revision": REV,
+        "settings": rows[0]["result"]["provenance"] if rows else None,
         "policy": load(out / "policy/locked_policy.json")
         if (out / "policy/locked_policy.json").exists()
         else None,

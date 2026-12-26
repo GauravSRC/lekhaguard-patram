@@ -1,5 +1,5 @@
-spaces
-gradio>=6,<7
+spaces==0.53.0
+gradio==6.17.3
 torch==2.10.0
 torchvision==0.25.0
 transformers==4.57.6

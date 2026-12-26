@@ -5,7 +5,7 @@ export type Revision = {
   reason: string;
   at: string;
   sourceVersion: string;
-  action: "confirm" | "defer" | "correct";
+  action: "confirm" | "defer" | "correct" | "absent";
 };
 export type RecordState = {
   machine: Result;
@@ -118,8 +118,11 @@ export function revise(
   v: string,
   reason: string,
   defer = false,
+  absent = false,
 ): RecordState {
-  if (!reason.trim() || (!defer && !v.trim()))
+  if (absent && (defer || r.machine.required.includes(f.key)))
+    throw Error("Cannot omit required fields");
+  if (!reason.trim() || (!defer && !absent && !v.trim()))
     throw Error("Value and reason required");
   return {
     ...r,
@@ -128,11 +131,17 @@ export function revise(
       ...r.history,
       {
         key: f.key,
-        value: defer ? null : v.trim(),
+        value: defer || absent ? null : v.trim(),
         reason: reason.trim(),
         at: new Date().toISOString(),
         sourceVersion: r.machine.provenance.run_id,
-        action: defer ? "defer" : v.trim() === f.raw ? "confirm" : "correct",
+        action: absent
+          ? "absent"
+          : defer
+            ? "defer"
+            : v.trim() === f.raw
+              ? "confirm"
+              : "correct",
       },
     ],
   };
@@ -190,6 +199,7 @@ export function dataFile(record: RecordState, format: "json" | "csv") {
     value: value(record, f),
     original: f.raw,
     status: f.status,
+    human_action: last(record, f.key)?.action ?? "",
     review: last(record, f.key)?.reason ?? "",
     origin: record.machine.provenance.origin,
   }));

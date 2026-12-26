@@ -383,7 +383,7 @@ def prediction_file(out, rows):
     tmp.replace(target)
 
 
-def bundle(out):
+def bundle(out, folder=None):
     names = [
         "experiment.json",
         "splits.json",
@@ -411,6 +411,20 @@ def bundle(out):
         for path in (out / "stage_status").glob("*.json"):
             z.write(path, path.relative_to(out).as_posix())
         z.write(ROOT / "docs/data_card.md", "data_card.md")
+        if folder and (out / "splits.json").exists():
+            for c in [
+                case
+                for case in load(out / "splits.json")
+                if case["split"] == "development" and case["domain"] == "invoice"
+            ][:3]:
+                for digest in c["images"]:
+                    asset = folder / (digest + ".png")
+                    if (
+                        asset.exists()
+                        and sha256(asset.read_bytes()).hexdigest() == digest
+                        and "demo/" + asset.name not in z.namelist()
+                    ):
+                        z.write(asset, "demo/" + asset.name)
     target.with_suffix(".tmp").replace(target)
 
 
@@ -451,6 +465,13 @@ def run(cfg, out, budget, counts):
         raise Unavailable("Split lock mismatch")
     rows = collect(out, plan)
     counts.update(planned=len(plan), attempted=len(rows) // len(ARMS))
+    partial = [
+        c["id"]
+        for c in plan
+        if not (out / "records" / (c["id"] + ".json")).exists()
+        and (out / "private" / c["id"] / "1.json").exists()
+    ]
+    counts["in_progress"] = len(partial)
     if stage in ("report", "export"):
         prediction_file(out, rows)
         report(
@@ -459,13 +480,18 @@ def run(cfg, out, budget, counts):
             rows,
             dict(
                 **data,
+                interrupted={
+                    uid: len(list((out / "private" / uid).glob("*.json")))
+                    for uid in partial
+                },
+                physical_calls=sum(1 for p in (out / "private").glob("*/*.json")),
                 test_label=load(out / "test_lock.json")["label"]
                 if (out / "test_lock.json").exists()
                 else "unrun",
             ),
         )
         if stage == "export":
-            bundle(out)
+            bundle(out, folder)
         return "completed" if plan and len(rows) == len(plan) * len(ARMS) else "partial"
     if not plan:
         raise Unavailable("Run prepare first")
@@ -481,6 +507,12 @@ def run(cfg, out, budget, counts):
         or load(smoke_path)["run_id"] != cfg.experiment_fingerprint
     ):
         raise Unavailable("Matching smoke and full profile required")
+    if stage == "calibrate" and any(
+        not (out / "records" / (c["id"] + ".json")).exists()
+        for c in plan
+        if c["split"] == "development"
+    ):
+        raise Unavailable("Development must finish before calibration")
     limits = guard_test(out, plan, rows, cfg) if stage == "test" else {}
     split = {"develop": "development", "calibrate": "calibration", "test": "test"}[
         stage

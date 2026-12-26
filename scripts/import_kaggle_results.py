@@ -40,7 +40,7 @@ def inspect_zip(z):
             info.orig_filename == name
             and (
                 "/" not in name
-                or name.split("/")[0] in {"stage_status", "policy", "reports"}
+                or name.split("/")[0] in {"stage_status", "policy", "reports", "demo"}
             ),
             "Unexpected member path",
         )
@@ -204,7 +204,10 @@ def publish(path, ref, precision):
     recordings = []
     by_id = {r["id"]: r for r in rows if r["arm"] == "B3" and not r["failed"]}
     target.mkdir(exist_ok=True, parents=True)
-    for case in plan:
+    eligible = [
+        c for c in plan if c["domain"] == "invoice" and c["split"] == "development"
+    ][:3]
+    for case in eligible:
         if (
             case["id"] not in by_id
             or case["domain"] != "invoice"
@@ -221,14 +224,21 @@ def publish(path, ref, precision):
                 case["stress"],
                 i == 1,
             )[0]
-            buf = BytesIO()
-            im.save(buf, "PNG", compress_level=2)
-            require(
-                sha256(buf.getvalue()).hexdigest() == digest,
-                "Recreated public image differs",
-            )
+            from PIL import Image
+
             name = digest + ".png"
-            (target / name).write_bytes(buf.getvalue())
+            with zipfile.ZipFile(path) as archive:
+                raw = archive.read("demo/" + name)
+            require(sha256(raw).hexdigest() == digest, "Demo input hash mismatch")
+            with Image.open(BytesIO(raw), formats=["PNG"]) as decoded:
+                require(
+                    decoded.size == im.size
+                    and decoded.mode == im.mode
+                    and decoded.tobytes() == im.tobytes(),
+                    "Synthetic pixels differ",
+                )
+            # Re-encode to strip metadata.
+            im.save(target / name, "PNG")
             images.append("/evidence/" + name)
         recordings.append(
             dict(
@@ -255,6 +265,8 @@ def publish(path, ref, precision):
             "dataset_revision",
             "scope",
             "shared_first",
+            "physical_calls",
+            "interrupted",
         )
     }
     public["fresh_ms"] = [x["fresh_ms"] for x in m["latency"]["examples"]]

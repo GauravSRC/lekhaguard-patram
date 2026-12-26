@@ -172,10 +172,15 @@ export default function Workspace({
     history: t("Revision history", "बदलाव"),
     diagnostics: t("Diagnostics", "तकनीकी स्थिति"),
   };
+  const liveRecords = useRef(new Map<string, RecordState>());
   function switchTo(ex: Example) {
     let next = fresh(ex);
     try {
-      const state = sessionStorage.getItem(ex.result.provenance.run_id);
+      if (ex.result.provenance.origin === "live")
+        next = liveRecords.current.get(ex.id) ?? next;
+      const state = sessionStorage.getItem(
+        ex.result.provenance.run_id + ":" + ex.id,
+      );
       if (state && ex.result.provenance.origin !== "live") {
         const { history, approved } = JSON.parse(state);
         next = { ...next, history, approved };
@@ -207,16 +212,19 @@ export default function Workspace({
   }, [hi, dark]);
   useEffect(() => {
     if (!saved) return;
-    if (origin === "live") return;
+    if (origin === "live") {
+      liveRecords.current.set(example.id, record);
+      return;
+    }
     try {
       sessionStorage.setItem(
-        record.machine.provenance.run_id,
+        record.machine.provenance.run_id + ":" + example.id,
         JSON.stringify({ history: record.history, approved: record.approved }),
       );
     } catch {
       queueMicrotask(() => save(false));
     }
-  }, [record, saved, origin]);
+  }, [record, saved, origin, example.id]);
   useEffect(() => {
     if (note) {
       const timer = setTimeout(() => toast(""), 3200);
@@ -234,16 +242,21 @@ export default function Workspace({
     warn("");
     open("edit");
   }
-  function commit(defer = false) {
-    if (!why.trim() || (!defer && !draft.trim())) {
+  function commit(defer = false, absent = false) {
+    if (!why.trim() || (!defer && !absent && !draft.trim())) {
       warn(t("Add a value and a reason.", "मान और कारण दर्ज करें।"));
       return;
     }
-    if (!defer && amountKeys.includes(f.key) && pennies(draft) === null) {
+    if (
+      !defer &&
+      !absent &&
+      amountKeys.includes(f.key) &&
+      pennies(draft) === null
+    ) {
       warn(t("Use a valid amount, up to two decimals.", "सही राशि दर्ज करें।"));
       return;
     }
-    const next = revise(record, f, draft, why, defer);
+    const next = revise(record, f, draft, why, defer, absent);
     update(next);
     save(true);
     open(null);
@@ -759,6 +772,15 @@ export default function Workspace({
                   {t("Verified against printed label", "छपे लेबल से मिलान किया")}
                   <Plus />
                 </button>
+                {!record.machine.required.includes(f.key) && (
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => commit(false, true)}
+                  >
+                    {t("Mark as not printed", "छपा नहीं है")}
+                  </button>
+                )}
                 {error && <p role="alert">{error}</p>}
                 <div className="line">
                   <button type="button" onClick={() => commit(true)}>
@@ -921,6 +943,7 @@ export default function Workspace({
                 onClick={async () => {
                   try {
                     await erase(example.id);
+                    liveRecords.current.delete(example.id);
                     keep(null);
                     switchTo(examples[0]);
                   } catch {

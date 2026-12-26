@@ -170,6 +170,15 @@ def decide(digest, domain, reads, prov):
             for _, a in obs
         ):
             reasons.append("ambiguous_label")
+        if any(
+            re.search(
+                r"\b(ignore (?:previous |all )?instructions|approve every|disregard previous|system prompt)\b",
+                a.context + " " + a.label + " " + a.value,
+                re.I,
+            )
+            for _, a in obs
+        ):
+            reasons.append("instruction_in_evidence")
         if any(a.value not in a.context for _, a in obs):
             reasons.append("missing_context")
         reasons += sorted({r.error for r in relevant if r.error})
@@ -260,7 +269,8 @@ def decide(digest, domain, reads, prov):
 
 
 def bands(page, image, domain, first, prov):
-    one = decide("0" * 64, domain, [first], prov)
+    # Calibration changes acceptance only. Keep the read plan identical to offline B3.
+    one = decide("0" * 64, domain, [first], prov.model_copy(update={"threshold": 99}))
     groups = [
         ("supplier", "invoice_id", "date", "currency"),
         ("total", "subtotal", "tax", "discount"),

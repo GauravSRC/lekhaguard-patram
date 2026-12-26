@@ -35,7 +35,17 @@ def replay(root):
     for r in rows:
         if Result.model_validate(r["result"]).provenance.origin != "recorded":
             raise ValueError("Real recordings only")
-    report(root / "replay", plan, rows, cfg)
+    report(
+        root / "replay",
+        plan,
+        rows,
+        dict(
+            **cfg,
+            test_label=manifest["test"],
+            physical_calls=manifest.get("physical_calls"),
+            interrupted=manifest.get("interrupted", {}),
+        ),
+    )
 
 
 if __name__ == "__main__":
@@ -47,6 +57,10 @@ if __name__ == "__main__":
     if args.mode == "replay":
         replay(args.run_dir)
     else:
+        if not Path("/kaggle/input").is_dir() or not Path("/kaggle/working").is_dir():
+            sys.exit(
+                "Fresh inference requires Kaggle. Use --mode replay for CPU scoring."
+            )
         c = {
             **DEFAULT,
             **yaml.safe_load(args.config.read_text()),
