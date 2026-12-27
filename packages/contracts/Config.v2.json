@@ -52,6 +52,14 @@
       "title": "Protocol",
       "type": "object"
     },
+    "decoding_mode": {
+      "enum": [
+        "greedy-v1",
+        "lmfe-v1"
+      ],
+      "title": "Decoding Mode",
+      "type": "string"
+    },
     "repo_url": {
       "title": "Repo Url",
       "type": "string"
@@ -120,6 +128,7 @@
     },
     "max_gpu_minutes": {
       "exclusiveMinimum": 0,
+      "maximum": 480,
       "title": "Max Gpu Minutes",
       "type": "integer"
     },
@@ -167,6 +176,7 @@
     "schema_version",
     "runtime",
     "protocol",
+    "decoding_mode",
     "repo_url",
     "repo_ref",
     "model_id",

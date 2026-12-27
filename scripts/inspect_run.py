@@ -13,7 +13,7 @@ from lekhaguard.diagnostics import clean
 
 def inspect(path):
     with zipfile.ZipFile(path) as z:
-        if path.name == "lekhaguard_diagnostics.zip":
+        if path.name.startswith("lekhaguard_diagnostics") and path.suffix == ".zip":
             if (
                 len(z.infolist()) > 5000
                 or sum(i.file_size for i in z.infolist()) > 100_000_000
@@ -57,6 +57,7 @@ def inspect(path):
                 for k in (
                     "preflight",
                     "prepare",
+                    "probe",
                     "smoke",
                     "develop",
                     "calibrate",
@@ -70,6 +71,8 @@ def inspect(path):
             peak=pre.get("peak_bytes"),
             planned=len(plan),
             attempted=len({r["id"] for r in rows}),
+            probe_calls=len(get("reports/probe.json").get("rows", [])),
+            probe_reason=clean(get("reports/probe.json").get("reason", "")),
             smoke_success=smoke.get("success") is True,
             reason=clean(smoke.get("reason", "")),
             calls=[

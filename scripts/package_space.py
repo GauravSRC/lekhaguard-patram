@@ -36,7 +36,11 @@ def package(bundle, ref):
     cfg, m, *_ = verify(bundle, ref, "nf4_fp16")
     lock = m["policy"]
     require(
-        lock["run"] == cfg.experiment_fingerprint and lock["policy"]["arm"] == "B4",
+        lock["run"] == cfg.experiment_fingerprint
+        and lock["policy"]["arm"] == "B4"
+        and cfg.decoding_mode
+        == lock["policy"]["decoding_mode"]
+        == lock["decoding_mode"],
         "No validated lock",
     )
     (ROOT / ".local").mkdir(exist_ok=True)
@@ -63,6 +67,7 @@ def package(bundle, ref):
         json.dumps(
             dict(
                 evaluated_ref=ref,
+                decoding_mode=cfg.decoding_mode,
                 lock_hash=stable(lock),
                 runtime_files={
                     f.name: sha256(f.read_bytes()).hexdigest()

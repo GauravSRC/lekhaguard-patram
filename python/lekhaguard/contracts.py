@@ -31,15 +31,21 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
 
+PROMPT_VERSION = "compact-3"
+POLICY_VERSION = "margin-recovery-3"
+Decoding = Literal["greedy-v1", "lmfe-v1"]
+
+
 class Provenance(Strict):
+    decoding_mode: Decoding = "lmfe-v1"
     model_id: str = MODEL
     model_revision: str = REV
     processor_revision: str = REV
-    prompt_version: str = "pairs-2"
+    prompt_version: str = PROMPT_VERSION
     code_revision: str = ""
     runtime_signature: str = ""
     preprocessing: str = "RGB EXIF transpose; PDF 144 dpi; longest side <=1800"
-    policy_version: str = "margin-recovery-2"
+    policy_version: str = POLICY_VERSION
     precision: str
     run_id: str
     origin: Literal["fixture", "recorded", "live"]

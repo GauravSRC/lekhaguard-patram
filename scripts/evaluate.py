@@ -79,7 +79,7 @@ if __name__ == "__main__":
                 "test",
             }:
                 continue
-            if blocked and stage in ("prepare", "smoke"):
+            if blocked and stage in ("prepare", "probe", "smoke"):
                 continue
             if stage == "test" and not authorized:
                 print("Locked test disabled")

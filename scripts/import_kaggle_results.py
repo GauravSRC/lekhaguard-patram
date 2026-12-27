@@ -24,6 +24,7 @@ from lekhaguard.experiment import (
     validate,
 )
 from lekhaguard.policy import decide
+from lekhaguard import probe
 from lekhaguard.smoke import check as smoke_check
 from lekhaguard.score import ARMS, metrics, report
 
@@ -196,6 +197,7 @@ def verify(path, ref, precision):
             and pre["run_id"] == cfg.experiment_fingerprint
             and pre["runtime"] == manifest["runtime"] == cfg.runtime
             and manifest["protocol"] == cfg.protocol
+            and manifest["decoding_mode"] == c["decoding_mode"] == cfg.decoding_mode
             and pre["device"].startswith("cuda")
             and pre["cuda_sum"] == 2
             and cfg.runtime["packages"] == get("dependency_versions.json")
@@ -209,6 +211,7 @@ def verify(path, ref, precision):
             for k in (
                 "preflight",
                 "prepare",
+                "probe",
                 "smoke",
                 "develop",
                 "calibrate",
@@ -355,6 +358,15 @@ def verify(path, ref, precision):
             stats == get("reports/metrics.json"),
             "Metrics disagree with deterministic replay",
         )
+        comparison = get("reports/probe.json")
+        status = stages["probe"]
+        require(
+            comparison.get("success") is True
+            and comparison["invocation_id"]
+            == status["counts"].get("reused_invocation", status["invocation_id"])
+            and probe.check(comparison, plan, cfg) is None,
+            "Missing matching paired development comparison",
+        )
         smoke = get("reports/smoke.json")
         status = stages["smoke"]
         require(
@@ -475,6 +487,7 @@ def publish(path, ref, precision):
             "physical_calls",
             "physical_cost",
             "protocol",
+            "decoding_mode",
             "interrupted",
         )
     }

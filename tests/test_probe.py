@@ -125,3 +125,113 @@ def test_strict_compact_decode(tmp_path):
         load(p)["final_answer"] is None
         for p in (tmp_path / "diagnostics/smoke/s/reads").glob("*.json")
     )
+
+
+def test_dispatch_probe_smoke_and_private_export(monkeypatch, tmp_path):
+    from lekhaguard import experiment as ex
+    from lekhaguard.data import save, stable
+    import sys
+    import zipfile
+    from PIL import ImageDraw
+    from import_kaggle_results import receipt, verify
+
+    class Stub:
+        modes = []
+
+        def generate(self, image, q, limit):
+            self.modes.append(q.mode)
+            blank = image.getextrema()[0][0] == 255
+            if q.version == wire.PLAIN:
+                return Generation("unclear" if blank else "ZX-12", 5, 4)
+            fields = dict.fromkeys(q.targets)
+            if not blank:
+                fields.update(
+                    {
+                        k: v
+                        for k, v in [
+                            ("invoice_id", "Invoice: ZX-12"),
+                            ("total", "Total: 12"),
+                        ]
+                        if k in q.targets
+                    }
+                )
+            return Generation(
+                json.dumps(
+                    dict(kind="receipt" if len(q.targets) == 2 else "invoice", **fields)
+                ),
+                20,
+                15,
+                generation_ms=1,
+            )
+
+    def document(folder, images):
+        im = Image.new("RGB", (600, 800), "white")
+        ImageDraw.Draw(im).rectangle((35, 46, 500, 710), outline="black")
+        return SimpleNamespace(pages=[im], digest=stable(images))
+
+    stub = Stub()
+    monkeypatch.setattr(ex, "load_reader", lambda _: stub)
+    monkeypatch.setattr(ex, "gate", lambda _: None)
+    monkeypatch.setattr(ex, "document", document)
+    monkeypatch.setitem(
+        sys.modules,
+        "torch",
+        SimpleNamespace(cuda=SimpleNamespace(max_memory_allocated=lambda: 123)),
+    )
+    plan = [
+        dict(
+            id=str(i),
+            source=str(i),
+            domain="invoice" if i < 3 else "receipt",
+            stress="clean" if i < 3 else "cord",
+            images=[str(i)],
+            split="development",
+            layout=i,
+            gold={
+                "invoice_id": "ZX-12",
+                "total": "12.00",
+                "date": "2000-01-01",
+                "supplier": "Test",
+            },
+        )
+        for i in range(4)
+    ]
+    c = dict(ex.DEFAULT, decoding_mode=wire.FREE, output_dir=str(tmp_path))
+    run = c["experiment_fingerprint"] = ex.fingerprint(c)
+    assert (
+        ex.fingerprint(dict(c, profile="full"))
+        == run
+        != ex.fingerprint(dict(c, decoding_mode=wire.GRAMMAR))
+    )
+    save(tmp_path / "splits.json", plan)
+    save(tmp_path / "split_lock.json", dict(hash=stable(plan), run=run))
+    for i, stage in enumerate(["probe", "smoke", "probe", "smoke", "export"]):
+        c["execution"] = dict(
+            stage=stage, invocation_id=f"trial{i}", run_locked_test=False
+        )
+        assert ex.dispatch(c, stage) == (
+            "partial" if stage == "export" else "completed"
+        )
+    assert len(stub.modes) == 15 and stub.modes[-3:] == [wire.FREE] * 3
+    path = tmp_path / "exports/lekhaguard_evidence.zip"
+    with zipfile.ZipFile(path) as z:
+        receipt(z)
+        assert not any(
+            "diagnostics" in name or b'"final_answer"' in z.read(name)
+            for name in z.namelist()
+        )
+        assert not z.read("predictions.jsonl")
+    with zipfile.ZipFile(path.with_name("lekhaguard_diagnostics.zip")) as z:
+        assert (
+            len(
+                [
+                    name
+                    for name in z.namelist()
+                    if "/reads/" in name and name.endswith(".json")
+                ]
+            )
+            == 15
+        )
+        assert any(name.endswith(".png") for name in z.namelist())
+    with pytest.raises(ValueError, match="incomplete"):
+        verify(path, c["repo_ref"], c["precision"])

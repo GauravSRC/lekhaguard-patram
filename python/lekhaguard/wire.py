@@ -3,11 +3,11 @@
 import json
 import re
 from dataclasses import replace
-from .contracts import Answer, Observation
+from .contracts import Answer, Observation, PROMPT_VERSION
 
 FREE = "greedy-v1"
 GRAMMAR = "lmfe-v1"
-COMPACT = "compact-3"
+COMPACT = PROMPT_VERSION
 LEGACY = "pairs-2"
 PLAIN = "identifier-1"
 
@@ -26,7 +26,7 @@ class Request(str):
 
 
 def compact(keys, domain, crop=False, repeat=False, mode=GRAMMAR):
-    shape = {"kind": "document type", **{k: "label: value" for k in keys}}
+    shape = {"kind": domain, **{k: "label: value" for k in keys}}
     return Request(
         f"Extract {domain} fields as JSON. "
         + ("Recheck this crop. " if crop else "Recheck this page. " if repeat else "")

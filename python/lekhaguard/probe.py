@@ -9,7 +9,7 @@ from .contracts import KEYS, REQUIRED
 from .data import save
 from .patram import Unavailable
 from .policy import normalize, observation, read
-from .wire import Request, FREE, GRAMMAR, PLAIN, compact, prompt as legacy
+from .wire import Request, FREE, GRAMMAR, PLAIN, COMPACT, compact, prompt as legacy
 
 CAP_SECONDS = 720
 
@@ -39,7 +39,7 @@ def matrix(mode):
     short = Request(
         'Extract the invoice number as JSON. Return only {"kind":"invoice","invoice_id":"label: value"}. Use null if absent or "unclear" if unreadable.',
         ["invoice_id"],
-        "compact-3",
+        COMPACT,
         FREE,
     )
     old = legacy(keys, "invoice")

@@ -239,6 +239,15 @@
     "Provenance": {
       "additionalProperties": false,
       "properties": {
+        "decoding_mode": {
+          "default": "lmfe-v1",
+          "enum": [
+            "greedy-v1",
+            "lmfe-v1"
+          ],
+          "title": "Decoding Mode",
+          "type": "string"
+        },
         "model_id": {
           "default": "bharatgenai/Patram1.5-7B",
           "title": "Model Id",
@@ -255,7 +264,7 @@
           "type": "string"
         },
         "prompt_version": {
-          "default": "pairs-2",
+          "default": "compact-3",
           "title": "Prompt Version",
           "type": "string"
         },
@@ -275,7 +284,7 @@
           "type": "string"
         },
         "policy_version": {
-          "default": "margin-recovery-2",
+          "default": "margin-recovery-3",
           "title": "Policy Version",
           "type": "string"
         },

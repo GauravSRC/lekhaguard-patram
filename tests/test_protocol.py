@@ -177,6 +177,8 @@ def test_physical_calls_and_null_smoke():
         code=cfg.repo_ref,
         model=cfg.model_revision,
         precision=cfg.precision,
+        protocol=cfg.protocol,
+        decoding_mode=cfg.decoding_mode,
         examples=[
             dict(
                 id="clean",

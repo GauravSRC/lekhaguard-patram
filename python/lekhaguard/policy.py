@@ -6,7 +6,7 @@ from time import perf_counter
 
 from .contracts import KEYS, MONEY, REQUIRED, Check, FieldResult, Read, Result
 from . import diagnostics as diag
-from .wire import parse, prompt, payload, PLAIN, COMPACT
+from .wire import parse, compact, payload, PLAIN, COMPACT
 from .patram import JournalMismatch
 from PIL import ImageOps
 
@@ -100,6 +100,7 @@ def read(
     selection="initial",
     request=None,
     plain_answers=None,
+    mode="lmfe-v1",
 ):
     size = list(image.size)
     if crop:
@@ -126,7 +127,7 @@ def read(
     start = perf_counter()
     phase = "generate"
     excerpt = out = None
-    request = request or prompt(keys, domain, bool(crop), repeat)
+    request = request or compact(keys, domain, bool(crop), repeat, mode)
     try:
         out = reader.generate(image, request, max_tokens)
         r.input_tokens, r.output_tokens = out.input_tokens, out.output_tokens
@@ -436,7 +437,14 @@ def infer(doc, reader, domain, prov, first=None, raw=None, checkpoint=None):
             first[page - 1]
             if first
             else read(
-                reader, im, page, domain, KEYS[domain], prov.max_new_tokens, raw=raw
+                reader,
+                im,
+                page,
+                domain,
+                KEYS[domain],
+                prov.max_new_tokens,
+                raw=raw,
+                mode=prov.decoding_mode,
             )
         )
         reads.append(base)
@@ -459,6 +467,7 @@ def infer(doc, reader, domain, prov, first=None, raw=None, checkpoint=None):
                     raw,
                     True,
                     reason,
+                    mode=prov.decoding_mode,
                 )
             )
         if checkpoint:

@@ -1,7 +1,6 @@
 """Scoring sees gold. Runtime decisions do not."""
 
 import csv
-import json
 import math
 from collections import Counter, defaultdict
 
@@ -329,7 +328,8 @@ def report(out, plan, rows, cfg):
         "physical_cost": cfg.get("physical_cost"),
         "runtime": cfg.get("runtime"),
         "protocol": cfg.get("protocol"),
-        "cost_scope": "Logical reads per arm. Physical calls use B0 plus B2 and B3 repeats. Smoke and cold loads separate.",
+        "decoding_mode": cfg.get("decoding_mode"),
+        "cost_scope": "Logical reads per arm. Physical calls use B0 plus B2 and B3 repeats. Probes, smoke and cold loads separate.",
         "interrupted": cfg.get("interrupted", {}),
         "processor_revision": REV,
         "settings": rows[0]["result"]["provenance"] if rows else None,

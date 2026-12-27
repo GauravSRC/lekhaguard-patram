@@ -72,14 +72,10 @@ class Reader:
             return resp
         a = {
             **resp,
-            "fields": {
-                k: f
-                for k, f in resp["fields"].items()
-                if k in prompt.split("keys: ")[1].split(".")[0].split(", ")
-            },
+            "fields": {k: f for k, f in resp["fields"].items() if k in prompt.targets},
         }
         pairs = {
-            k: {"label": v["label"], "value": v["value"]} if v["value"] else None
+            k: f"{v['label']}: {v['value']}" if v["value"] else None
             for k, v in a["fields"].items()
         }
         return Generation(json.dumps({"kind": a["kind"], **pairs}), 27, 91)

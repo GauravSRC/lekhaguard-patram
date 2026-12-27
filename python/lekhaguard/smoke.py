@@ -22,6 +22,8 @@ def check(report, plan, cfg):
         or report["code"] != cfg.repo_ref
         or report["model"] != cfg.model_revision
         or report["precision"] != cfg.precision
+        or report.get("decoding_mode") != cfg.decoding_mode
+        or report.get("protocol") != cfg.protocol
     ):
         return "identity_mismatch"
     cases = samples(plan)
@@ -90,7 +92,17 @@ def execute(out, folder, plan, cfg, budget, load_reader, document, provenance):
         doc = document(folder, c["images"])
         im = doc.pages[0]
         domain = c["domain"]
-        calls = [read(reader, im, 1, domain, KEYS[domain], cfg.max_new_tokens)]
+        calls = [
+            read(
+                reader,
+                im,
+                1,
+                domain,
+                KEYS[domain],
+                cfg.max_new_tokens,
+                mode=cfg.decoding_mode,
+            )
+        ]
         if i == 0:
             budget.tick()
             box = trim_margins(im)
@@ -107,6 +119,7 @@ def execute(out, folder, plan, cfg, budget, load_reader, document, provenance):
                     box,
                     repeat=True,
                     selection="smoke_crop",
+                    mode=cfg.decoding_mode,
                 )
             )
         result = decide(doc.digest, domain, calls, provenance(cfg, "B3"))
@@ -128,6 +141,8 @@ def execute(out, folder, plan, cfg, budget, load_reader, document, provenance):
         code=cfg.repo_ref,
         model=cfg.model_revision,
         precision=cfg.precision,
+        decoding_mode=cfg.decoding_mode,
+        protocol=cfg.protocol,
         load_ms=load_ms,
         examples=runs,
         peak_bytes=torch.cuda.max_memory_allocated(),
@@ -140,6 +155,12 @@ def execute(out, folder, plan, cfg, budget, load_reader, document, provenance):
         # B0 shared, B1 and B4 replay. Allow each of B2 and B3 a full page per repeat.
         per_domain = {x["domain"]: x["reads"][0]["elapsed_ms"] for x in runs}
         ms = sum(len(c["images"]) * per_domain[c["domain"]] for c in plan)
+        report["measured_output_tokens"] = {
+            x["domain"]: x["reads"][0]["output_tokens"] for x in runs
+        }
+        report["max_benchmark_calls"] = sum(len(c["images"]) for c in plan) * (
+            1 + 2 * cfg.per_page_additional_reads
+        )
         report["estimate_minutes"] = round(
             (3 * load_ms + 1.2 * ms * (1 + 2 * cfg.per_page_additional_reads)) / 60000,
             2,

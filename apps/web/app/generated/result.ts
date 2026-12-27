@@ -29,6 +29,7 @@ export type PrimaryRead = number | null;
 export type ObservationStates = string[];
 export type Risk = number;
 export type Alternatives = string[];
+export type DecodingMode = "greedy-v1" | "lmfe-v1";
 export type ModelId = string;
 export type ModelRevision = string;
 export type ProcessorRevision = string;
@@ -103,6 +104,7 @@ export interface FieldResult {
   provenance: Provenance;
 }
 export interface Provenance {
+  decoding_mode?: DecodingMode;
   model_id?: ModelId;
   model_revision?: ModelRevision;
   processor_revision?: ProcessorRevision;

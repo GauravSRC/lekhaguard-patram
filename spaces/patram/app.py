@@ -12,7 +12,7 @@ from pathlib import Path
 
 import spaces
 import gradio as gr
-from lekhaguard.contracts import MODEL, REV, Provenance
+from lekhaguard.contracts import MODEL, REV, Provenance, PROMPT_VERSION, POLICY_VERSION
 from lekhaguard.ingest import render
 from lekhaguard.patram import Unavailable, load_reader
 from lekhaguard.policy import infer
@@ -44,8 +44,12 @@ def engine():
         or p.arm != "B4"
         or p.code_revision != descriptor["evaluated_ref"]
         or p.precision != "nf4_fp16"
-        or p.prompt_version != "pairs-2"
-        or p.policy_version != "margin-recovery-2"
+        or p.prompt_version != PROMPT_VERSION
+        or p.policy_version != POLICY_VERSION
+        or lock["protocol"]["prompt"] != p.prompt_version
+        or lock["protocol"]["policy"] != p.policy_version
+        or p.decoding_mode != lock["decoding_mode"]
+        or p.decoding_mode != descriptor["decoding_mode"]
         or p.runtime_signature != digest(lock["runtime"])
     ):
         raise Unavailable("Configuration mismatch")

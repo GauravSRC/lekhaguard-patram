@@ -12,7 +12,8 @@ from typing import Literal
 from PIL import Image
 from pydantic import Field
 
-from .contracts import CORD_REV, Provenance, Strict
+from .contracts import CORD_REV, Provenance, Strict, Decoding
+from . import probe
 from .runtime import signature
 from . import diagnostics as diag
 from .data import freeze, load, prepare, save, stable
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STAGES = (
     "preflight",
     "prepare",
+    "probe",
     "smoke",
     "develop",
     "calibrate",
@@ -33,7 +35,7 @@ STAGES = (
     "report",
     "export",
 )
-EXPENSIVE = STAGES[:6]
+EXPENSIVE = STAGES[:7]
 DEFAULT = load(ROOT / "configs/kaggle.json")
 
 
@@ -48,6 +50,7 @@ class Config(Strict):
     schema_version: Literal[2]
     runtime: dict
     protocol: dict
+    decoding_mode: Decoding
     repo_url: str
     repo_ref: str = Field(pattern="^[a-f0-9]{40}$")
     model_id: str
@@ -60,7 +63,7 @@ class Config(Strict):
     resume: Literal[True]
     output_dir: str = Field(min_length=1)
     cache_dir: str = Field(min_length=1)
-    max_gpu_minutes: int = Field(gt=0)
+    max_gpu_minutes: int = Field(gt=0, le=480)
     public_dataset: str
     public_dataset_plan: dict
     synthetic_plan: dict
@@ -138,6 +141,7 @@ def gate(cfg):
 
 def provenance(cfg, arm, threshold=99):
     return Provenance(
+        decoding_mode=cfg.decoding_mode,
         precision=cfg.precision,
         code_revision=cfg.repo_ref,
         runtime_signature=stable(cfg.runtime),
@@ -199,7 +203,14 @@ class Journal:
         self.i += 1
         p = self.path / f"{self.i}.json"
         key = stable(
-            [sha256(image.tobytes()).hexdigest(), image.size, prompt, max_tokens]
+            [
+                sha256(image.tobytes()).hexdigest(),
+                image.size,
+                prompt,
+                prompt.version,
+                prompt.mode,
+                max_tokens,
+            ]
         )
         if p.exists():
             item = load(p)
@@ -351,12 +362,13 @@ def policy_lock(plan, rows, cfg):
         **calibration(plan, fitted),
         runtime=cfg.runtime,
         protocol=cfg.protocol,
+        decoding_mode=cfg.decoding_mode,
         features=[
             "format",
             "role",
             "ambiguity",
             "disagreement",
-            "context",
+            "model_label",
             "required",
             "missing",
             "provider_error",
@@ -411,6 +423,7 @@ def bundle(out, folder=None):
         "reports/metrics.csv",
         "reports/metrics.json",
         "reports/smoke.json",
+        "reports/probe.json",
         "reports/preflight.json",
         "reports/failures.json",
     ]
@@ -439,7 +452,7 @@ def bundle(out, folder=None):
                         and "demo/" + asset.name not in z.namelist()
                     ):
                         z.write(asset, "demo/" + asset.name)
-        for stage in ("smoke", "preflight"):
+        for stage in ("smoke", "preflight", "probe"):
             for p in sorted((out / "attempts" / stage).glob("*.json")):
                 z.write(p, p.relative_to(out).as_posix())
     with zipfile.ZipFile(target.with_suffix(".tmp"), "a", zipfile.ZIP_DEFLATED) as z:
@@ -465,12 +478,15 @@ def bundle(out, folder=None):
             "dependency_versions.json",
             "reports/preflight.json",
             "reports/smoke.json",
+            "reports/probe.json",
         ):
             if (out / name).is_file():
                 z.write(out / name, name)
         for folder_name in ("stage_status", "diagnostics", "attempts"):
             for p in (out / folder_name).rglob("*.json"):
                 z.write(p, p.relative_to(out).as_posix())
+        for png in (out / "diagnostics").glob("*/*/reads/*.png"):
+            z.write(png, png.relative_to(out).as_posix())
     diagnostics.with_suffix(".tmp").replace(diagnostics)
 
 
@@ -486,7 +502,7 @@ def run(cfg, out, budget, counts):
     )
     if stage in EXPENSIVE:
         budget.tick()
-    if stage in ("smoke", "preflight", "develop", "calibrate", "test"):
+    if stage in ("smoke", "probe", "preflight", "develop", "calibrate", "test"):
         gate(cfg)
     if stage == "preflight":
         preflight(out, cfg)
@@ -551,6 +567,18 @@ def run(cfg, out, budget, counts):
         return "completed" if plan and len(rows) == len(plan) * len(ARMS) else "partial"
     if not plan:
         raise Unavailable("Run prepare first")
+    probe_path = out / "reports/probe.json"
+    comparison = load(probe_path) if probe_path.exists() else {}
+    if stage == "probe":
+        if comparison.get("success") and not probe.check(comparison, plan, cfg):
+            counts["reused_invocation"] = comparison["invocation_id"]
+            return
+        if rows or (out / "test_lock.json").exists():
+            raise Unavailable("Cannot change probe after benchmark exposure")
+        probe.execute(out, folder, plan, cfg, budget, load_reader, document, counts)
+        return
+    if not comparison.get("success") or probe.check(comparison, plan, cfg):
+        raise Unavailable("Complete paired development probe first")
     smoke_path = out / "reports/smoke.json"
     if stage == "smoke":
         if smoke_path.exists():
@@ -652,7 +680,10 @@ def dispatch(c, stage):
         diag.stop(token)
         if budget and stage in EXPENSIVE:
             budget.tick(False)
-        if stage in ("smoke", "preflight") and "reused_invocation" not in counts:
+        if (
+            stage in ("smoke", "preflight", "probe")
+            and "reused_invocation" not in counts
+        ):
             latest = out / "reports" / (stage + ".json")
             current = load(latest) if latest.exists() else {}
             if current.get("invocation_id") != invocation:
