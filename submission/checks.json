@@ -1,9 +1,9 @@
 {
   "schema_version": 4,
-  "built_utc": "2026-12-27T15:28:30.947991+00:00",
+  "built_utc": "2026-12-27T15:35:11.315643+00:00",
   "scope": "Development and calibration only. No held-out data was evaluated.",
   "evaluated_code_sha": "75f1caf6b2abf62296ec1990f6f1fe634bf9379f",
-  "tested_source_sha": "941e2a3ce7c6e144bad8b10108660a1c2aaf4cc1",
+  "tested_source_sha": "e05d91afb469ce8e6f2d75ea1a3ac9f986237a33",
   "deployment_source_sha": "941e2a3ce7c6e144bad8b10108660a1c2aaf4cc1",
   "evaluated_run": "0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8",
   "stage_invocations": {
@@ -73,7 +73,8 @@
     "live": false
   },
   "ci": {
-    "tested_source": 52129055904,
+    "tested_source": 52130677556,
+    "production": 52129055904,
     "conclusion": "success"
   },
   "checks": [
@@ -82,7 +83,7 @@
     "python scripts/pilot.py reproduced 1300 decision rows, 776 calls, calibration, scores and displayed evidence.",
     "npm run check, npm run lint, npm test (5 passed), npm run build.",
     "python scripts/browser.py --base https://lekhaguard-patram.vercel.app passed desktop and mobile checks for review, blocked export, approved CSV and JSON, recorded image, fixtures, Hindi, reduced motion and evaluation.",
-    "Rendered 7 PDF slides and 2 brief pages. Verified 7 editable PowerPoint slides and shape bounds. All screenshots below 3 MB.",
+    "Rendered 7 PDF slides and 2 brief pages. Verified all 7 editable slides in Microsoft PowerPoint, including shape bounds, notes and 10 links. All screenshots below 3 MB.",
     "FFmpeg decoded 154.4 s of H.264 1920x1080 at 25 fps and stereo AAC at 48 kHz. English synthetic narration with on-screen captions. 36 subtitle cues."
   ],
   "limitations": [
@@ -97,9 +98,9 @@
       "built_utc": "2026-12-27T15:28:30.647917+00:00"
     },
     "submission/hackerearth_fields.md": {
-      "bytes": 3779,
-      "sha256": "25cdff3e9a1a1db767136ada33049ea3b028225907e48d8b9e444e1a5d318769",
-      "built_utc": "2026-12-27T15:26:31.205301+00:00"
+      "bytes": 3798,
+      "sha256": "cc0ad64d8bd09963414d9ec8575a2f99fd001c934a90e2173e328889f0bd513a",
+      "built_utc": "2026-12-27T15:34:28.912575+00:00"
     },
     "submission/LekhaGuard.en.srt": {
       "bytes": 3261,
@@ -107,14 +108,14 @@
       "built_utc": "2026-12-27T15:28:30.649467+00:00"
     },
     "submission/pitch.pdf": {
-      "bytes": 210955,
-      "sha256": "fd56153ff3dac164d0a973da4c7baebc648dc601cad6091b4d056974db4aaa9e",
-      "built_utc": "2026-12-27T15:16:27.548312+00:00"
+      "bytes": 210951,
+      "sha256": "7eb816fdc7a00fa88d85a6ea3512caf9f75cc6528fe10da6b92ea259dad70f52",
+      "built_utc": "2026-12-27T15:34:39.918497+00:00"
     },
     "submission/pitch.pptx": {
-      "bytes": 191304,
-      "sha256": "09d8479cd366c46b3f215b5ae5ae08cc13128bfc0471190298fef3e3abda62f1",
-      "built_utc": "2026-12-27T15:16:27.564336+00:00"
+      "bytes": 203085,
+      "sha256": "504efa9ad68052480fb69d5bdc18dc6fa8d3c7cfe9e6e676d6f306d32aee0c5f",
+      "built_utc": "2026-12-27T15:34:40.036091+00:00"
     },
     "submission/review-preview.mp4": {
       "bytes": 6754986,
@@ -218,8 +219,8 @@
     },
     "submission/writeup.pdf": {
       "bytes": 201578,
-      "sha256": "ea86635786bf39419d342a30363893f7f81166c4886b861754b870c1b2d94cea",
-      "built_utc": "2026-12-27T15:16:27.644724+00:00"
+      "sha256": "726564873905739e8c7bf812686156c92cfd425b30edc74344f67f528855548b",
+      "built_utc": "2026-12-27T15:34:40.168553+00:00"
     },
     "submission/youtube.md": {
       "bytes": 1555,
@@ -234,12 +235,12 @@
   },
   "bundles": {
     "lekhaguard-source.zip": {
-      "bytes": 659258,
-      "sha256": "1fe2b78b316b23cfe8e2f1b195b23198bbee491670e4f7555e6d9d3cd21a2136"
+      "bytes": 660206,
+      "sha256": "0be2b4fa0f5b70edea8dc017e23cf75f640a72faa105d146c4809873931092b0"
     },
     "lekhaguard-evidence.zip": {
-      "bytes": 3518570,
-      "sha256": "9282c61472c923e64761fdaf0fa93daa4ded3ed6323ebeb9bd9fdaf378942717"
+      "bytes": 3518678,
+      "sha256": "59c13793ab1756a6c8f8264b82b45f7410857feefc392b24d3e0f4aa8bd03818"
     }
   }
 }

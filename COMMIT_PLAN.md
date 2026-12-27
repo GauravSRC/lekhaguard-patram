@@ -16,5 +16,6 @@ The submitted main branch has a hard maximum of 19 reachable commits. Before eve
 | 13 | Earlier review assets and pinned GPU handoff |
 | 14 | Verified 260-case return, public replay, three recorded invoices, paired charts and production deployment |
 | 15 | Updated documentation, editable slides, two-page brief, narrated walkthrough and verified archives |
+| 16 | PowerPoint link contrast, presenter notes and native slide verification |
 
 The model run remains pinned to commit 11. A later presentation or deployment commit does not change the origin of the predictions.

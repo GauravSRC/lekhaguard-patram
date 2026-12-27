@@ -178,8 +178,10 @@ class Art:
                 p.font.size = Pt(size)
                 p.font.bold = b
                 p.font.color.rgb = rgb(c)
-                if link:
-                    p.runs[0].hyperlink.address = link
+            if link:
+                # PowerPoint overrides run colors on text links. Link the shape so
+                # light text on the navy slides also stays readable after a visit.
+                sh.click_action.hyperlink.address = link
         return y + h
 
     def image(self, name, x, y, w, h):
@@ -382,7 +384,7 @@ def pitch():
     d.text(
         66,
         407,
-        "A crop that keeps all visible ink, or the whole page.",
+        "A crop around detected ink, or the full page.",
         14,
         WHITE,
         False,
@@ -571,6 +573,17 @@ def pitch():
         (633, "Reproduce on GitHub  →", GIT),
     ]:
         d.text(x, 423, t, 16, MINT, True, 270, link=u)
+    notes = [
+        "Ask the audience what they would check before posting this purchase invoice. Both reads agree on 9,892.05. The printed grand total is clear, but the model omitted the role. The amount is real model output on a fictional page.",
+        "Open the recorded invoice. Compare the last printed line with the selected field. Show the reread region and revision history. Remove the grouping comma and record the reason. Unresolved fields block export. Human changes stay out of model scoring.",
+        "Patram is the only reader. The first pass sees pixels and requested keys. The rules inspect formats, evidence and arithmetic. Uncertain fields share a second call with no first answer in its prompt. A margin crop can cover nearly the entire page. There is no word-level locator.",
+        "The frozen plan contains 120 fictional invoices, one stress variant for each, and 180 Indonesian receipts. We ran 160 development and 100 calibration cases. The 160 held-out cases are pending. Five schema failures on two receipts remain counted. Baselines share the initial calls.",
+        "The first denominator contains 900 supported fields. The second contains 60 fields for which a guess would be unsupported. A single pass got two supported answers wrong and accepted 55 unsupported answers. The stricter adaptive policy passed just one field out of 960. All clean invoices needed review. That is too little coverage to claim reliable automation.",
+        "On the same 40 receipts, selective rereading reduced logical calls from 80 to 63 and accepted four more correct amounts than uniform repetition. Checks alone accepted 41 for only 40 calls. The 39 adaptive acceptances came from 22 sources. With no observed source errors the one-sided 95 percent upper error bound still reaches 12.7 percent.",
+        "Invite the audience to try the workspace and reproduce the pilot on CPU. The website serves recorded Patram evidence. The frozen thresholds disable automatic acceptance on invoices. The next milestone is the authorized held-out evaluation. A subsequent study should improve the link between values and labels and measure actual review effort.",
+    ]
+    for slide, note in zip(d.prs.slides, notes, strict=True):
+        slide.notes_slide.notes_text_frame.text = note
     d.end()
 
 

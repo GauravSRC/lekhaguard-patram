@@ -15,6 +15,6 @@ The [workspace](https://lekhaguard-patram.vercel.app/demo) supports review of re
 | Hosted backend | No verified native Space or hosted database and storage path. Live input remains disabled. |
 | Submission | Narrated MP4, captions, thumbnail, editable PowerPoint, pitch PDF, brief, form text and public ZIPs prepared for owner review. |
 
-The evaluated implementation SHA is `75f1caf6b2abf62296ec1990f6f1fe634bf9379f`. The tested review and deployment SHA is `941e2a3ce7c6e144bad8b10108660a1c2aaf4cc1`. [CI for that source](https://github.com/GauravSRC/lekhaguard-patram/actions/runs/52129055904) passed. The [verification record](submission/checks.json) identifies the artifacts and their hashes.
+The evaluated implementation SHA is `75f1caf6b2abf62296ec1990f6f1fe634bf9379f`. The tested review and deployment SHA is `941e2a3ce7c6e144bad8b10108660a1c2aaf4cc1`. [CI for that source](https://github.com/GauravSRC/lekhaguard-patram/actions/runs/52129055904) passed. [CI for the packaged pilot](https://github.com/GauravSRC/lekhaguard-patram/actions/runs/52130677556) also passed. The [verification record](submission/checks.json) identifies the artifacts and their hashes.
 
 [Continue the one-time test](MANUAL_STEPS.md) only with authorization. Preserve the initial lock. A later test result belongs in a newly verified release. The owner will upload the video and submit the competition form.

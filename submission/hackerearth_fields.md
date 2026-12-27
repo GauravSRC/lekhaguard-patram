@@ -38,6 +38,6 @@ Open the demo without signing in. Compare Grand total with the page, choose Show
 ## Owner checklist before submission
 
 1. Upload the narrated video to YouTube using the accompanying title, thumbnail and description. Open the watch link in a signed-out browser and paste that link into the form's video field.
-2. Attach the editable pitch or the matching PDF according to the field's accepted formats. Use the project brief, source archive, public evidence archive and recorded invoice screenshot where requested.
+2. Attach the editable pitch with speaker notes or the matching PDF according to the field's accepted formats. Use the project brief, source archive, public evidence archive and recorded invoice screenshot where requested.
 3. Review any participant-specific details and declarations. Keep the private notebook, Kaggle diagnostics, raw outputs and credentials out of the form. The evidence ZIP in this release contains the public replay.
 4. The supplied numbers cover development and calibration. If the final test is run before submission, regenerate the release from the verified return before changing the claims.
