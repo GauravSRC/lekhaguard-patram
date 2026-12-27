@@ -55,7 +55,12 @@ import { Paper } from "./paper";
 import Evaluation from "./results";
 import reports from "./generated/reports.json";
 
-const examples = [...(reports.recordings as unknown as Example[]), ...fixtures];
+import development from "./generated/development.json";
+const examples = [
+  ...(reports.recordings as unknown as Example[]),
+  development as unknown as Example,
+  ...fixtures,
+];
 type Dialog =
   | "help"
   | "export"
@@ -117,8 +122,8 @@ function reason(f: FieldResult, t: T) {
     ),
     ambiguous_read: t("The value is unclear.", "मान स्पष्ट नहीं है।"),
     missing_answer: t(
-      "No readable value. Request a clearer page.",
-      "मान पठनीय नहीं। स्पष्ट पृष्ठ माँगें।",
+      "No model value. Check the page and enter the printed value.",
+      "मॉडल से मान नहीं मिला। पृष्ठ जाँचकर छपा मान दर्ज करें।",
     ),
     contradictory_values: t(
       "The readings disagree. Check the source.",
@@ -126,7 +131,7 @@ function reason(f: FieldResult, t: T) {
     ),
     wrong_document: t("Unexpected document type.", "गलत दस्तावेज़।"),
     invalid_format: t("Check the printed format.", "प्रारूप जाँचें।"),
-    visible_value: t("Value visible on the page.", "पृष्ठ पर मान दिखता है।"),
+    visible_value: t("The model reported this value.", "मॉडल ने यह मान बताया।"),
     consistent_reads: t("Repeated readings agree.", "दोनों पठन समान हैं।"),
   };
   return f.reasons.map((r) => items[r] ?? r.replaceAll("_", " ")).join(" · ");
@@ -176,6 +181,14 @@ export default function Workspace({
     : origin === "live"
       ? t("Live reading", "लाइव पठन")
       : t("Recorded Patram run", "रिकॉर्ड किया पठन");
+  const smoke = example.id === development.id;
+  const reread = record.machine.reads.find(
+    (r) => r.targets.includes(f.key) && r.crop && r.page === f.page,
+  );
+  const readArea = f.crop ?? reread?.crop;
+  const requiredLeft = all.filter(
+    (row) => record.machine.required.includes(row.key) && pending(record, row),
+  ).length;
   const problem = pending(record, f);
   const check = arithmetic(record);
   const titles = {
@@ -407,7 +420,14 @@ export default function Workspace({
                   <h1>{t("Invoice review", "बिल समीक्षा")}</h1>
                   <span className="fixture">
                     <Layers />
-                    {synthetic}
+                    {smoke
+                      ? t(
+                          "Recorded smoke · abstained",
+                          "रिकॉर्डेड जाँच · उत्तर नहीं",
+                        )
+                      : fixture || origin === "live"
+                        ? synthetic
+                        : synthetic + " · " + record.machine.provenance.arm}
                   </span>
                 </div>
               </div>
@@ -494,8 +514,8 @@ export default function Workspace({
                         onLoad={(e) => {
                           e.currentTarget.className = "";
                           const im = e.currentTarget;
-                          if (crop && f.crop) {
-                            const [x, y, x2, y2] = f.crop;
+                          if (crop && readArea) {
+                            const [x, y, x2, y2] = readArea;
                             im.style.clipPath =
                               "inset(" +
                               [
@@ -509,7 +529,9 @@ export default function Workspace({
                               ")";
                           }
                         }}
-                        key={page + ":" + crop + ":" + active}
+                        key={
+                          example.id + ":" + page + ":" + crop + ":" + active
+                        }
                       />
                     )}
                   </div>
@@ -640,14 +662,22 @@ export default function Workspace({
                           : reason(f, t))}
                     </p>
                     <div className="quote">
-                      {f.evidence ||
-                        t("No readable evidence", "प्रमाण उपलब्ध नहीं")}
+                      {f.evidence
+                        ? fixture
+                          ? f.evidence
+                          : t("Model claim · ", "मॉडल का दावा · ") + f.evidence
+                        : smoke
+                          ? t(
+                              "Patram marked this field unclear.",
+                              "Patram ने इसे अस्पष्ट बताया।",
+                            )
+                          : t("No readable evidence", "प्रमाण उपलब्ध नहीं")}
                     </div>
                     <div className="line">
                       <button
                         className="subtle"
                         onClick={() => {
-                          if (f.crop) {
+                          if (readArea) {
                             go(f.page);
                             region(!crop);
                           } else {
@@ -655,10 +685,10 @@ export default function Workspace({
                           }
                         }}
                       >
-                        {f.crop
+                        {readArea
                           ? crop
                             ? t("Show page", "पृष्ठ")
-                            : t("View read area", "क्षेत्र देखें")
+                            : t("Show reread area", "दोबारा पढ़ा क्षेत्र")
                           : t("View details", "विवरण देखें")}
                         <ChevronRight />
                       </button>
@@ -671,7 +701,7 @@ export default function Workspace({
                     </div>
                   </div>
                 )}
-                <div className="summary">
+                <div className="summary" aria-live="polite">
                   <span>
                     {check === "pass" ? <ShieldCheck /> : <Info />}
                     {check === "fail"
@@ -682,7 +712,11 @@ export default function Workspace({
                   </span>
                   <span>
                     {count
-                      ? count + t(" to review", " शेष")
+                      ? count +
+                        t(" to review", " शेष") +
+                        (requiredLeft
+                          ? " · " + requiredLeft + t(" required", " अनिवार्य")
+                          : "")
                       : t("Ready to export", "निर्यात के लिए तैयार")}
                   </span>
                 </div>
@@ -695,7 +729,12 @@ export default function Workspace({
                       "Illustrative values only · No model run · Excluded from evaluation",
                       "केवल उदाहरण · मॉडल नहीं चलाया · मूल्यांकन से बाहर",
                     )
-                  : synthetic}
+                  : smoke
+                    ? t(
+                        "Development only · Field reasons replayed · Excluded from evaluation",
+                        "केवल विकास जाँच · मूल्यांकन से बाहर",
+                      )
+                    : synthetic}
               </span>
               <button onClick={() => open("diagnostics")}>
                 <span className={ready ? "dot up" : "dot"} />
@@ -903,7 +942,12 @@ export default function Workspace({
                             : t("Other observation", "अन्य पठन")}{" "}
                           · {t("Page", "पृष्ठ")} {r.page} ·{" "}
                           {r.region?.replaceAll("_", " ")} {r.crop?.join(", ")}{" "}
-                          · {r.answer?.fields[f.key]?.value ?? r.error ?? "—"}
+                          ·{" "}
+                          {r.answer?.fields[f.key]?.ambiguous
+                            ? t("Unclear", "अस्पष्ट")
+                            : (r.answer?.fields[f.key]?.value ??
+                              r.error ??
+                              "—")}
                         </span>
                       ) : null,
                     )}

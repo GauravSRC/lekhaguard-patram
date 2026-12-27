@@ -1,6 +1,8 @@
-"""Exercise only the actual published fixture UI. No mocked inference."""
+"""Check source fidelity, human edits, exports, fixtures and evaluation on the published UI."""
 
+import csv
 import json
+from hashlib import sha256
 import subprocess
 from argparse import ArgumentParser
 from pathlib import Path
@@ -15,6 +17,15 @@ def run(base, record=False):
         Path("apps/web/app/generated/reports.json").read_text(encoding="utf8")
     )
     recordings = len(evidence["recordings"])
+    development = json.loads(
+        Path("apps/web/app/generated/development.json").read_bytes()
+    )
+    # Review test input only. Neither the reader nor website receives the reference labels.
+    example = next(
+        x
+        for x in json.loads(Path("configs/expected_splits.json").read_bytes())
+        if development["id"] == "smoke-" + x["id"] and x["split"] == "development"
+    )
     size = dict(width=1440, height=1000)
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -30,7 +41,7 @@ def run(base, record=False):
                 ),
             )
             page = context.new_page()
-            page.set_default_timeout(12000)
+            page.set_default_timeout(30000)
             errors = []
             page.on("pageerror", lambda err: errors.append(str(err)))
             page.goto(base + "/demo", wait_until="domcontentloaded", timeout=60000)
@@ -54,14 +65,96 @@ def run(base, record=False):
 
             def inbox(index):
                 click("Inbox")
-                page.locator(".option").nth(index + recordings).click()
+                page.locator(".option").nth(index + recordings + 1).click()
                 wait()
 
             if recordings:
                 expect(page.locator(".fixture")).to_contain_text("Recorded Patram")
                 wait()
                 shot("recorded")
-                inbox(0)
+                click("Inbox")
+                page.locator(".option").nth(recordings).click()
+            expect(page.locator(".fixture")).to_contain_text("Recorded smoke")
+            expect(page.locator(".summary")).to_contain_text("4 required")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            image = page.locator(".sheet img")
+            expect(image).to_have_attribute("src", development["images"][0])
+            pixels = page.request.get(base + development["images"][0]).body()
+            assert (
+                sha256(pixels).hexdigest() + ".png"
+                == Path(development["images"][0]).name
+            )
+            expect(image).to_have_class("")
+            rows = page.locator(".row.data")
+            expect(rows).to_have_count(8)
+            for i, field in enumerate(development["result"]["fields"]):
+                assert field["status"] == "abstain" and field["raw"] is None
+                expect(rows.nth(i)).to_contain_text("Abstain")
+                expect(rows.nth(i).locator("strong")).to_have_text("—")
+            wait()
+            shot("recorded-smoke")
+            if mobile and record:
+                page.screenshot(path=str(root / "mobile.png"), full_page=True)
+            click("Export")
+            expect(page.locator("dialog")).to_contain_text("Resolve")
+            page.keyboard.press("Escape")
+            rows.last.click()
+            click("Show reread area")
+            expect(image).to_have_class("")
+            assert image.evaluate("im=>im.style.clipPath.startsWith('inset(')")
+            wait()
+            shot("reread")
+            click("Show page")
+            click("Saved in tab")
+            expect(page.locator("dialog")).to_contain_text("22, 51, 979, 1227")
+            page.keyboard.press("Escape")
+            for i, field in reversed(list(enumerate(development["result"]["fields"]))):
+                rows.nth(i).click()
+                click("Review value")
+                page.get_by_label("Reviewed value").fill(example["gold"][field["key"]])
+                if mobile and i == 0:
+                    page.get_by_placeholder("What did you check?").fill("=1+2")
+                else:
+                    click("Verified against printed label")
+                if i == 7:
+                    wait()
+                    shot("manual-review")
+                click("Save review")
+                expect(rows.nth(i)).to_contain_text("Reviewed")
+            expect(page.locator(".summary")).to_contain_text("Ready to export")
+            wait()
+            shot("human")
+            click("Export")
+            with page.expect_download() as csv_export:
+                click("Approve & download")
+            table = list(
+                csv.DictReader(
+                    csv_export.value.path().read_text(encoding="utf8").splitlines()
+                )
+            )
+            assert len(table) == 8 and all(
+                item["original"] == ""
+                and item["status"] == "abstain"
+                and item["human_action"] == "correct"
+                for item in table
+            )
+            if mobile:
+                assert table[0]["review"] == "'=1+2"
+            click("Export")
+            click("JSON")
+            with page.expect_download() as original:
+                click("Download")
+            recorded = json.loads(original.value.path().read_text(encoding="utf8"))
+            assert recorded["machine"] == development["result"]
+            assert len(recorded["history"]) == recorded["approved"] == 8
+            assert all(
+                x["sourceVersion"] == recorded["machine"]["provenance"]["run_id"]
+                for x in recorded["history"]
+            )
+            assert recorded["arithmetic"] == "pass"
+            wait()
+            inbox(0)
+
             assert page.locator(".paper").bounding_box()["width"] > 250
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             if mobile and record:
@@ -86,6 +179,7 @@ def run(base, record=False):
             expect(page.locator(".summary")).to_contain_text("Amounts balance")
             wait()
             click("Export")
+            click("CSV")
             wait()
             shot("export")
             with page.expect_download() as saved:
@@ -119,6 +213,8 @@ def run(base, record=False):
             expect(
                 page.get_by_role("heading", name="Evaluation", exact=True)
             ).to_be_visible()
+            proof = page.request.get(base + "/evidence/development-smoke.json").json()
+            assert proof["examples"][0]["reads"] == recorded["machine"]["reads"]
             if evidence["manifest"]:
                 expect(page.locator(".run-note").first).to_contain_text(
                     evidence["manifest"]["repo_ref"][:10]
@@ -126,7 +222,7 @@ def run(base, record=False):
             else:
                 expect(page.locator(".comparison")).to_contain_text("Not measured")
                 expect(page.locator(".run-note")).to_contain_text(
-                    "structured reading blocked"
+                    "3 responses parsed, 0 of 11 observations usable"
                 )
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             wait()

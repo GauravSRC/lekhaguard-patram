@@ -1,0 +1,562 @@
+{
+  "id": "smoke-9a4a84a9f63a278272438e20",
+  "title": "Kaggle · 9a4a84a9",
+  "subtitle": "Development smoke · abstained",
+  "result": {
+    "schema_version": 2,
+    "input_sha256": "a825fc5d7c7119da596be7d0aeac13f0fb139cd69348942217845994d3a2aedf",
+    "domain": "invoice",
+    "required": [
+      "supplier",
+      "invoice_id",
+      "date",
+      "total"
+    ],
+    "status": "abstain",
+    "business": [
+      {
+        "name": "printed_arithmetic",
+        "status": "unknown"
+      }
+    ],
+    "fields": [
+      {
+        "key": "supplier",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "missing_answer",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 1,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      },
+      {
+        "key": "invoice_id",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "missing_answer",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 1,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      },
+      {
+        "key": "date",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "missing_answer",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 1,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      },
+      {
+        "key": "currency",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "optional_absence",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 1,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      },
+      {
+        "key": "subtotal",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "optional_absence",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 1,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      },
+      {
+        "key": "discount",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "optional_absence",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 1,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      },
+      {
+        "key": "tax",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "optional_absence",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 1,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      },
+      {
+        "key": "total",
+        "raw": null,
+        "normalized": null,
+        "status": "abstain",
+        "reasons": [
+          "missing_answer",
+          "ambiguous_read"
+        ],
+        "page": 1,
+        "crop": null,
+        "evidence": "",
+        "evidence_type": "none",
+        "limitations": "Model label and value. Region shows the actual input, without verified localization.",
+        "checks": [
+          {
+            "name": "format",
+            "status": "unknown"
+          },
+          {
+            "name": "label",
+            "status": "unknown"
+          }
+        ],
+        "reads": 2,
+        "primary_read": null,
+        "observation_states": [
+          "unreadable",
+          "unreadable"
+        ],
+        "risk": 100,
+        "alternatives": [],
+        "provenance": {
+          "model_id": "bharatgenai/Patram1.5-7B",
+          "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+          "prompt_version": "pairs-2",
+          "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+          "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+          "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+          "policy_version": "margin-recovery-2",
+          "precision": "nf4_fp16",
+          "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+          "origin": "recorded",
+          "arm": "B3",
+          "threshold": 99,
+          "max_new_tokens": 1024,
+          "per_page_additional_reads": 1
+        }
+      }
+    ],
+    "reads": [
+      {
+        "page": 1,
+        "crop": null,
+        "targets": [
+          "supplier",
+          "invoice_id",
+          "date",
+          "currency",
+          "subtotal",
+          "discount",
+          "tax",
+          "total"
+        ],
+        "pixels": 1250000,
+        "elapsed_ms": 10737,
+        "preprocessing_ms": 210,
+        "generation_ms": 10524,
+        "decode_ms": 0,
+        "region": "page",
+        "selection": "initial",
+        "failure_phase": null,
+        "exception": null,
+        "page_size": [
+          1000,
+          1250
+        ],
+        "input_tokens": 2583,
+        "output_tokens": 72,
+        "answer": {
+          "kind": "invoice",
+          "fields": {
+            "supplier": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            },
+            "invoice_id": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            },
+            "date": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            },
+            "currency": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            },
+            "subtotal": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            },
+            "discount": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            },
+            "tax": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            },
+            "total": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            }
+          }
+        },
+        "error": null
+      },
+      {
+        "page": 1,
+        "crop": [
+          22,
+          51,
+          979,
+          1227
+        ],
+        "targets": [
+          "total"
+        ],
+        "pixels": 1125432,
+        "elapsed_ms": 3334,
+        "preprocessing_ms": 171,
+        "generation_ms": 3163,
+        "decode_ms": 0,
+        "region": "margin_trim",
+        "selection": "smoke_crop",
+        "failure_phase": null,
+        "exception": null,
+        "page_size": [
+          1000,
+          1250
+        ],
+        "input_tokens": 2136,
+        "output_tokens": 14,
+        "answer": {
+          "kind": "invoice",
+          "fields": {
+            "total": {
+              "value": null,
+              "label": "",
+              "context": "",
+              "ambiguous": true
+            }
+          }
+        },
+        "error": null
+      }
+    ],
+    "provenance": {
+      "model_id": "bharatgenai/Patram1.5-7B",
+      "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "prompt_version": "pairs-2",
+      "code_revision": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+      "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+      "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+      "policy_version": "margin-recovery-2",
+      "precision": "nf4_fp16",
+      "run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+      "origin": "recorded",
+      "arm": "B3",
+      "threshold": 99,
+      "max_new_tokens": 1024,
+      "per_page_additional_reads": 1
+    }
+  },
+  "images": [
+    "/evidence/cdb83a4b81436333ab214ecc15c5640fc75da899906afb78180a4b6fd5afbeb6.png"
+  ]
+}

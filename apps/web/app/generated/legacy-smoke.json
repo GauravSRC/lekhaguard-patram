@@ -1,0 +1,25 @@
+{
+  "run": "260742da7a2f9c797158839afc5ba4cc3212f1c4522d3dcef5ef2033681f7ac0",
+  "source_sha": "d9a6e6726e9e335a2ee234d436b71baebe58d0d4",
+  "archive_sha256": "0ede7bcf451b33ee17147a05ad1d771e36d464ab558291af575c81bdfb15be18",
+  "precision": "nf4_fp16",
+  "device": "Tesla T4",
+  "peak_bytes": 7109345280,
+  "planned": 420,
+  "pages": 432,
+  "benchmark_attempts": 0,
+  "smoke_calls": 4,
+  "smoke_errors": [
+    "malformed_json",
+    "malformed_json",
+    "malformed_json",
+    "malformed_json"
+  ],
+  "output_tokens": [
+    65,
+    36,
+    65,
+    36
+  ],
+  "load_ms": 48890
+}

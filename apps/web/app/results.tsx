@@ -5,6 +5,7 @@ import {
   ChartNoAxesCombined,
   BookOpen,
 } from "lucide-react";
+import legacy from "./generated/legacy-smoke.json";
 import preflight from "./generated/preflight.json";
 import raw from "./generated/reports.json";
 import type { T } from "./upload";
@@ -58,6 +59,8 @@ const data = raw as unknown as {
     physical_calls: number;
     experiment_fingerprint: string;
     fresh_ms: number[];
+    thresholds: Record<string, Record<string, number>>;
+    decoding_mode: string;
   } | null;
 };
 const names = [
@@ -102,18 +105,33 @@ export default function Evaluation({ t }: { t: T }) {
           <div>
             <strong>
               {t(
-                "Kaggle diagnostic · structured reading blocked",
-                "Kaggle जाँच · संरचित पठन रुका",
+                "Kaggle smoke · 3 responses parsed, 0 of 11 observations usable",
+                "Kaggle जाँच · 3 उत्तर पढ़े गए, 11 में से कोई मान उपयोगी नहीं",
               )}
             </strong>
             <p>
               {t(
-                "Patram loaded on one Tesla T4. Both pages and both crops returned tokens, but none passed JSON validation. No benchmark cases were attempted.",
-                "Patram एक Tesla T4 पर लोड हुआ। दो पृष्ठ और दो हिस्सों से टोकन मिले। कोई उत्तर JSON जाँच में सफल नहीं हुआ। मूल्यांकन शुरू नहीं हुआ।",
+                "Patram marked every field unclear on the invoice, its total reread and a receipt. No benchmark cases ran (0/420). Accuracy, coverage and calibration remain unmeasured.",
+                "बिल, दोबारा पढ़े कुल और रसीद के सभी मान अस्पष्ट थे। 420 में से कोई केस नहीं चला। सटीकता, कवरेज और अंशांकन का मापन शेष है।",
+              )}
+            </p>
+            <p>
+              {t("Generation on one T4", "एक T4 पर जनरेशन")} ·{" "}
+              {preflight.generation_ms
+                .map((ms) => (ms / 1000).toFixed(3))
+                .join(" / ")}{" "}
+              s · {preflight.output_tokens.join(" / ")}{" "}
+              {t("output tokens", "आउटपुट टोकन")}
+            </p>
+            <p>
+              {t("Earlier run", "पहली जाँच")} {legacy.source_sha.slice(0, 7)} ·{" "}
+              {t(
+                "All four calls failed structured validation.",
+                "चारों उत्तर संरचना जाँच में विफल हुए।",
               )}
             </p>
           </div>
-          <a href={repo + "apps/web/app/generated/preflight.json"}>
+          <a href="/evidence/development-smoke.json">
             {t("Run log", "जाँच विवरण")} · {preflight.source_sha.slice(0, 7)}{" "}
             <ArrowUpRight />
           </a>
@@ -126,6 +144,9 @@ export default function Evaluation({ t }: { t: T }) {
               {data.manifest.test} · {data.manifest.repo_ref.slice(0, 10)}
             </strong>
             <p>
+              {data.manifest.decoding_mode} ·{" "}
+              {t("Locked B4 rank limit", "B4 की तय सीमा")}{" "}
+              {data.manifest.thresholds[domain].B4} ·{" "}
               {data.manifest.physical_calls}{" "}
               {t(
                 "physical calls across the benchmark. Times below include shared reads. Thresholds apply on the test split.",
@@ -225,7 +246,7 @@ export default function Evaluation({ t }: { t: T }) {
         <div className="bar">
           <h2>{t("Policy comparison", "नीति तुलना")}</h2>
           <span className="fixture">
-            {data.manifest?.precision ?? t("Pending Patram run", "पठन लंबित")}
+            {data.manifest?.precision ?? t("Benchmark pending", "परीक्षण लंबित")}
           </span>
         </div>
         <div className="scroll">
