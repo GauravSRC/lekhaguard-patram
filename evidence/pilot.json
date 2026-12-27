@@ -1,0 +1,760 @@
+{
+  "source_archive": "0b8735ed75d0afddf07cf969203df48b4007a79b86ae398aa9a61ad7d89a9629",
+  "experiment": {
+    "schema_version": 2,
+    "runtime": {
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "torchaudio": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "tokenizers": "0.22.2",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.51.0",
+        "triton": "3.6.0",
+        "huggingface-hub": "0.36.2",
+        "einops": "0.8.2",
+        "lm-format-enforcer": "0.11.3",
+        "pillow": "12.3.0",
+        "numpy": "2.1.3",
+        "pyarrow": "23.0.1",
+        "matplotlib": "3.10.0",
+        "pydantic": "2.14.1",
+        "pypdfium2": "5.16.1",
+        "safetensors": "0.8.0"
+      },
+      "devices": [
+        "Tesla T4, 15360 MiB, 580.178.04",
+        "Tesla T4, 15360 MiB, 580.178.04"
+      ],
+      "cuda_visible": "default"
+    },
+    "protocol": {
+      "prompt": "compact-3",
+      "policy": "margin-recovery-3",
+      "result_schema": 2,
+      "score": "source-support-2",
+      "preprocessing": "rgb-margin-2",
+      "grammar": "lm-format-enforcer-0.11.3",
+      "dataset_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+      "split_sha256": "d1833373c82138d4632cc75185e1af7335568624e7d520636dbf0ad188ae2a0a",
+      "probe": "paired-12-v1"
+    },
+    "decoding_mode": "lmfe-v1",
+    "repo_url": "https://github.com/GauravSRC/lekhaguard-patram.git",
+    "repo_ref": "75f1caf6b2abf62296ec1990f6f1fe634bf9379f",
+    "model_id": "bharatgenai/Patram1.5-7B",
+    "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+    "precision": "nf4_fp16",
+    "max_new_tokens": 1024,
+    "per_page_additional_reads": 1,
+    "seed": 20261226,
+    "public_dataset": "naver-clova-ix/cord-v2",
+    "public_dataset_plan": {
+      "development": {
+        "source_split": "train",
+        "count": 40
+      },
+      "calibration": {
+        "source_split": "validation",
+        "count": 40
+      },
+      "test": {
+        "source_split": "test",
+        "count": 100
+      },
+      "fields": [
+        "total",
+        "subtotal"
+      ],
+      "optional_line_items": false
+    },
+    "synthetic_plan": {
+      "source_count": 120,
+      "layout_families": 12,
+      "sources_per_family": 10,
+      "layout_split_counts": {
+        "development": 6,
+        "calibration": 3,
+        "test": 3
+      },
+      "source_split_counts": {
+        "development": 60,
+        "calibration": 30,
+        "test": 30
+      },
+      "paired_stress_variants_per_source": 1,
+      "stress_assignment": "balanced_and_frozen_before_inference",
+      "linked_delivery_notes": "optional_subset",
+      "extra_rich_variants": false,
+      "group_all_source_variants": true
+    },
+    "extra_datasets": [],
+    "safety": {
+      "gold_isolated_from_inference": true,
+      "require_remote_code_review": true,
+      "allow_paid_resources": false,
+      "allow_model_substitution": false,
+      "allow_test_tuning": false
+    },
+    "reference_versions": {
+      "torch": "2.10.0",
+      "transformers": "4.57.6"
+    },
+    "experiment_fingerprint": "0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8"
+  },
+  "policy_lock": {
+    "run": "0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8",
+    "manifest": "9da3042726f3f69aa836e7d3de32fece0d6481b79944025933f447838fc9bcfe",
+    "evidence": "3f6a39a3a05704e8fbefa305c666c0bdf7598074991e94069c160179b295c374",
+    "thresholds": {
+      "invoice": {
+        "B0": 99,
+        "B3": 99,
+        "B1": -1,
+        "B2": -1,
+        "B4": -1
+      },
+      "receipt": {
+        "B0": 99,
+        "B3": 99,
+        "B1": 15,
+        "B2": 5,
+        "B4": 15
+      }
+    },
+    "calibration": {
+      "invoice": {
+        "B1": {
+          "state": "insufficient_calibration_evidence",
+          "threshold": -1,
+          "selected": null,
+          "points": [
+            {
+              "threshold": 5,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 15,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 20,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 30,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            }
+          ]
+        },
+        "B2": {
+          "state": "insufficient_calibration_evidence",
+          "threshold": -1,
+          "selected": null,
+          "points": [
+            {
+              "threshold": 5,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 15,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 20,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 30,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            }
+          ]
+        },
+        "B4": {
+          "state": "insufficient_calibration_evidence",
+          "threshold": -1,
+          "selected": null,
+          "points": [
+            {
+              "threshold": 5,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 15,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 20,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 30,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "B1": {
+          "state": "selected",
+          "threshold": 15,
+          "selected": {
+            "threshold": 15,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          "points": [
+            {
+              "threshold": 5,
+              "accepted": 0,
+              "errors": 0,
+              "sources": 0,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 15,
+              "accepted": 30,
+              "errors": 0,
+              "sources": 16,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": true
+            },
+            {
+              "threshold": 20,
+              "accepted": 30,
+              "errors": 0,
+              "sources": 16,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": true
+            },
+            {
+              "threshold": 30,
+              "accepted": 30,
+              "errors": 0,
+              "sources": 16,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            }
+          ]
+        },
+        "B2": {
+          "state": "selected",
+          "threshold": 5,
+          "selected": {
+            "threshold": 5,
+            "accepted": 28,
+            "errors": 0,
+            "sources": 15,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          "points": [
+            {
+              "threshold": 5,
+              "accepted": 28,
+              "errors": 0,
+              "sources": 15,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": true
+            },
+            {
+              "threshold": 15,
+              "accepted": 28,
+              "errors": 0,
+              "sources": 15,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": true
+            },
+            {
+              "threshold": 20,
+              "accepted": 28,
+              "errors": 0,
+              "sources": 15,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": true
+            },
+            {
+              "threshold": 30,
+              "accepted": 28,
+              "errors": 0,
+              "sources": 15,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            }
+          ]
+        },
+        "B4": {
+          "state": "selected",
+          "threshold": 15,
+          "selected": {
+            "threshold": 15,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          "points": [
+            {
+              "threshold": 5,
+              "accepted": 2,
+              "errors": 0,
+              "sources": 2,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            },
+            {
+              "threshold": 15,
+              "accepted": 30,
+              "errors": 0,
+              "sources": 16,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": true
+            },
+            {
+              "threshold": 20,
+              "accepted": 30,
+              "errors": 0,
+              "sources": 16,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": true
+            },
+            {
+              "threshold": 30,
+              "accepted": 30,
+              "errors": 0,
+              "sources": 16,
+              "recovered": 0,
+              "recovered_sources": 0,
+              "recovered_errors": 0,
+              "eligible": false
+            }
+          ]
+        }
+      }
+    },
+    "minimum": {
+      "answers": 10,
+      "sources": 5,
+      "recovered_answers": 5,
+      "recovered_sources": 3
+    },
+    "rule": "Most accepted with zero observed errors and minimum support. Break ties toward lower rank. -1 disables acceptance.",
+    "runtime": {
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "torchaudio": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "tokenizers": "0.22.2",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.51.0",
+        "triton": "3.6.0",
+        "huggingface-hub": "0.36.2",
+        "einops": "0.8.2",
+        "lm-format-enforcer": "0.11.3",
+        "pillow": "12.3.0",
+        "numpy": "2.1.3",
+        "pyarrow": "23.0.1",
+        "matplotlib": "3.10.0",
+        "pydantic": "2.14.1",
+        "pypdfium2": "5.16.1",
+        "safetensors": "0.8.0"
+      },
+      "devices": [
+        "Tesla T4, 15360 MiB, 580.178.04",
+        "Tesla T4, 15360 MiB, 580.178.04"
+      ],
+      "cuda_visible": "default"
+    },
+    "protocol": {
+      "prompt": "compact-3",
+      "policy": "margin-recovery-3",
+      "result_schema": 2,
+      "score": "source-support-2",
+      "preprocessing": "rgb-margin-2",
+      "grammar": "lm-format-enforcer-0.11.3",
+      "dataset_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+      "split_sha256": "d1833373c82138d4632cc75185e1af7335568624e7d520636dbf0ad188ae2a0a",
+      "probe": "paired-12-v1"
+    },
+    "decoding_mode": "lmfe-v1",
+    "features": [
+      "format",
+      "role",
+      "ambiguity",
+      "disagreement",
+      "model_label",
+      "required",
+      "missing",
+      "provider_error"
+    ],
+    "policy": {
+      "decoding_mode": "lmfe-v1",
+      "model_id": "bharatgenai/Patram1.5-7B",
+      "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "processor_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "prompt_version": "compact-3",
+      "code_revision": "75f1caf6b2abf62296ec1990f6f1fe634bf9379f",
+      "runtime_signature": "9234cf9f58fe8abef6c674016e9fdd2c1cd15cfbab39b32861e78a02cc1593c7",
+      "preprocessing": "RGB EXIF transpose; PDF 144 dpi; longest side <=1800",
+      "policy_version": "margin-recovery-3",
+      "precision": "nf4_fp16",
+      "run_id": "0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8",
+      "origin": "recorded",
+      "arm": "B4",
+      "threshold": 99,
+      "max_new_tokens": 1024,
+      "per_page_additional_reads": 1
+    },
+    "grid": [
+      5,
+      15,
+      20,
+      30
+    ],
+    "cord_revision": "7f0115a4b758a71d6473b8d085751692da2fef98"
+  },
+  "attempts": {
+    "calls": 776,
+    "failed": 5,
+    "crops": 130,
+    "missing_token_counts": 0,
+    "input_tokens": 1838174,
+    "output_tokens": 51598,
+    "pixels": 908145972,
+    "preprocessing_ms": 99434,
+    "generation_ms": 6525308,
+    "decode_ms": 0,
+    "elapsed_ms": 6637595
+  },
+  "metric_digest": "93d4996d6869d91ef8eea0d4b31bf2ad1fad8f919686e292a387d2fb2e3f0ba6",
+  "predictions_hash": "3f6a39a3a05704e8fbefa305c666c0bdf7598074991e94069c160179b295c374",
+  "scope": "Development and calibration only. No held-out data was evaluated.",
+  "comparison": {
+    "run_id": "0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8",
+    "invocation_id": "856e694ca51245d69aa865ee8f6eb820",
+    "rows": [
+      {
+        "task": "plain",
+        "source": "9a4a84a9f63a278272438e20",
+        "mode": "greedy-v1",
+        "version": "identifier-1",
+        "prompt_sha256": "97f380d0ed5a0c29876522b17c4695fabaa82f130a23052822a073ce346a101c",
+        "input_tokens": 2464,
+        "output_tokens": 6,
+        "generation_ms": 7047,
+        "error": null,
+        "phase": null,
+        "parsed": false,
+        "usable": 0,
+        "nonempty": null,
+        "correct": 1,
+        "echo": false
+      },
+      {
+        "task": "short",
+        "source": "9a4a84a9f63a278272438e20",
+        "mode": "greedy-v1",
+        "version": "compact-3",
+        "prompt_sha256": "89e0f5b5d35e6a2387b3dd193385a3e8072b46d45c4e7308fba8005ac1784aca",
+        "input_tokens": 2480,
+        "output_tokens": 15,
+        "generation_ms": 4327,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 1,
+        "nonempty": 1,
+        "correct": 1,
+        "echo": false
+      },
+      {
+        "task": "short",
+        "source": "9a4a84a9f63a278272438e20",
+        "mode": "lmfe-v1",
+        "version": "compact-3",
+        "prompt_sha256": "89e0f5b5d35e6a2387b3dd193385a3e8072b46d45c4e7308fba8005ac1784aca",
+        "input_tokens": 2480,
+        "output_tokens": 15,
+        "generation_ms": 4541,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 1,
+        "nonempty": 1,
+        "correct": 1,
+        "echo": false
+      },
+      {
+        "task": "legacy",
+        "source": "9a4a84a9f63a278272438e20",
+        "mode": "greedy-v1",
+        "version": "pairs-2",
+        "prompt_sha256": "17e9324eaf917c5f564cc028b6b4a8556fefaaafbdf2816a066cd4f0d2a9ba78",
+        "input_tokens": 2583,
+        "output_tokens": 74,
+        "generation_ms": 8822,
+        "error": "invalid_schema",
+        "phase": "schema_validation",
+        "parsed": false,
+        "usable": 0,
+        "nonempty": null,
+        "correct": 0,
+        "echo": false
+      },
+      {
+        "task": "legacy",
+        "source": "9a4a84a9f63a278272438e20",
+        "mode": "lmfe-v1",
+        "version": "pairs-2",
+        "prompt_sha256": "17e9324eaf917c5f564cc028b6b4a8556fefaaafbdf2816a066cd4f0d2a9ba78",
+        "input_tokens": 2583,
+        "output_tokens": 72,
+        "generation_ms": 9250,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 0,
+        "nonempty": 0,
+        "correct": 0,
+        "echo": false
+      },
+      {
+        "task": "compact",
+        "source": "9a4a84a9f63a278272438e20",
+        "mode": "greedy-v1",
+        "version": "compact-3",
+        "prompt_sha256": "6725b3c7c478f25a1c654c733a51b561962abd1657c753259e829f24334ab183",
+        "input_tokens": 2578,
+        "output_tokens": 80,
+        "generation_ms": 10240,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 8,
+        "nonempty": 8,
+        "correct": 4,
+        "echo": false
+      },
+      {
+        "task": "compact",
+        "source": "9a4a84a9f63a278272438e20",
+        "mode": "lmfe-v1",
+        "version": "compact-3",
+        "prompt_sha256": "6725b3c7c478f25a1c654c733a51b561962abd1657c753259e829f24334ab183",
+        "input_tokens": 2578,
+        "output_tokens": 80,
+        "generation_ms": 10745,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 8,
+        "nonempty": 8,
+        "correct": 4,
+        "echo": false
+      },
+      {
+        "task": "blank_plain",
+        "source": "blank",
+        "mode": "greedy-v1",
+        "version": "identifier-1",
+        "prompt_sha256": "97f380d0ed5a0c29876522b17c4695fabaa82f130a23052822a073ce346a101c",
+        "input_tokens": 2464,
+        "output_tokens": 3,
+        "generation_ms": 4028,
+        "error": null,
+        "phase": null,
+        "parsed": false,
+        "usable": 0,
+        "nonempty": null,
+        "correct": 0,
+        "echo": false
+      },
+      {
+        "task": "different_plain",
+        "source": "d5ae8fb39949d79ecaef679b",
+        "mode": "greedy-v1",
+        "version": "identifier-1",
+        "prompt_sha256": "97f380d0ed5a0c29876522b17c4695fabaa82f130a23052822a073ce346a101c",
+        "input_tokens": 2464,
+        "output_tokens": 6,
+        "generation_ms": 4142,
+        "error": null,
+        "phase": null,
+        "parsed": false,
+        "usable": 0,
+        "nonempty": null,
+        "correct": 1,
+        "echo": false
+      },
+      {
+        "task": "layout_2",
+        "source": "d5ae8fb39949d79ecaef679b",
+        "mode": "lmfe-v1",
+        "version": "compact-3",
+        "prompt_sha256": "6725b3c7c478f25a1c654c733a51b561962abd1657c753259e829f24334ab183",
+        "input_tokens": 2578,
+        "output_tokens": 81,
+        "generation_ms": 9921,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 8,
+        "nonempty": 8,
+        "correct": 4,
+        "echo": false
+      },
+      {
+        "task": "layout_3",
+        "source": "8784edb266624102c124f0f9",
+        "mode": "lmfe-v1",
+        "version": "compact-3",
+        "prompt_sha256": "6725b3c7c478f25a1c654c733a51b561962abd1657c753259e829f24334ab183",
+        "input_tokens": 2578,
+        "output_tokens": 81,
+        "generation_ms": 9705,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 8,
+        "nonempty": 8,
+        "correct": 4,
+        "echo": false
+      },
+      {
+        "task": "blank",
+        "source": "blank",
+        "mode": "lmfe-v1",
+        "version": "compact-3",
+        "prompt_sha256": "6725b3c7c478f25a1c654c733a51b561962abd1657c753259e829f24334ab183",
+        "input_tokens": 2578,
+        "output_tokens": 49,
+        "generation_ms": 7041,
+        "error": null,
+        "phase": null,
+        "parsed": true,
+        "usable": 0,
+        "nonempty": 0,
+        "correct": 0,
+        "echo": false
+      }
+    ],
+    "elapsed_ms": 131642,
+    "success": true,
+    "reason": "",
+    "diagnostic": {
+      "phase": "schema_validation",
+      "exception": "ValueError",
+      "event": 1
+    }
+  },
+  "smoke_invocation": "f30ad4c706444a74bdce61ce944bbe00"
+}

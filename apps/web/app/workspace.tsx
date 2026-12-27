@@ -117,8 +117,8 @@ function reason(f: FieldResult, t: T) {
     ),
     threshold: t("This value needs manual verification.", "इस मान को स्वयं जाँचें।"),
     ambiguous_label: t(
-      "The printed label may refer to a different field.",
-      "लेबल किसी अन्य फ़ील्ड का हो सकता है।",
+      "Check the printed label. The model left it out or reported a different role.",
+      "छपा लेबल जाँचें। मॉडल ने लेबल छोड़ा या अलग भूमिका बताई।",
     ),
     ambiguous_read: t("The value is unclear.", "मान स्पष्ट नहीं है।"),
     missing_answer: t(
@@ -180,7 +180,7 @@ export default function Workspace({
     ? t("Engineering fixture", "परीक्षण नमूना")
     : origin === "live"
       ? t("Live reading", "लाइव पठन")
-      : t("Recorded Patram run", "रिकॉर्ड किया पठन");
+      : t("Recorded Patram", "रिकॉर्ड किया पठन");
   const smoke = example.id === development.id;
   const reread = record.machine.reads.find(
     (r) => r.targets.includes(f.key) && r.crop && r.page === f.page,
@@ -217,7 +217,11 @@ export default function Workspace({
     } catch {}
     choose(ex);
     update(next);
-    select(next.machine.fields.find((v) => pending(next, v))?.key ?? "total");
+    select(
+      ex.result.provenance.origin === "recorded" && ex.id !== development.id
+        ? "total"
+        : (next.machine.fields.find((v) => pending(next, v))?.key ?? "total"),
+    );
     show(false);
     scale(100);
     go(1);
@@ -503,7 +507,14 @@ export default function Workspace({
                       <img
                         src={example.images?.[page - 1]}
                         alt={t("Rendered page", "पृष्ठ")}
-                        className="loading-page"
+                        className={crop && readArea ? "loading-page" : ""}
+                        ref={(im) => {
+                          // An image can finish loading before React hydrates the page.
+                          if (im?.complete)
+                            im.dispatchEvent(
+                              new Event(im.naturalWidth ? "load" : "error"),
+                            );
+                        }}
                         onError={(e) => {
                           e.currentTarget.className = "";
                           e.currentTarget.alt = t(
@@ -731,10 +742,15 @@ export default function Workspace({
                     )
                   : smoke
                     ? t(
-                        "Development only · Field reasons replayed · Excluded from evaluation",
+                        "Earlier smoke · Excluded from evaluation",
                         "केवल विकास जाँच · मूल्यांकन से बाहर",
                       )
-                    : synthetic}
+                    : origin === "recorded"
+                      ? t(
+                          "Development invoice · Revisions stay separate from model scores",
+                          "विकास बिल · संशोधन मॉडल के स्कोर से अलग हैं",
+                        )
+                      : synthetic}
               </span>
               <button onClick={() => open("diagnostics")}>
                 <span className={ready ? "dot up" : "dot"} />
@@ -941,8 +957,10 @@ export default function Workspace({
                             ? t("Chosen source", "चुना हुआ स्रोत")
                             : t("Other observation", "अन्य पठन")}{" "}
                           · {t("Page", "पृष्ठ")} {r.page} ·{" "}
-                          {r.region?.replaceAll("_", " ")} {r.crop?.join(", ")}{" "}
-                          ·{" "}
+                          {r.region === "margin_trim"
+                            ? t("Margin trim", "किनारे हटाए")
+                            : r.region?.replaceAll("_", " ")}{" "}
+                          {r.crop?.join(", ")} ·{" "}
                           {r.answer?.fields[f.key]?.ambiguous
                             ? t("Unclear", "अस्पष्ट")
                             : (r.answer?.fields[f.key]?.value ??

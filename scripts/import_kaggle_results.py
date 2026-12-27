@@ -10,23 +10,23 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 
-from lekhaguard.contracts import CORD, CORD_REV, MODEL, REV, Result, KEYS
+from lekhaguard import probe
+from lekhaguard.contracts import CORD, CORD_REV, KEYS, MODEL, REV, Result
 from lekhaguard.data import invoice
 from lekhaguard.experiment import (
     DEFAULT,
     ROOT,
     load,
-    policy_lock,
     physical,
+    policy_lock,
     provenance,
     save,
     stable,
     validate,
 )
 from lekhaguard.policy import decide
-from lekhaguard import probe
-from lekhaguard.smoke import check as smoke_check
 from lekhaguard.score import ARMS, metrics, report
+from lekhaguard.smoke import check as smoke_check
 
 
 def require(ok, reason):
@@ -153,6 +153,26 @@ def check_pairs(plan, rows, cfg):
 
 
 def verify(path, ref, precision):
+    """The publication and Space contract always requires a locked final test."""
+    return _verify_run(path, ref, precision, pilot=False)
+
+
+PILOT_SHA256 = "0b8735ed75d0afddf07cf969203df48b4007a79b86ae398aa9a61ad7d89a9629"
+PILOT_REF = "75f1caf6b2abf62296ec1990f6f1fe634bf9379f"
+
+
+def verify_pilot(path):
+    """Separate audit of the reviewed pre-test archive. Cannot authorize serving."""
+    return _verify_run(path, PILOT_REF, "nf4_fp16", pilot=True)
+
+
+def _verify_run(path, ref, precision, *, pilot):
+    if pilot:
+        require(
+            path.stat().st_size == 660059
+            and sha256(path.read_bytes()).hexdigest() == PILOT_SHA256,
+            "Only the reviewed development and calibration return is eligible",
+        )
 
     with zipfile.ZipFile(path) as z:
         inspect_zip(z)
@@ -183,7 +203,7 @@ def verify(path, ref, precision):
             "report",
         )
         require(
-            "test_lock.json" in z.namelist()
+            (("test_lock.json" in z.namelist()) == (not pilot))
             and "policy/locked_policy.json" in z.namelist(),
             "A diagnostic or incomplete run cannot be promoted to a locked evaluation",
         )
@@ -215,7 +235,7 @@ def verify(path, ref, precision):
                 "smoke",
                 "develop",
                 "calibrate",
-                "test",
+                *([] if pilot else ["test"]),
                 "report",
                 "export",
             )
@@ -224,7 +244,12 @@ def verify(path, ref, precision):
         for stage, d in stages.items():
             require(
                 d["stage"] == stage
-                and d["status"] == "completed"
+                and d["status"]
+                == (
+                    "partial"
+                    if pilot and stage in {"report", "export"}
+                    else "completed"
+                )
                 and d["experiment_fingerprint"] == cfg.experiment_fingerprint
                 and re.fullmatch("[a-zA-Z0-9_-]{1,80}", d["invocation_id"])
                 and d["invocation_id"] not in ids,
@@ -240,30 +265,36 @@ def verify(path, ref, precision):
         require(
             all(
                 manifest.get(k) == v
-                for k, v in dict(
-                    schema_version=2,
-                    experiment_fingerprint=cfg.experiment_fingerprint,
-                    repo_ref=ref,
-                    precision=precision,
-                    model=MODEL,
-                    revision=REV,
-                    dataset=CORD,
-                    dataset_revision=CORD_REV,
-                    plan_hash=stable(plan),
-                    predictions_hash=stable(rows),
-                ).items()
+                for k, v in {
+                    "schema_version": 2,
+                    "experiment_fingerprint": cfg.experiment_fingerprint,
+                    "repo_ref": ref,
+                    "precision": precision,
+                    "model": MODEL,
+                    "revision": REV,
+                    "dataset": CORD,
+                    "dataset_revision": CORD_REV,
+                    "plan_hash": stable(plan),
+                    "predictions_hash": stable(rows),
+                }.items()
             ),
             "Manifest mismatch",
         )
         expected = load(ROOT / "configs/expected_splits.json")
         require(len(plan) == len(expected) == 420, "Wrong split count")
+        cohort = [c for c in plan if not pilot or c["split"] != "test"]
         require(
-            len(rows) == 420 * len(ARMS) and not manifest["interrupted"],
+            len(cohort) == (260 if pilot else 420)
+            and {r["id"] for r in rows} == {c["id"] for c in cohort},
+            "Wrong cohort",
+        )
+        require(
+            len(rows) == len(cohort) * len(ARMS) and not manifest["interrupted"],
             "Only complete paired evaluations can be published",
         )
         require(
             get("split_lock.json")
-            == dict(hash=stable(plan), run=cfg.experiment_fingerprint),
+            == {"hash": stable(plan), "run": cfg.experiment_fingerprint},
             "Split lock mismatch",
         )
         linux = load(ROOT / "configs/kaggle_image_hashes.json")
@@ -277,13 +308,13 @@ def verify(path, ref, precision):
         )
         require(
             stages["prepare"]["counts"]["planned"] == 420
-            and stages["export"]["counts"]["attempted"] == 420,
+            and stages["export"]["counts"]["attempted"] == len(cohort),
             "Missing stage counts",
         )
         for stage, split in [
             ("develop", "development"),
             ("calibrate", "calibration"),
-            ("test", "test"),
+            *([] if pilot else [("test", "test")]),
         ]:
             require(
                 stages[stage]["counts"]["attempted"]
@@ -338,7 +369,16 @@ def verify(path, ref, precision):
             len({uid for uid, arm in seen}) * len(ARMS) == len(rows),
             "Incomplete paired arms",
         )
-        if any(index[r["id"]]["split"] == "test" for r in rows):
+        if pilot:
+            require(
+                "stage_status/test.json" not in z.namelist()
+                and manifest["test"] == "unrun"
+                and get("policy/locked_policy.json")
+                == manifest["policy"]
+                == policy_lock(plan, rows, cfg),
+                "Unverified pilot or policy lock",
+            )
+        else:
             lock = get("policy/locked_policy.json")
             require(
                 manifest["test"] in ("initial", "retest")
@@ -347,7 +387,7 @@ def verify(path, ref, precision):
                 and lock == manifest["policy"] == policy_lock(plan, rows, cfg),
                 "Invalid test lock",
             )
-        check_pairs(plan, rows, cfg)
+        check_pairs(cohort, rows, cfg)
         require(
             physical(rows) == manifest["physical_cost"]
             and manifest["physical_calls"] == manifest["physical_cost"]["calls"],
@@ -408,6 +448,21 @@ def publish(path, ref, precision):
     )
     cfg, m, plan, rows, stats = verify(path, ref, precision)
     require(rows, "No recorded evidence")
+    write_site(cfg, m, plan, rows, stats, path)
+
+
+def write_site(cfg, m, plan, rows, stats, path):
+    if m["test"] == "unrun":
+        require(
+            sha256(path.read_bytes()).hexdigest() == PILOT_SHA256 and len(rows) == 1300,
+            "Unexpected pilot",
+        )
+        require(
+            not load(ROOT / "apps/web/app/generated/reports.json").get("manifest", None)
+            or load(ROOT / "apps/web/app/generated/reports.json")["manifest"]["test"]
+            == "unrun",
+            "Cannot replace a held-out run with a pilot",
+        )
     web = ROOT / "apps/web"
     target = web / "public/evidence"
     generated = web / "app/generated/reports.json"
@@ -457,16 +512,23 @@ def publish(path, ref, precision):
                 im = decoded.copy()
                 im.info.clear()
             # Retain the verified Kaggle pixels while stripping metadata.
-            im.save(target / name, "PNG")
+            if m["test"] == "unrun":
+                # Match the exact reviewed demo bytes. No receipt images are bundled.
+                (target / name).write_bytes(raw)
+            elif (
+                not (target / name).exists()
+                or sha256((target / name).read_bytes()).hexdigest() != digest
+            ):
+                im.save(target / name, "PNG")
             images.append("/evidence/" + name)
         recordings.append(
-            dict(
-                id=case["id"],
-                title="Sample " + str(len(recordings) + 1),
-                subtitle="Recorded Patram · B3 · synthetic",
-                result=by_id[case["id"]]["result"],
-                images=images,
-            )
+            {
+                "id": case["id"],
+                "title": "Invoice " + case["id"][:8],
+                "subtitle": "Patram · Development B3 · " + case["stress"],
+                "result": by_id[case["id"]]["result"],
+                "images": images,
+            }
         )
     public = {
         k: m[k]
@@ -491,19 +553,43 @@ def publish(path, ref, precision):
             "interrupted",
         )
     }
+    public["attempted_cases"] = len(rows) // len(ARMS)
+    public["planned_cases"] = len(plan)
     public["fresh_ms"] = [x["fresh_ms"] for x in m["latency"]["examples"]]
     public["calibration"] = m["policy"]["calibration"]
     public["device"] = m["runtime"]["devices"]
     public["thresholds"] = m["policy"]["thresholds"] if m["policy"] else None
-    with tempfile.TemporaryDirectory() as tmp:
-        report(Path(tmp), plan, rows, cfg.model_dump())
-        for p in (Path(tmp) / "reports").glob("*.png"):
-            (target / p.name).write_bytes(p.read_bytes())
+    if m["test"] != "unrun":
+        with tempfile.TemporaryDirectory() as tmp:
+            report(Path(tmp), plan, rows, cfg.model_dump())
+            for p in (Path(tmp) / "reports").glob("*.png"):
+                (target / p.name).write_bytes(p.read_bytes())
     save(target / "manifest.json", public)
     save(
         target / (cfg.experiment_fingerprint + ".json"), dict(manifest=public, **stats)
     )
-    save(generated, dict(manifest=public, recordings=recordings, **stats))
+    save(generated, dict(manifest=public, recordings=recordings, **site_rows(stats)))
+
+
+def site_rows(stats):
+    # Full evidence stays downloadable. Keep the initial client bundle small.
+    samples = []
+    for domain in ("invoice", "receipt"):
+        for split in ("development", "calibration", "test"):
+            samples.extend(
+                [
+                    r
+                    for r in stats["failures"]
+                    if r["domain"] == domain and r["split"] == split
+                ][:4]
+            )
+    return {
+        "slices": [
+            r for r in stats["slices"] if r["slice"] == "all" or r["arm"] == "B4"
+        ],
+        "failures": samples,
+        "curves": [],
+    }
 
 
 if __name__ == "__main__":

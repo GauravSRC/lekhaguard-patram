@@ -2,9 +2,9 @@
 
 import csv
 import json
-from hashlib import sha256
 import subprocess
 from argparse import ArgumentParser
+from hashlib import sha256
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -26,22 +26,22 @@ def run(base, record=False):
         for x in json.loads(Path("configs/expected_splits.json").read_bytes())
         if development["id"] == "smoke-" + x["id"] and x["split"] == "development"
     )
-    size = dict(width=1440, height=1000)
+    size = {"width": 1440, "height": 1000}
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for mobile in (False, True):
             capture = record and not mobile
             context = browser.new_context(
-                viewport=dict(width=390, height=844) if mobile else size,
+                viewport={"width": 390, "height": 844} if mobile else size,
                 reduced_motion="reduce" if mobile else "no-preference",
                 **(
-                    dict(record_video_dir=".local/video", record_video_size=size)
+                    {"record_video_dir": ".local/video", "record_video_size": size}
                     if capture
                     else {}
                 ),
             )
             page = context.new_page()
-            page.set_default_timeout(30000)
+            page.set_default_timeout(45000)
             errors = []
             page.on("pageerror", lambda err: errors.append(str(err)))
             page.goto(base + "/demo", wait_until="domcontentloaded", timeout=60000)
@@ -71,7 +71,93 @@ def run(base, record=False):
             if recordings:
                 expect(page.locator(".fixture")).to_contain_text("Recorded Patram")
                 wait()
+                actual = evidence["recordings"][0]
+                machine = actual["result"]
+                expect(page.locator(".sheet img")).to_have_class("")
+                expect(page.locator(".sheet img")).to_have_attribute(
+                    "src", actual["images"][0]
+                )
+                page.wait_for_function(
+                    "document.querySelector('.sheet img')?.naturalWidth > 0"
+                )
+                source = page.request.get(base + actual["images"][0]).body()
+                assert (
+                    sha256(source).hexdigest() + ".png"
+                    == Path(actual["images"][0]).name
+                )
+                expect(page.locator(".summary")).to_contain_text("4 required")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                expect(page.locator(".evidence")).to_contain_text("9,892.05")
+                if mobile and record:
+                    page.screenshot(path=str(root / "mobile.png"), full_page=True)
                 shot("recorded")
+                click("Show reread area")
+                image = page.locator(".sheet img")
+                expect(image).to_have_class("")
+                assert image.evaluate("im=>im.style.clipPath.startsWith('inset(')")
+                wait()
+                shot("recorded-region")
+                click("Show page")
+                click("Saved in tab")
+                expect(page.locator("dialog")).to_contain_text("22, 51, 979, 1227")
+                expect(page.locator("dialog")).to_contain_text("Chosen source")
+                wait()
+                shot("recorded-reads")
+                page.keyboard.press("Escape")
+                click("Export")
+                expect(page.locator("dialog")).to_contain_text("Resolve")
+                wait()
+                shot("pending")
+                page.keyboard.press("Escape")
+                for i, f in reversed(list(enumerate(machine["fields"]))):
+                    assert f["status"] == "review" and f["raw"]
+                    page.locator(".row.data").nth(i).click()
+                    click("Review value")
+                    expect(page.get_by_label("Reviewed value")).to_have_value(f["raw"])
+                    if i == 7:
+                        page.get_by_label("Reviewed value").fill(
+                            f["raw"].replace(",", "")
+                        )
+                        page.get_by_placeholder("What did you check?").fill(
+                            "Checked grand total on page 1. Removed the grouping comma."
+                        )
+                        wait()
+                        shot("recorded-edit")
+                    else:
+                        click("Verified against printed label")
+                    click("Save review")
+                    expect(page.locator(".row.data").nth(i)).to_contain_text("Reviewed")
+                expect(page.locator(".summary")).to_contain_text("Ready to export")
+                if capture:
+                    page.wait_for_timeout(3600)
+                shot("confirmed")
+                click("Export")
+                wait()
+                shot("recorded-export")
+                with page.expect_download() as export:
+                    click("Approve & download")
+                exported = list(
+                    csv.DictReader(
+                        export.value.path().read_text(encoding="utf8").splitlines()
+                    )
+                )
+                assert (
+                    exported[-1]["original"] == "9,892.05"
+                    and exported[-1]["value"] == "9892.05"
+                )
+                click("Export")
+                click("JSON")
+                with page.expect_download() as signed:
+                    click("Download")
+                snapshot = json.loads(signed.value.path().read_bytes())
+                assert (
+                    snapshot["machine"] == machine
+                    and snapshot["approved"] == 8
+                    and snapshot["history"][0]["action"] == "correct"
+                )
+                click("Export")
+                click("CSV")
+                page.keyboard.press("Escape")
                 click("Inbox")
                 page.locator(".option").nth(recordings).click()
             expect(page.locator(".fixture")).to_contain_text("Recorded smoke")
@@ -93,7 +179,7 @@ def run(base, record=False):
                 expect(rows.nth(i).locator("strong")).to_have_text("—")
             wait()
             shot("recorded-smoke")
-            if mobile and record:
+            if mobile and record and not recordings:
                 page.screenshot(path=str(root / "mobile.png"), full_page=True)
             click("Export")
             expect(page.locator("dialog")).to_contain_text("Resolve")
@@ -227,6 +313,20 @@ def run(base, record=False):
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             wait()
             shot("evaluation")
+            if recordings:
+                page.get_by_label("Split").select_option("development")
+                expect(page.locator(".insight")).to_contain_text("898 / 900")
+                expect(page.locator(".comparison")).to_contain_text("898 / 955")
+                click("CORD v2")
+                expect(page.locator(".comparison")).to_contain_text("39 / 39")
+                expect(page.locator(".costbar").nth(3)).to_contain_text("63")
+                wait()
+                shot("receipts")
+                if evidence["manifest"]["test"] == "unrun":
+                    page.get_by_label("Split").select_option("test")
+                    expect(page.locator(".comparison")).to_contain_text("Not measured")
+                page.get_by_label("Split").select_option("development")
+                click("Synthetic invoices")
             wait()
             if mobile:
                 page.locator(".top .tools button").first.click()
@@ -255,7 +355,7 @@ def run(base, record=False):
                         "19",
                         "-movflags",
                         "+faststart",
-                        "submission/review-preview.mp4",
+                        ".local/review-capture.mp4",
                     ],
                     check=True,
                 )

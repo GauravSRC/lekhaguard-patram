@@ -1,0 +1,383 @@
+{
+  "schema_version": 2,
+  "repo_ref": "75f1caf6b2abf62296ec1990f6f1fe634bf9379f",
+  "precision": "nf4_fp16",
+  "test": "unrun",
+  "plan_hash": "9da3042726f3f69aa836e7d3de32fece0d6481b79944025933f447838fc9bcfe",
+  "predictions_hash": "3f6a39a3a05704e8fbefa305c666c0bdf7598074991e94069c160179b295c374",
+  "experiment_fingerprint": "0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8",
+  "model": "bharatgenai/Patram1.5-7B",
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+  "dataset": "naver-clova-ix/cord-v2",
+  "dataset_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "scope": "conditional on attempted cases",
+  "shared_first": true,
+  "physical_calls": 776,
+  "physical_cost": {
+    "calls": 776,
+    "failed": 5,
+    "crops": 130,
+    "missing_token_counts": 0,
+    "input_tokens": 1838174,
+    "output_tokens": 51598,
+    "pixels": 908145972,
+    "preprocessing_ms": 99434,
+    "generation_ms": 6525308,
+    "decode_ms": 0,
+    "elapsed_ms": 6637595
+  },
+  "protocol": {
+    "prompt": "compact-3",
+    "policy": "margin-recovery-3",
+    "result_schema": 2,
+    "score": "source-support-2",
+    "preprocessing": "rgb-margin-2",
+    "grammar": "lm-format-enforcer-0.11.3",
+    "dataset_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+    "split_sha256": "d1833373c82138d4632cc75185e1af7335568624e7d520636dbf0ad188ae2a0a",
+    "probe": "paired-12-v1"
+  },
+  "decoding_mode": "lmfe-v1",
+  "interrupted": {},
+  "attempted_cases": 260,
+  "planned_cases": 420,
+  "fresh_ms": [
+    16680,
+    5589
+  ],
+  "calibration": {
+    "invoice": {
+      "B1": {
+        "state": "insufficient_calibration_evidence",
+        "threshold": -1,
+        "selected": null,
+        "points": [
+          {
+            "threshold": 5,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 15,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 20,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 30,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          }
+        ]
+      },
+      "B2": {
+        "state": "insufficient_calibration_evidence",
+        "threshold": -1,
+        "selected": null,
+        "points": [
+          {
+            "threshold": 5,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 15,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 20,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 30,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          }
+        ]
+      },
+      "B4": {
+        "state": "insufficient_calibration_evidence",
+        "threshold": -1,
+        "selected": null,
+        "points": [
+          {
+            "threshold": 5,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 15,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 20,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 30,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          }
+        ]
+      }
+    },
+    "receipt": {
+      "B1": {
+        "state": "selected",
+        "threshold": 15,
+        "selected": {
+          "threshold": 15,
+          "accepted": 30,
+          "errors": 0,
+          "sources": 16,
+          "recovered": 0,
+          "recovered_sources": 0,
+          "recovered_errors": 0,
+          "eligible": true
+        },
+        "points": [
+          {
+            "threshold": 5,
+            "accepted": 0,
+            "errors": 0,
+            "sources": 0,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 15,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          {
+            "threshold": 20,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          {
+            "threshold": 30,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          }
+        ]
+      },
+      "B2": {
+        "state": "selected",
+        "threshold": 5,
+        "selected": {
+          "threshold": 5,
+          "accepted": 28,
+          "errors": 0,
+          "sources": 15,
+          "recovered": 0,
+          "recovered_sources": 0,
+          "recovered_errors": 0,
+          "eligible": true
+        },
+        "points": [
+          {
+            "threshold": 5,
+            "accepted": 28,
+            "errors": 0,
+            "sources": 15,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          {
+            "threshold": 15,
+            "accepted": 28,
+            "errors": 0,
+            "sources": 15,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          {
+            "threshold": 20,
+            "accepted": 28,
+            "errors": 0,
+            "sources": 15,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          {
+            "threshold": 30,
+            "accepted": 28,
+            "errors": 0,
+            "sources": 15,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          }
+        ]
+      },
+      "B4": {
+        "state": "selected",
+        "threshold": 15,
+        "selected": {
+          "threshold": 15,
+          "accepted": 30,
+          "errors": 0,
+          "sources": 16,
+          "recovered": 0,
+          "recovered_sources": 0,
+          "recovered_errors": 0,
+          "eligible": true
+        },
+        "points": [
+          {
+            "threshold": 5,
+            "accepted": 2,
+            "errors": 0,
+            "sources": 2,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          },
+          {
+            "threshold": 15,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          {
+            "threshold": 20,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": true
+          },
+          {
+            "threshold": 30,
+            "accepted": 30,
+            "errors": 0,
+            "sources": 16,
+            "recovered": 0,
+            "recovered_sources": 0,
+            "recovered_errors": 0,
+            "eligible": false
+          }
+        ]
+      }
+    }
+  },
+  "device": [
+    "Tesla T4, 15360 MiB, 580.178.04",
+    "Tesla T4, 15360 MiB, 580.178.04"
+  ],
+  "thresholds": {
+    "invoice": {
+      "B0": 99,
+      "B3": 99,
+      "B1": -1,
+      "B2": -1,
+      "B4": -1
+    },
+    "receipt": {
+      "B0": 99,
+      "B3": 99,
+      "B1": 15,
+      "B2": 5,
+      "B4": 15
+    }
+  }
+}

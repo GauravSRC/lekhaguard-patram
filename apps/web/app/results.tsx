@@ -32,6 +32,12 @@ type Row = {
   tokens: number;
   pixels: number;
   attempted_fields: number;
+  extracted: number;
+  supported: number;
+  unsupported: number;
+  false_accept: number;
+  false_reviews: number;
+  clean: number;
   auto_docs: number;
   auto_correct: number;
   accepted_sources: number;
@@ -54,6 +60,8 @@ const data = raw as unknown as {
   }[];
   manifest: {
     test: string;
+    attempted_cases: number;
+    planned_cases: number;
     precision: string;
     repo_ref: string;
     physical_calls: number;
@@ -72,7 +80,9 @@ const names = [
 ];
 export default function Evaluation({ t }: { t: T }) {
   const [domain, pick] = useState("invoice"),
-    [split, select] = useState("test");
+    [split, select] = useState(
+      data.manifest?.test === "unrun" ? "development" : "test",
+    );
   const match = (r: { split: string; domain: string }) =>
     r.domain === domain && r.split === split;
   const rows = data.slices.filter(match);
@@ -84,6 +94,10 @@ export default function Evaluation({ t }: { t: T }) {
     x == null ? un : (100 * x).toFixed(1) + "%";
   const run = rows.find((x) => x.slice === "all" && x.arm === "B4");
   const failures = data.failures.filter(match);
+  const first = rows.find((r) => r.slice === "all" && r.arm === "B0");
+  const comparison = rows.filter((r) => r.slice === "all" && r.arm !== "B4");
+  const pilot = data.manifest?.test === "unrun";
+  const costs = Math.max(1, ...comparison.map((r) => r.calls));
   const repo = "https://github.com/GauravSRC/lekhaguard-patram/blob/main/";
   return (
     <main className="wrap results">
@@ -140,24 +154,37 @@ export default function Evaluation({ t }: { t: T }) {
         <aside className="run-note">
           <div>
             <strong>
-              {t("Recorded evaluation", "रिकॉर्ड किया गया मूल्यांकन")} ·{" "}
-              {data.manifest.test} · {data.manifest.repo_ref.slice(0, 10)}
+              {pilot
+                ? t(
+                    "Development and calibration · Held-out test pending",
+                    "विकास और अंशांकन · अंतिम परीक्षण शेष",
+                  )
+                : t("Recorded evaluation", "रिकॉर्ड किया गया मूल्यांकन")}{" "}
+              · {data.manifest.repo_ref.slice(0, 10)}
             </strong>
             <p>
-              {data.manifest.decoding_mode} ·{" "}
-              {t("Locked B4 rank limit", "B4 की तय सीमा")}{" "}
-              {data.manifest.thresholds[domain].B4} ·{" "}
+              {data.manifest.attempted_cases} / {data.manifest.planned_cases}{" "}
+              {t("cases attempted", "मामलों का प्रयास")} ·{" "}
               {data.manifest.physical_calls}{" "}
-              {t(
-                "physical calls across the benchmark. Times below include shared reads. Thresholds apply on the test split.",
-                "कुल मॉडल कॉल। नीचे समय में साझा पठन शामिल हैं। सीमाएँ परीक्षण पर लागू हैं।",
-              )}
+              {t("physical calls", "वास्तविक कॉल")} ·{" "}
+              {data.manifest.decoding_mode}
+            </p>
+            <p>
+              {t("Locked B4 policy", "तय B4 नीति")} ·{" "}
+              {data.manifest.thresholds[domain].B4 < 0
+                ? t(
+                    "Automatic acceptance disabled for invoices. Too few fields passed the label checks.",
+                    "बिल की स्वतः स्वीकृति बंद है। लेबल जाँच के लिए पर्याप्त मान नहीं मिले।",
+                  )
+                : t("Maximum risk rank", "अधिकतम जोखिम क्रम") +
+                  " " +
+                  data.manifest.thresholds[domain].B4}
             </p>
           </div>
           <a
             href={"/evidence/" + data.manifest.experiment_fingerprint + ".json"}
           >
-            {t("Full results", "पूर्ण परिणाम")} <ArrowUpRight />
+            {t("Run data", "परिणाम")} <ArrowUpRight />
           </a>
         </aside>
       )}
@@ -195,6 +222,41 @@ export default function Evaluation({ t }: { t: T }) {
           </div>
         ))}
       </div>
+      {run?.attempted && first ? (
+        <section className="card insight">
+          <div>
+            <small>{t("SINGLE PASS", "पहला पठन")}</small>
+            <h2>
+              {first.extracted} / {first.supported}{" "}
+              {t("supported values matched", "समर्थित मान सही")}
+            </h2>
+            <p>
+              {domain === "invoice"
+                ? t("Unsupported answers accepted", "बिना प्रमाण के स्वीकृत मान") +
+                  " · " +
+                  first.false_accept +
+                  " / " +
+                  first.unsupported
+                : t(
+                    "Only annotated receipt fields are scored.",
+                    "केवल दर्ज फ़ील्ड गिने जाते हैं।",
+                  )}
+            </p>
+          </div>
+          <div>
+            <small>{t("ADAPTIVE REREAD", "चयनित पुनर्पठन")}</small>
+            <h2>
+              {run.correct} / {run.attempted_fields}{" "}
+              {t("correct and accepted", "सही और स्वीकृत")}
+            </h2>
+            <p>
+              {run.review} {t("for review", "समीक्षा के लिए")} · {run.abstain}{" "}
+              {t("abstentions", "अनुत्तरित")} · {run.auto_docs}{" "}
+              {t("automatic documents", "स्वतः स्वीकृत दस्तावेज़")}
+            </p>
+          </div>
+        </section>
+      ) : null}
       {run?.attempted ? (
         <details className="run-note breakdown">
           <summary>
@@ -287,14 +349,27 @@ export default function Evaluation({ t }: { t: T }) {
                 return (
                   <tr key={n}>
                     <td>
-                      <b>B{i}</b> {n}
+                      <b>B{i}</b>{" "}
+                      {i === 4 && split !== "test"
+                        ? t("Before calibration", "अंशांकन से पहले")
+                        : n}
                     </td>
                     <td>{r?.attempted ? r.correct + " / " + r.accept : un}</td>
-                    <td>{pc(r?.accuracy)}</td>
+                    <td>
+                      {r?.attempted && !r.accept
+                        ? t("Undefined", "अपरिभाषित")
+                        : pc(r?.accuracy)}
+                    </td>
                     <td>{pc(r?.coverage)}</td>
                     <td>{r?.attempted ? r.review + " / " + r.abstain : un}</td>
                     <td>{r?.attempted ? r.calls : un}</td>
-                    <td>{r?.attempted ? r.model_ms + " ms" : un}</td>
+                    <td>
+                      {r?.attempted
+                        ? (r.model_ms / 1000).toLocaleString("en-US", {
+                            maximumFractionDigits: 1,
+                          }) + " s"
+                        : un}
+                    </td>
                   </tr>
                 );
               })}
@@ -303,7 +378,7 @@ export default function Evaluation({ t }: { t: T }) {
         </div>
         <p>
           {t(
-            "Coverage is conditional on attempted cases. All fixtures and human edits are excluded. First passes are shared. Read time includes processing and excludes queue and model load. Only test results use frozen thresholds.",
+            "Coverage uses scored fields on attempted cases. First reads are shared. Calls and time show each policy separately. B4 repeats B3 here until held-out testing applies the lock. Human edits never change scores.",
             "कवरेज प्रयास किए मामलों पर आधारित है। नमूने और मानव बदलाव बाहर हैं। पहला पठन साझा है।",
           )}
         </p>
@@ -314,7 +389,7 @@ export default function Evaluation({ t }: { t: T }) {
             <h2>
               {i
                 ? t("Stress slices & failures", "कठिन उदाहरण")
-                : t("Risk, coverage & cost", "जोखिम, कवरेज और लागत")}
+                : t("Calls by method", "विधि के अनुसार कॉल")}
             </h2>
             {!run?.attempted ? (
               <>
@@ -352,10 +427,22 @@ export default function Evaluation({ t }: { t: T }) {
               </>
             ) : (
               <>
-                <img
-                  alt="Risk coverage and compute curves"
-                  src={"/evidence/" + domain + "-" + split + ".png"}
-                />
+                {comparison.map((r, i) => (
+                  <div className="costbar" key={r.arm}>
+                    <span>
+                      {r.arm} · {names[i]}
+                    </span>
+                    <div>
+                      <i style={{ width: (100 * r.calls) / costs + "%" }} />
+                    </div>
+                    <strong>{r.calls}</strong>
+                  </div>
+                ))}
+                <p>
+                  {t("Adaptive vs uniform", "चयनित और समान पठन")} ·{" "}
+                  {comparison[3]?.calls} / {comparison[2]?.calls}{" "}
+                  {t("calls", "कॉल")}
+                </p>
                 <p>
                   B4 · {t("Accepted / planned", "स्वीकार / योजना")}{" "}
                   {pc(run.planned_coverage)}
@@ -373,8 +460,8 @@ export default function Evaluation({ t }: { t: T }) {
                 "CORD v2 · इंडोनेशियाई रसीदें",
               )
             : t(
-                "Target pilot · 30 independent test sources · 3 unseen layouts",
-                "30 स्वतंत्र परीक्षण स्रोत · 3 नए लेआउट",
+                "Paired invoices · Layouts separated across splits",
+                "हर समूह में अलग बिल प्रारूप",
               )}
         </span>
         <a
