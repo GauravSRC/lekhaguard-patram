@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Protocol
 from time import perf_counter
 from . import diagnostics as diag
-from .wire import prompt as prompt, Request, allowed
+from .wire import prompt as prompt, allowed, FREE, GRAMMAR, settings
 
 from PIL import Image
 
@@ -88,7 +88,9 @@ class PatramReader:
                 tokenize=False,
                 add_generation_prompt=True,
             )
-            if rendered.count("<|image|>") != 1:
+            if rendered.count("<|image|>") != 1 or rendered.index(
+                "<|image|>"
+            ) > rendered.index(str(question)):
                 raise Unavailable("Unexpected Patram image template")
         with diag.phase("input_tensors"):
             batch = self.processor(
@@ -121,16 +123,25 @@ class PatramReader:
         import torch
 
         self.last_tensors = None
+        self.last_decode = {
+            "mode": getattr(prompt, "mode", FREE),
+            "sample": False,
+            "beams": 1,
+            "limit": max_tokens,
+        }
         start = perf_counter()
         with torch.inference_mode():
             inputs = self.inputs(image, prompt)
             used = inputs["input_ids"].shape[1]
             opts = {}
             with diag.phase("json_constraint", batch=inputs):
-                if isinstance(prompt, Request):
+                if self.last_decode["mode"] == GRAMMAR:
                     opts["prefix_allowed_tokens_fn"] = allowed(
-                        self.grammar, prompt.targets
+                        self.grammar, prompt.targets, prompt.version
                     )
+                    self.last_decode.update(settings(opts["prefix_allowed_tokens_fn"]))
+                elif self.last_decode["mode"] != FREE:
+                    raise Unavailable("Unknown decoding mode")
             ready = perf_counter()
             with diag.phase("generate", batch=inputs):
                 output = self.model.generate(
@@ -148,6 +159,11 @@ class PatramReader:
                 size = suffix.shape[1]
                 eos = self.model.generation_config.eos_token_id
                 stops = [eos] if isinstance(eos, int) else eos or []
+                self.last_decode.update(
+                    eos=stops,
+                    output_head=getattr(self.grammar, "vocab_size", None),
+                    last_id=int(suffix[0, -1]) if size else None,
+                )
                 truncated = size >= max_tokens and int(suffix[0, -1]) not in stops
                 text = self.processor.post_process_image_text_to_text(suffix)[0].strip()
                 return Generation(
@@ -234,7 +250,13 @@ def load_reader(precision: str) -> PatramReader:
 
         # The Patram embedding has extra image IDs outside the output head.
         size = model.lm_head.out_features
-        if processor.tokenizer.eos_token_id not in model.generation_config.eos_token_id:
+        stops = model.generation_config.eos_token_id
+        if (
+            size != 100278
+            or not isinstance(stops, list)
+            or set(stops) != {100257, 100265}
+            or processor.tokenizer.eos_token_id not in stops
+        ):
             raise Unavailable("EOS configuration mismatch")
         grammar = build_token_enforcer_tokenizer_data(
             processor.tokenizer, vocab_size=size

@@ -6,7 +6,7 @@ from time import perf_counter
 
 from .contracts import KEYS, MONEY, REQUIRED, Check, FieldResult, Read, Result
 from . import diagnostics as diag
-from .wire import parse, prompt
+from .wire import parse, prompt, payload, PLAIN, COMPACT
 from .patram import JournalMismatch
 from PIL import ImageOps
 
@@ -98,6 +98,8 @@ def read(
     raw=None,
     repeat=False,
     selection="initial",
+    request=None,
+    plain_answers=None,
 ):
     size = list(image.size)
     if crop:
@@ -123,11 +125,10 @@ def read(
     )
     start = perf_counter()
     phase = "generate"
-    excerpt = None
+    excerpt = out = None
+    request = request or prompt(keys, domain, bool(crop), repeat)
     try:
-        out = reader.generate(
-            image, prompt(keys, domain, bool(crop), repeat), max_tokens
-        )
+        out = reader.generate(image, request, max_tokens)
         r.input_tokens, r.output_tokens = out.input_tokens, out.output_tokens
         r.preprocessing_ms, r.generation_ms, r.decode_ms = (
             out.preprocessing_ms,
@@ -142,15 +143,20 @@ def read(
             raise ValueError("non_answer_text")
         if not out.text:
             raise ValueError("empty_suffix")
-        phase = "json_parse"
-        excerpt = out.text
-        obj = json.loads(
-            out.text,
-            object_pairs_hook=unique,
-            parse_constant=lambda _: (_ for _ in ()).throw(ValueError("non_finite")),
-        )
-        phase = "schema_validation"
-        r.answer = parse(obj, keys)
+        if request.version == PLAIN:
+            plain_answers.append(out.text)
+        else:
+            phase = "json_parse"
+            excerpt = out.text
+            obj = json.loads(
+                payload(out.text) if request.version == COMPACT else out.text,
+                object_pairs_hook=unique,
+                parse_constant=lambda _: (_ for _ in ()).throw(
+                    ValueError("non_finite")
+                ),
+            )
+            phase = "schema_validation"
+            r.answer = parse(obj, keys, request.version)
     except (JournalMismatch, TimeoutError):
         raise
     except Exception as exc:
@@ -163,9 +169,18 @@ def read(
             "suffix_decode": "decode_failure",
         }.get(r.failure_phase, "provider_failure")
     engine = getattr(reader, "reader", reader)
+    r.elapsed_ms = getattr(reader, "last_ms", round((perf_counter() - start) * 1000))
+    diag.capture(
+        engine,
+        image,
+        request,
+        max_tokens,
+        r,
+        out,
+        [k for k in keys if r.answer and observation(r, k, domain) == "valid"],
+    )
     if hasattr(engine, "last_tensors"):
         engine.last_tensors = None
-    r.elapsed_ms = getattr(reader, "last_ms", round((perf_counter() - start) * 1000))
     return r
 
 
@@ -250,8 +265,6 @@ def _decide(digest, domain, reads, prov):
             for _, a in observations
         ):
             reasons.append("instruction_in_evidence")
-        if any(a.value not in a.context for _, a in observations):
-            reasons.append("missing_context")
         reasons += sorted({r.error for r in relevant if r.error})
         idx = next(i for i, r in enumerate(relevant) if r is chosen)
         recovered = bool(

@@ -4,6 +4,7 @@ import json
 import os
 import re
 import traceback
+from hashlib import sha256
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
@@ -44,6 +45,8 @@ def start(out, c, stage, invocation):
         dict(
             out=out / "diagnostics" / stage / invocation,
             meta=dict(**identity, stage=stage, invocation_id=invocation),
+            runtime=c.get("runtime", {}),
+            reads=0,
             count=0,
             last=None,
         )
@@ -97,16 +100,6 @@ def record(phase, exc, *, batch=None, excerpt=None):
         ]
     if batch is not None:
         detail["tensors"] = tensors(batch)
-    # Only failed smoke JSON can include a short, screened prefix of the final answer.
-    if (
-        s["meta"]["stage"] == "smoke"
-        and isinstance(excerpt, str)
-        and excerpt.lstrip().startswith("{")
-        and not HIDDEN.search(excerpt)
-        and not SENSITIVE.search(excerpt)
-        and clean(excerpt) != "[omitted]"
-    ):
-        detail["answer_prefix"] = clean(excerpt)[:200]
     folder = s["out"]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{s['count']:04d}.json").write_text(
@@ -122,3 +115,69 @@ def phase(name, **details):
     except Exception as exc:
         record(name, exc, **details)
         raise
+
+
+def capture(engine, image, request, limit, read, response, usable):
+    """Only the private diagnostic archive contains final suffixes and previews."""
+    s = _session.get()
+    if not s or s["meta"]["stage"] not in {"probe", "smoke"}:
+        return
+    s["reads"] += 1
+    if s["reads"] > 12:
+        raise ValueError("diagnostic_call_cap")
+    dest = s["out"] / "reads"
+    dest.mkdir(exist_ok=True, parents=True)
+    rgb = image.convert("RGB")
+    digest = sha256(rgb.tobytes()).hexdigest()
+    preview = dest / (digest + ".png")
+    if not preview.exists():
+        rgb.thumbnail((1024, 1024))
+        rgb.save(preview)
+    text = response.text if response else None
+    # A failed decode has no answer. Never retain reasoning, signed URLs or secrets.
+    safe = (
+        text
+        and not HIDDEN.search(text)
+        and not SENSITIVE.search(text)
+        and all(
+            not os.environ.get(key) or os.environ[key] not in text
+            for key in (
+                "HF_TOKEN",
+                "HUGGING_FACE_HUB_TOKEN",
+                "SUPABASE_SERVICE_ROLE_KEY",
+                "GITHUB_TOKEN",
+            )
+        )
+    )
+    detail = dict(
+        **s["meta"],
+        runtime=s["runtime"],
+        index=s["reads"],
+        selection=read.selection,
+        rgb_sha256=digest,
+        dimensions=list(image.size),
+        crop=read.crop,
+        prompt=clean_prompt(str(request)),
+        prompt_sha256=sha256(request.encode()).hexdigest(),
+        version=request.version,
+        mode=request.mode,
+        limit=limit,
+        decode=getattr(engine, "last_decode", {}),
+        tensors=tensors(getattr(engine, "last_tensors", None) or {}),
+        input_tokens=read.input_tokens,
+        output_tokens=read.output_tokens,
+        timings={k: v for k, v in read.model_dump().items() if k.endswith("_ms")},
+        error=read.error,
+        phase=read.failure_phase,
+        parsed=read.answer is not None,
+        usable=usable,
+        final_answer=text[:4096] if safe else None,
+        clipped=bool(safe and len(text) > 4096),
+    )
+    (dest / f"{s['reads']:02d}.json").write_text(
+        json.dumps(detail, indent=2), encoding="utf8"
+    )
+
+
+def clean_prompt(text):
+    return "[omitted]" if HIDDEN.search(text) or SENSITIVE.search(text) else text[:2048]
