@@ -1,162 +1,169 @@
 {
-  "schema_version": 2,
-  "built_utc": "2026-12-26T18:18:10.122136+00:00",
-  "scope": "Engineering review preview and real Kaggle diagnostics. No scored predictions.",
-  "tested_source_sha": "e0d7eb027a1251fa4f80e67ab5fab0180f1e3444",
+  "schema_version": 3,
+  "built_utc": "2026-12-27T09:36:22.486470+00:00",
+  "scope": "Development failure and review demonstration. No benchmark results or live reader.",
   "evaluated_code_sha": null,
   "evaluated_run": null,
-  "diagnostic_code_sha": "d9a6e6726e9e335a2ee234d436b71baebe58d0d4",
-  "deployment_source_sha": "e0d7eb027a1251fa4f80e67ab5fab0180f1e3444",
-  "implementation_sha": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
-  "implementation_ci": "https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51986669909",
-  "deployment_ci": "https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51987783169",
-  "kaggle_diagnostic": {
-    "run": "260742da7a2f9c797158839afc5ba4cc3212f1c4522d3dcef5ef2033681f7ac0",
-    "source_sha": "d9a6e6726e9e335a2ee234d436b71baebe58d0d4",
-    "archive_sha256": "0ede7bcf451b33ee17147a05ad1d771e36d464ab558291af575c81bdfb15be18",
+  "tested_source_sha": "cf6512f3afd3b20f333a412400a6095f1a1923ff",
+  "deployment_source_sha": "cf6512f3afd3b20f333a412400a6095f1a1923ff",
+  "implementation_sha": "75f1caf6b2abf62296ec1990f6f1fe634bf9379f",
+  "diagnostic_code_sha": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+  "diagnostic_run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+  "smoke_invocation": "6d312aa31af345b8ba9d19946de2dbf1",
+  "diagnostic": {
+    "run": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
+    "invocation": "6d312aa31af345b8ba9d19946de2dbf1",
+    "source_sha": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
+    "archive_sha256": "3fd8f94ef57196454be4c5f802d0551a5088c6fc7afd2bafb3ee2b37ed72916b",
     "precision": "nf4_fp16",
     "device": "Tesla T4",
-    "peak_bytes": 7109345280,
     "planned": 420,
     "pages": 432,
     "benchmark_attempts": 0,
-    "smoke_calls": 4,
-    "smoke_errors": [
-      "malformed_json",
-      "malformed_json",
-      "malformed_json",
-      "malformed_json"
-    ],
+    "smoke_calls": 3,
+    "parsed": 3,
+    "ambiguous": 11,
+    "usable": 0,
+    "reason": "Smoke blocked - insufficient_invoice_signal",
     "output_tokens": [
-      65,
-      36,
-      65,
-      36
+      72,
+      14,
+      21
     ],
-    "load_ms": 48890
+    "input_tokens": [
+      2583,
+      2136,
+      2089
+    ],
+    "generation_ms": [
+      10524,
+      3163,
+      3486
+    ],
+    "load_ms": 36665,
+    "peak_bytes": 7781769216
   },
   "website": {
     "url": "https://lekhaguard-patram.vercel.app/demo",
     "evaluation": "https://lekhaguard-patram.vercel.app/evaluation",
-    "deployment": "dpl_DEsPfUB6UbUF6HQZXGe1QaJn6fih",
+    "deployment": "dpl_6whZSfWege5CQpt5qvb8AXdA9hg2",
     "provider": "Vercel Hobby",
     "modes": [
-      "engineering fixtures",
-      "historical smoke diagnostic"
-    ]
+      "recorded development abstention",
+      "labeled fixtures"
+    ],
+    "live": false
   },
-  "model_access": "granted",
-  "legacy_adapter_load": "verified",
-  "revised_gpu_smoke": "unverified",
-  "locked_evaluation": "not_run",
-  "live_deployment": {
-    "status": "unavailable",
-    "url": null,
-    "reason": "No verified evaluation lock or hosted smoke",
-    "embedded_uploads": false
+  "ci": {
+    "probes": 52087368302,
+    "implementation": 52087733466,
+    "review": 52088541387
   },
-  "commands": [
-    {
-      "command": "python -m pytest -q",
-      "result": "31 passed"
-    },
-    {
-      "command": "python scripts/contracts.py and git diff --exit-code -- packages/contracts",
-      "result": "matched"
-    },
-    {
-      "command": "python scripts/export_notebook.py --ref 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
-      "result": "exported and validated, 13 code cells"
-    },
-    {
-      "command": "python scripts/inspect_run.py PATH_TO_SUPPLIED_ZIP",
-      "result": "preflight and prepare completed, smoke blocked, 0/420 attempted"
-    },
-    {
-      "command": "python scripts/evaluate.py --mode replay --run-dir TRUSTED_FOLDER",
-      "result": "original diagnostic commit reproduced metrics, no predictions"
-    },
-    {
-      "command": "npm run check, npm run lint, npm test, npm run build in apps/web",
-      "result": "passed including five web and local Postgres tests"
-    },
-    {
-      "command": "python scripts/browser.py --base https://lekhaguard-patram.vercel.app",
-      "result": "desktop and mobile passed on rerun. One earlier mobile hydration timeout"
-    },
-    {
-      "command": "python scripts/submission.py",
-      "result": "2-page PDF and 7-slide PDF/pptx. PDF visuals inspected, editable geometry checked"
-    },
-    {
-      "command": "uv pip compile spaces/patram/requirements.txt --python-version 3.12 --python-platform x86_64-unknown-linux-gnu",
-      "result": "resolved only"
-    }
+  "checks": [
+    "34 Python tests passed at the implementation pin. CI checked schema generation.",
+    "CPU check with pinned Patram tokenizer and processor, dummy pairs and compact responses, both EOS and output head bounds. No model weights.",
+    "Real GitHub checkout, preserved old checkout, blocked CPU preflight and both partial archives verified from the exported notebook.",
+    "24 supplied evidence-receipt entries, matching notebook invocation and private diagnostic archive, 420 cases and 432 page occurrences.",
+    "python scripts/replay_smoke.py matched page, region, abstention and all 11 observations.",
+    "npm run check, npm run lint, npm test (5 passed), npm run build.",
+    "python scripts/browser.py --base https://lekhaguard-patram.vercel.app --record passed desktop and mobile, reduced motion, Hindi, correct source bytes, reread, reviewed history and formula-safe export.",
+    "Rendered 2 write-up pages and 7 pitch slides. Checked 7 editable slide boundaries. All screenshots below 3 MB.",
+    "FFmpeg verified 77.88 s silent preview of an abstention, simulated human review, fixture and unmeasured evaluation."
   ],
-  "preview": {
-    "file": "review-preview.mp4",
-    "seconds": 59.28,
-    "source": "Production engineering fixtures",
-    "audio": false,
-    "final": false
-  },
-  "artifact_files": {
-    "writeup.pdf": {
-      "bytes": 151108,
-      "sha256": "1e76d0f1fb1d22ba0273dbe2d980ada71673a44e754c8e7685fa511e17f3501b"
+  "limitations": [
+    "No GPU run of the compact reader or paired diagnostic yet.",
+    "No final test, calibrated policy, verified Space, hosted Supabase or submission."
+  ],
+  "assets": {
+    "submission/demo_script.md": {
+      "bytes": 2239,
+      "sha256": "cf885b4333a563f18f4be72d885e6bd1a7118cee3108c1853b19db2035ef1e45",
+      "built_utc": "2026-12-27T09:34:00.364096+00:00"
     },
-    "pitch.pdf": {
-      "bytes": 807839,
-      "sha256": "c8c26ca5c91eaa4dad47cf677759eb8d2f40df7a8bfeceda3b76f32c170a2ff0"
+    "submission/hackerearth_fields.md": {
+      "bytes": 2951,
+      "sha256": "93251ed1d6ea6cbbcd99ddc1a3078331f54f9f7362b4848ebd5347e304570afc",
+      "built_utc": "2026-12-27T09:35:42.787883+00:00"
     },
-    "pitch.pptx": {
-      "bytes": 678548,
-      "sha256": "bfda6dcd938521a855157882330812e425d26e856b6e1455e5a1c3c10ac44713"
+    "submission/pitch.pdf": {
+      "bytes": 594321,
+      "sha256": "5d3adc51e7c2e173058e4f6bf18ddc618a6320afdbcac345a7678c72648c7420",
+      "built_utc": "2026-12-27T09:34:14.006186+00:00"
     },
-    "review-preview.mp4": {
-      "bytes": 2633343,
-      "sha256": "4eb935775d1f6056add7746d77e7dea77249804711615ecf32c3aa409a97bd65"
+    "submission/pitch.pptx": {
+      "bytes": 603454,
+      "sha256": "764b0927c6abde93e097f509c60e9f5113cdafe63d7c6cef22e81928ef4bdd8b",
+      "built_utc": "2026-12-27T09:34:14.053092+00:00"
     },
-    "screenshots/evaluation.png": {
-      "bytes": 130709,
-      "sha256": "f25efd1bd5b976cab513c1453495cecf97162957b2a074fb74cf79323c3094c8"
+    "submission/review-preview.mp4": {
+      "bytes": 4438478,
+      "sha256": "3c76aa3379eed219181cca1bcd965479ebc22b9201b8b758a264e61e7a6c591d",
+      "built_utc": "2026-12-27T09:34:10.029028+00:00"
     },
-    "screenshots/export.png": {
+    "submission/screenshots/evaluation.png": {
+      "bytes": 142053,
+      "sha256": "809e0796b51290152b3707b9a6423aa9fe7ee40104e4758ed96b864e520ff499",
+      "built_utc": "2026-12-27T09:33:56.192233+00:00"
+    },
+    "submission/screenshots/export.png": {
       "bytes": 240051,
-      "sha256": "8fd53777eb4176076b34d26f9dfcccac97943adae865124391f30000e1a91f90"
+      "sha256": "8fd53777eb4176076b34d26f9dfcccac97943adae865124391f30000e1a91f90",
+      "built_utc": "2026-12-27T09:33:37.736341+00:00"
     },
-    "screenshots/flagged.png": {
-      "bytes": 149855,
-      "sha256": "41e101199a8f65eacc978aab61b4e2b6c95d6e95926a69af9645c441d94ace21"
+    "submission/screenshots/flagged.png": {
+      "bytes": 150006,
+      "sha256": "344ad6e5ca4a44c9394f6ccf9dd1228526f931842d71da88970dd82bf981d598",
+      "built_utc": "2026-12-27T09:33:20.811518+00:00"
     },
-    "screenshots/mobile.png": {
-      "bytes": 111335,
-      "sha256": "a422f3c6118d973fda0c935b2a80e29bd3a01338057e060c169e717dcde17ae9"
+    "submission/screenshots/human.png": {
+      "bytes": 157932,
+      "sha256": "6488e08e0abbe3b93400a5ade04d66b5f569367d81a1d72edcf45ef03271dec6",
+      "built_utc": "2026-12-27T09:33:03.009117+00:00"
     },
-    "screenshots/workbench.png": {
-      "bytes": 144848,
-      "sha256": "ca6b70e4e53f0cbd03bda23a314e21bac4c4837918034d65de1babd3cb4f528f"
+    "submission/screenshots/manual-review.png": {
+      "bytes": 228776,
+      "sha256": "39a3970e88497d90098378d54483020395fc6e9a0a8aed620edcd3a7b69c03bc",
+      "built_utc": "2026-12-27T09:32:56.416298+00:00"
+    },
+    "submission/screenshots/mobile.png": {
+      "bytes": 106941,
+      "sha256": "085dc6b1e82f2fa56de3f5ce04321e102d95b117119f79876447bd5d1a242096",
+      "built_utc": "2026-12-27T09:34:12.063117+00:00"
+    },
+    "submission/screenshots/recorded-smoke.png": {
+      "bytes": 143608,
+      "sha256": "9b59d7a06604ecf03411e84a2814e3b3c6e2336848acdaa8dddbeb63bd207ae2",
+      "built_utc": "2026-12-27T09:32:49.839901+00:00"
+    },
+    "submission/screenshots/reread.png": {
+      "bytes": 142705,
+      "sha256": "e103c2a480c176579285493bf1705a7ee83da970bea9b8e93ef0ba7c861196d3",
+      "built_utc": "2026-12-27T09:32:52.943912+00:00"
+    },
+    "submission/screenshots/workbench.png": {
+      "bytes": 144983,
+      "sha256": "dca08a64b6206c3cbe1584ea907d39e2ba8fa551c9ab548c87c8cdf79aaacf94",
+      "built_utc": "2026-12-27T09:33:15.110537+00:00"
+    },
+    "submission/writeup.pdf": {
+      "bytes": 150970,
+      "sha256": "6fd91caa3e39fde91cd342204b76b83496649dfdb20985150d1e08a546a56f6c",
+      "built_utc": "2026-12-27T09:34:13.216191+00:00"
     }
   },
   "exported_notebook": {
-    "bytes": 49666,
-    "sha256": "a6f98a716b91fe6bbc85c3734c3bc98d5869443e3f8f3807397eb9b108429d00"
+    "bytes": 52881,
+    "sha256": "8b40d3d6135e9766adb2dccd4d4fe0ba640af0636e7c11242d124b20ad0dd01f",
+    "built_utc": "2026-12-27T09:24:33.209600+00:00"
   },
-  "unverified": [
-    "GPU extraction with pairs-2",
-    "benchmarks and calibration",
-    "live ZeroGPU",
-    "hosted private isolation and physical retention",
-    "final video and submission"
-  ],
   "bundles": {
     "lekhaguard-source.zip": {
-      "bytes": 321119,
-      "sha256": "ef95bfdb9f1f75a1b89f07c7cc1d6108f108f84c745864e0b61ede69ad83bb24"
+      "bytes": 405773,
+      "sha256": "d0baa05a9a1a6b061b9f4b1923c5b3e6e776e86c444b56003ab45998c3e31132"
     },
     "lekhaguard-evidence.zip": {
-      "bytes": 918751,
-      "sha256": "8932100e61c1e8c9b07e176de7838487d895f45c76e5094387a0c31328613d24"
+      "bytes": 1673450,
+      "sha256": "595d4cdee7c6383bd9cd54bc82094ceb927cacbcf2f78693d0ea1ef7ab372128"
     }
   }
 }

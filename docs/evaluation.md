@@ -1,12 +1,30 @@
-# Evaluation protocol v2
+# Evaluation protocol v3
 
-The question is whether one targeted additional Patram call improves useful acceptance compared with one read, checks and uniform repetition. The first implementation loaded on Kaggle but all four development smoke calls failed structured validation. Zero benchmark attempts means no comparison, speedup or reliability claim. The [implementation](https://github.com/GauravSRC/lekhaguard-patram/tree/36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c) fixes the rules before new results exist.
+Can an uncertainty-triggered second read improve reliable acceptance compared with single and uniform reads at a common maximum cost? The [candidate implementation](https://github.com/GauravSRC/lekhaguard-patram/tree/75f1caf6b2abf62296ec1990f6f1fe634bf9379f) fixes the protocol before testing. No paired results exist.
+
+## Measured diagnostic history
+
+An earlier reader at d9a6e67 classified four answers as malformed. The parser combined syntax and schema failures. The supplied later notebook (2) and both ZIPs carry the same smoke invocation 6d312aa31af345b8ba9d19946de2dbf1 at 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c. All 24 receipt entries matched. The runtime loaded the model in 36,665 ms on one T4. CUDA peak allocation during smoke was 7,781,769,216 bytes.
+
+| Development input | Input tokens | Generated tokens | Generation ms | Unclear / requested |
+| --- | ---: | ---: | ---: | ---: |
+| Clean fictional invoice | 2,583 | 72 | 10,524 | 8/8 |
+| Invoice margin crop | 2,136 | 14 | 3,163 | 1/1 |
+| CORD receipt | 2,089 | 21 | 3,486 | 2/2 |
+
+The three document kinds were correct. All three replies parsed. Under pairs-2 an ambiguous empty value identifies the unclear branch. The original wire text is unavailable. The crop retained 90.0% of the page, including the total. The document decisions were both abstain. The importer excludes this run. There are no benchmark calls, predictions, thresholds or automatic documents. The public example uses the original development page and observations with replayed field reasons. It is excluded from the result collection.
+
+## Controlled comparison
+
+Before smoke, make at most 12 diagnostic calls in 12 minutes in the Kaggle notebook. Use three clean development layouts and white controls. Compare the unmasked identifier question, a short JSON request, the previous pairs prompt and the compact prompt. Each JSON pair uses identical text and pixels with the grammar off and on. The selected reader must supply a correct required field on each of three layouts. The blank may neither repeat an invoice ID in the plain control nor return values in the structured control. Record the result even if unsuccessful. Gold is accessed after generation. Compare valid parsing, usable formats and exact matches separately.
+
+Then require the original fresh three-call smoke. The invoice must match at least two required fields including ID or total. The actual crop and receipt each need a numeric candidate. This proves only basic functionality. The cost estimate uses only a successful smoke's measured output lengths and page times. At most 1,296 benchmark reads at the default cap, with probe and smoke separate. No estimate comes from the all-unclear run.
 
 ## Data and information available
 
 The [data card](data_card.md) specifies 120 fictional sources in 12 families, each paired with one stress case. Invoice cases split 120/60/60 by layout, CORD 40/40/100 by official split. The 420 cases span 432 pages. Each case contributes to all arms. Unknown CORD annotations contribute no scored fields. Erased synthetic amounts and unsupported documents have explicitly unsupported fields. The scorer treats automatic guesses on those fields as errors. English invoices and Indonesian receipts do not establish Hindi reading quality.
 
-The reader receives pixels, the requested keys and fixed instructions. The runtime does not receive OCR, gold boxes or reference labels. Image bytes, dimensions, prompt and token cap identify calls within the frozen experiment. Case order and split assignment do not change after a failure. The earlier Kaggle renderer and local renderer produced distinct hashes on identical case specifications. The importer checks all 420 cases against one complete preregistered set in configs/expected_splits.json or configs/kaggle_image_hashes.json. A new renderer needs review before publication.
+The reader receives pixels, the requested keys and fixed instructions. The runtime does not receive OCR, gold boxes or reference labels. Image bytes, dimensions, prompt, version, decoding mode and token cap identify calls within the frozen experiment. Case order and split assignment do not change after a failure. The earlier Kaggle renderer and local renderer produced distinct hashes on identical case specifications. The importer checks all 420 cases against one complete preregistered set in configs/expected_splits.json or configs/kaggle_image_hashes.json. A new renderer needs review before publication.
 
 ## What the arms do
 

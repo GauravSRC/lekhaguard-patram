@@ -2,13 +2,14 @@
 
 Evidence-first purchase-document review for small wholesalers. Track 3, Zero silent errors, [Patram Innovision](https://bharatgen.hackerearth.com/).
 
-**[Try the fixture workspace](https://lekhaguard-patram.vercel.app/demo)** · [Evaluation](https://lekhaguard-patram.vercel.app/evaluation) · [Earlier fixture recording](submission/fixture-walkthrough.mp4) · [Status](PROJECT_STATUS.md) · [Owner steps](MANUAL_STEPS.md)
+**[Review the recorded abstention](https://lekhaguard-patram.vercel.app/demo)** · [Evaluation](https://lekhaguard-patram.vercel.app/evaluation) · [Current walkthrough](submission/review-preview.mp4) · [Status](PROJECT_STATUS.md) · [Owner steps](MANUAL_STEPS.md)
 
-A bookkeeper comparing a purchase bill with a proposed record can inspect the supplier, invoice ID, issue date and printed total, check amounts, and approve a reviewed export. In the default example INR 17,000 is cash tendered. The printed grand total is INR 16,520. Choose **Review value**, select 16520.00, record why, save and export. The other examples show a clean bill and an obscured identifier. The highlighted regions are part of the illustrative fixture.
+A wholesaler's bookkeeper needs the printed grand total. The default example opens the actual fictional invoice used on Kaggle. Select Grand total and **Show reread area**. The model supplied no amount. A reviewer can enter the printed value, record a reason, then resolve the remaining fields and approve an export. The Inbox also contains separate illustrative fixtures, including one with competing amounts.
 
-**Current evidence.** Patram 1.5 loaded on one Tesla T4 with NF4 and FP16. The [first smoke](apps/web/app/generated/preflight.json) returned tokens on four calls. All four failed structured validation. The older parser merged syntax and schema errors. Benchmark attempts were 0/420. The workspace uses labeled fixtures and live uploads remain off. Neither accuracy nor an improvement from rereading has been established.
+**What happened on Kaggle**
+The [earlier smoke](apps/web/app/generated/legacy-smoke.json) failed structured validation four times. In the [later run](apps/web/public/evidence/development-smoke.json), all three responses parsed. Patram marked all 11 observations unclear. Both documents were withheld. No benchmark cases ran (0/420). No locked policy, accepted accuracy, coverage, speedup or working live upload has been established. The candidate compact reader still needs a controlled GPU run.
 
-![Real browser capture of the flagged engineering example](submission/screenshots/flagged.png)
+![Development smoke with all fields withheld](submission/screenshots/recorded-smoke.png)
 
 ## What is being tested
 
@@ -24,7 +25,7 @@ Kaggle prepared 420 cases spanning 432 pages. Smoke is separate from benchmark a
 
 ## Run the review app
 
-Use Node 22 and Python 3.12. The fixture journey needs no account or environment variables.
+Use Node 22 and Python 3.12. Reviewing saved examples requires no account or environment variables.
 
 ~~~sh
 cd apps/web
@@ -44,12 +45,15 @@ From the repository root create a virtual environment and activate it. On Window
 
 ~~~sh
 python -m pip install -e ".[dev]"
+python scripts/replay_smoke.py
 python -m pytest -q
 python -m playwright install chromium
 python scripts/browser.py --base http://localhost:3000
 ~~~
 
-CPU tests include a labeled fake reader confined to temporary test directories. PGlite runs the migration against two simulated auth identities. The web app was also exercised against the deployed fixture site.
+The replay command verifies the public smoke report, page digest, crop, ambiguous observations and abstention. The original raw decoded suffixes were never stored. The program replays field explanations from the parsed reads. It cannot recover missing values or produce evaluation metrics.
+
+CPU tests include a labeled fake reader confined to temporary test directories. PGlite runs the migration against two simulated auth identities. The web app was also exercised against the public workspace.
 
 To regenerate the public inputs with Internet access and several GB of free temporary storage, run
 
@@ -59,21 +63,21 @@ python -c "from pathlib import Path; from lekhaguard.data import prepare; print(
 
 ## Kaggle and reproduction
 
-[Run instructions](MANUAL_STEPS.md) · [Evaluation](docs/evaluation.md). Export from commit 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c. Leave the test switches off until the policy is frozen.
+[Run instructions](MANUAL_STEPS.md) · [Evaluation](docs/evaluation.md). Export the candidate from commit 75f1caf6b2abf62296ec1990f6f1fe634bf9379f. Leave the test switches off until the policy is frozen.
 
 ~~~sh
-python scripts/export_notebook.py --ref 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c
+python scripts/export_notebook.py --ref 75f1caf6b2abf62296ec1990f6f1fe634bf9379f
 python scripts/inspect_run.py PATH_TO_EVIDENCE_ZIP
 python scripts/evaluate.py --mode replay --run-dir TRUSTED_RUN_FOLDER
 python scripts/evaluate.py --mode fresh --config configs/eval_frozen.yaml
-python scripts/import_kaggle_results.py PATH_TO_EVIDENCE_ZIP --repo-ref 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c --precision nf4_fp16
+python scripts/import_kaggle_results.py PATH_TO_EVIDENCE_ZIP --repo-ref 75f1caf6b2abf62296ec1990f6f1fe634bf9379f --precision nf4_fp16
 ~~~
 
-Replay works on CPU with recorded predictions. Fresh inference needs a clean checkout, authorized model access and a compatible CUDA installation. The owner runs experiments on Kaggle. The public importer requires a complete locked evaluation. Rebuild and verify the website after import. Generate review assets with python scripts/submission.py and python scripts/package.py.
+For a future complete evaluation, the separate scoring replay works on CPU with recorded predictions. Fresh inference needs a clean checkout, authorized model access and a compatible CUDA installation. The owner runs experiments on Kaggle. The public importer requires a complete locked evaluation. Rebuild and verify the website after import. Generate review assets with python scripts/submission.py and python scripts/package.py.
 
 ## Architecture and privacy
 
-- apps/web is Next.js, TypeScript, Tailwind and Motion. packages/contracts holds versioned schemas, currently v2.
+- apps/web is Next.js, TypeScript, CSS and Motion. packages/contracts holds versioned schemas, currently v2.
 - python/lekhaguard shares pixel-only rendering, Pydantic validation, checks, crop selection, rule ranking, scoring and experiment locks between Kaggle and the proposed Space.
 - The optional backend uses authenticated private Supabase storage and a Gradio Space. The file goes straight to storage. An opaque ticket starts a bounded job and the browser polls its own protected record. See [deployment guide](docs/deployment.md) and .env.example. The hosted backend is unverified.
 - Accept only fictional or authorized public material. Never upload real identity, bank or medical records. PDF, PNG and JPEG are limited to 10 MB. The renderer supports five pages and the proposed native demo accepts one page. The configured storage design uses expiry and a separately scheduled cleanup. No service keys belong in the client or notebook.

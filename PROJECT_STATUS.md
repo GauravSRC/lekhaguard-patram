@@ -1,17 +1,15 @@
-# LekhaGuard handoff · 26 December 2026
+# State on 27 December 2026
 
-**Current release** · [Workspace](https://lekhaguard-patram.vercel.app/demo) and [evaluation](https://lekhaguard-patram.vercel.app/evaluation) were deployed from e0d7eb027a1251fa4f80e67ab5fab0180f1e3444 on Vercel Hobby. The website shows clearly labeled engineering fixtures, downloadable fictional input and the first Kaggle diagnostic. The recorded results collection remains empty. Live reading is unavailable.
+**Scientific release blocked.** The Kaggle files document an abstention on a clear fictional invoice. The [workspace](https://lekhaguard-patram.vercel.app/demo) replays that development case with separate manual edits and labeled fixtures. The [evaluation view](https://lekhaguard-patram.vercel.app/evaluation) reports the failed smoke. Live inference remains unavailable.
 
-## Issue checklist
+| Evidence | Status |
+| --- | --- |
+| Historical reader d9a6e67 | Four calls failed structured validation |
+| Reader 36f4c52 | Preflight and preparation completed. All 3 replies parsed. 0/11 observations usable. Benchmark attempts 0/420 |
+| Candidate 75f1caf6b2abf62296ec1990f6f1fe634bf9379f | Controlled matrix, compact protocol and token checks implemented. Pending Kaggle GPU verification |
+| Website cf6512f3afd3b20f333a412400a6095f1a1923ff | Source page, actual reread crop, replayed abstention, revision history and safe export |
+| Calibration and test | No lock, no test exposure and no measured comparison |
+| Serving | A verified free account meets published age and email criteria. Provisioning and compatibility remain unverified. No approved policy is available to package |
+| Submission | Draft only. No feedback, customer validation or form submission |
 
-- **Confirmed** · The supplied ZIP from d9a6e6726e9e335a2ee234d436b71baebe58d0d4 verifies gated access, T4 load at cuda:0 with NF4, preparation of 420 cases across 432 pages and four development calls returning token counts 65/36/65/36. All four were reported as malformed_json. Both inputs were invoices. CPU replay at the original code revision matched the saved metrics. The v2 publication gate rejected the diagnostic archive. No benchmark predictions, calibration, authorized test or measured accuracy. See the [sanitized summary](apps/web/app/generated/preflight.json).
-- **Unresolved** · That category covered both JSON syntax and schema failures. The raw decoded suffix is absent. Temperature warnings, CUDA drivers and model permissions have no demonstrated causal role.
-- **Implemented** · The [frozen v2 implementation](https://github.com/GauravSRC/lekhaguard-patram/commit/36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c) adds constrained JSON, distinct phase diagnostics, development invoice/receipt/crop checks, evidence attribution and bounded margin trimming. It records runtime identity and per-call costs, refuses unsupported calibration, verifies complete locks and receipt hashes, and keeps private diagnostics out of public import.
-- **Checked** · [Implementation CI](https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51986669909) and [website CI](https://github.com/GauravSRC/lekhaguard-patram/actions/runs/51987783169) passed. Local checks cover 31 Python tests, five web/database tests, lint, type checking and production build. The reviewed processor and tokenizer accepted the CPU tensor and constrained token tests. No model weights were run locally. Production desktop and mobile review, CSV/JSON download, sample input, language, theme and reduced motion passed on rerun. One earlier mobile hydration check timed out.
-- **External verification** · No connected Kaggle session or Kaggle API credentials were available locally. Run [the exported notebook](MANUAL_STEPS.md). Keep the same session for full mode. The native Space needs a verified evaluation and its frozen policy. Eligibility checks and Linux dependency resolution do not prove hosted inference. Supabase remains optional and disabled. Local Postgres tests cannot verify hosted identities, storage or physical deletion.
-
-## Continuation after Kaggle
-
-Use `python scripts/inspect_run.py .local/kaggle/incoming/lekhaguard_evidence.zip` first. If blocked, inspect the private diagnostic archive and retain that invocation separately. Do not promote partial data. For a complete result run `python scripts/import_kaggle_results.py .local/kaggle/incoming/lekhaguard_evidence.zip --repo-ref 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c --precision nf4_fp16`. Review labels, logs and replayed metrics. Verify the B3 examples are source-linked. Maintain separate provenance for live B4.
-
-Use [deployment instructions](docs/deployment.md), redeploy the site through the verified project, test the public alias and capture the actual model workflow. Regenerate the brief, pitch and checks. The current walkthrough is a dated engineering preview. A final model video, the public URL and owner submission remain outstanding. No user feedback was fabricated or competition form submitted. Check [commit counts](COMMIT_PLAN.md) before each change.
+Use [the next-run guide](MANUAL_STEPS.md). The public evidence has a [deterministic development replay](scripts/replay_smoke.py). Source and policy revisions belong to the individual run. Presentation changes do not change those revisions.

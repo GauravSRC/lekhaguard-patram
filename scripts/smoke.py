@@ -15,8 +15,8 @@ if __name__ == "__main__":
         cache_dir="outputs/cache",
     )
     failed = False
-    for stage in ("preflight", "prepare", "smoke", "report", "export"):
-        if failed and stage in ("prepare", "smoke"):
+    for stage in ("preflight", "prepare", "probe", "smoke", "report", "export"):
+        if failed and stage in ("prepare", "probe", "smoke"):
             continue
         c["execution"] = dict(
             stage=stage, invocation_id=uuid.uuid4().hex, run_locked_test=False

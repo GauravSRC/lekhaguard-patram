@@ -1,8 +1,8 @@
-# HackerEarth entry draft
+# HackerEarth entry for owner review
 
 **Title**
 
-LekhaGuard — Purchase invoices with evidence for every decision
+LekhaGuard | Review purchase invoices against the printed page
 
 **Theme**
 
@@ -10,21 +10,26 @@ Track 3 · Zero silent errors
 
 **Description**
 
-A bookkeeper needs the printed grand total even when a plausible competing amount is easier to read. LekhaGuard presents the source beside each decision, keeps conflicting observations visible and records corrections before CSV or JSON export. The interface supports English and Hindi.
+A small wholesaler's bookkeeper needs the actual invoice total, even when a nearby amount looks just as plausible. LekhaGuard puts each proposed field beside its source page. A reviewer can inspect a second read, resolve or defer a field, explain a correction and approve a CSV or JSON snapshot. Original observations stay visible and separate from human changes. The review interface supports English and Hindi.
 
-Patram 1.5 reads page images. The study compares one pass, rule checks, uniform repetition and targeted rereading with a separate calibration split. The fixed plan covers 120 fictional invoices, 120 linked stress cases and 180 CORD receipts. An early Kaggle test loaded Patram on one T4 and returned tokens on four reads. None passed structured validation. The revised reader awaits GPU verification. No benchmark performance is claimed. The current public review workflow uses engineering fixtures. Live uploads are disabled.
+Patram 1.5 is the sole document reader. The experiment compares a single pass, rules, uniform repetition, uncertainty-triggered rereading and a calibrated acceptance threshold. It shares initial reads and counts extra calls. The frozen plan covers 120 fictional source bills, 120 paired stress variants and 180 CORD receipts.
+
+The current demo opens a real development failure. On Kaggle all three responses parsed, yet all 11 observations were unclear. The 420-case evaluation was blocked before inference. No accuracy, coverage or time savings are claimed. Live uploads are unavailable. A controlled development comparison is ready for GPU verification.
 
 **Links**
 
-- [Workspace](https://lekhaguard-patram.vercel.app/demo)
-- [Evaluation and diagnostic](https://lekhaguard-patram.vercel.app/evaluation)
+- [Review workspace](https://lekhaguard-patram.vercel.app/demo)
+- [Evaluation](https://lekhaguard-patram.vercel.app/evaluation)
 - [Source](https://github.com/GauravSRC/lekhaguard-patram)
-- [Current silent engineering preview](https://github.com/GauravSRC/lekhaguard-patram/blob/main/submission/review-preview.mp4)
-- [Earlier fixture recording](https://github.com/GauravSRC/lekhaguard-patram/blob/main/submission/fixture-walkthrough.mp4)
-- **Final public video URL** — pending the verified model walkthrough and owner hosting.
+- [Silent walkthrough of the recorded abstention, simulated human review and labeled fixture](https://github.com/GauravSRC/lekhaguard-patram/raw/refs/heads/main/submission/review-preview.mp4)
+- [Pitch PDF](https://github.com/GauravSRC/lekhaguard-patram/blob/main/submission/pitch.pdf) · [Write-up](https://github.com/GauravSRC/lekhaguard-patram/blob/main/submission/writeup.pdf)
 
 **Reviewer instructions**
 
-Open the workspace and review the flagged total. Choose 16520.00, record why, approve the export and inspect the original and revised amounts. The evaluation view separates diagnostics from measured outcomes.
+Open Grand total and select Show reread area. Compare the amount with the printed page. The reader abstained. Review value lets you enter a correction. Export stays locked until all pending fields are resolved. To explore a conflicting amount, select KT-2481 in Inbox. It is a separate illustrative fixture.
 
-For reproduction, clone the repository and check out 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c. Use Python 3.12, install `python -m pip install -e ".[dev]"` and run `python -m pytest -q`. CPU scoring uses `python scripts/evaluate.py --mode replay --run-dir TRUSTED_RUN_FOLDER`. Fresh CUDA inference requires the approved model and `python -m pip install -r requirements/kaggle.txt`. Run `python scripts/evaluate.py --mode fresh --config configs/eval_frozen.yaml`. The default is smoke and the final test is off. See MANUAL_STEPS.md for the Kaggle export.
+For CPU verification, clone main or open the source ZIP. From its root with Python 3.12 install `python -m pip install -e .` then run `python scripts/replay_smoke.py`. For a fresh CUDA run use a clean Git checkout of 75f1caf6b2abf62296ec1990f6f1fe634bf9379f with authorized model access and a compatible CUDA Torch stack. Run python -m pip install -r requirements/kaggle.txt then python scripts/evaluate.py --mode fresh --config configs/eval_frozen.yaml. See MANUAL_STEPS.md for the notebook and test authorization procedure.
+
+**Owner checklist**
+
+This draft describes a blocked evaluation. Update the measurements and video only after an actual run. Review both PDFs, attach the editable presentation or PDF as required, and confirm the portal accepts the video link. No entry was submitted.

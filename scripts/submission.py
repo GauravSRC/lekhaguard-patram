@@ -25,11 +25,7 @@ measured = bool(stats.get("manifest"))
 
 def failure():
     if not measured:
-        return (
-            "The first smoke produced "
-            + ", ".join(map(str, pilot["output_tokens"]))
-            + " tokens. Its legacy error category could mean invalid JSON or a schema mismatch. The raw answers were unavailable."
-        )
+        return "The earlier reader failed structured validation on four calls. The next reader parsed all three responses but marked every field unclear. The saved records cannot establish why."
     bad = [r for r in stats["failures"] if r["split"] == "test" and r["arm"] == "B4"]
     if not bad:
         return "No B4 failure example was recorded in the test slices. Precision is still limited by source count."
@@ -63,8 +59,8 @@ def evidence():
     ]
     if not rows:
         return (
-            f"Patram loaded on one {pilot['device']} with NF4 and FP16. All {pilot['smoke_calls']} development smoke calls "
-            f"returned tokens. Zero passed structured validation. Benchmark attempts {pilot['benchmark_attempts']}/{pilot['planned']}. "
+            f"One {pilot['device']}, NF4 / FP16. All {pilot['parsed']} responses parsed. "
+            f"Usable fields 0/{pilot['ambiguous']} across invoice, crop and receipt. Benchmark attempts {pilot['benchmark_attempts']}/{pilot['planned']}. "
             "Accuracy, coverage and comparative cost remain unmeasured."
         )
     parts = [f"{r['arm']} {r['correct']}/{r['accept']}" for r in rows]
@@ -133,11 +129,11 @@ def brief():
         "A bounded second look",
         "Patram 1.5 reads pixels. The policy checks printed roles, formats and conflicting candidates. One extra read can target unresolved fields, trimming blank margins when possible. Conflicts stay visible. A recovered value needs separate calibration support before automatic acceptance.",
     )
-    imagebox(c, out / "screenshots/flagged.png", 48, y - 290, 499, 290)
+    imagebox(c, out / "screenshots/recorded-smoke.png", 48, y - 290, 499, 290)
     y = text(
         48,
         y - 308,
-        "Engineering fixture  /  Cash tendered is INR 17,000. The printed total is INR 16,520.",
+        "Kaggle development invoice  /  Patram abstained. All eight fields need a human check.",
         10,
         gold,
         True,
@@ -181,7 +177,7 @@ def brief():
         (
             "Validate the selected policy on the serving hardware and test a new approved sample before opening live uploads."
             if measured
-            else "Test constrained JSON on an invoice, an invoice crop and a receipt. If smoke passes, measure development and calibration before a single authorized test. Uploads remain disabled."
+            else "Compare greedy and constrained decoding on three layouts and a blank. Require useful invoice, crop and receipt reads before calibration and a locked test. Live uploads remain disabled."
         ),
     )
     y = text(48, y, "Workspace   " + url, 10, teal, True)
@@ -240,8 +236,8 @@ def pitch():
             "Purchase review",
             "Check the label before copying the amount.",
             "LekhaGuard",
-            "Review supplier bills with the printed page in view. Export a corrected record with its revision history.",
-            "recorded" if stats["recordings"] else "workbench",
+            "A wholesaler needs the actual invoice total. When Patram abstains, a bookkeeper can compare the source and record a correction.",
+            "recorded" if stats["recordings"] else "recorded-smoke",
         ),
         (
             "The user",
@@ -261,8 +257,8 @@ def pitch():
             "Control",
             "Keep the original and the revision.",
             "A deliberate handoff",
-            "Review or defer flagged fields. Recompute dependent checks after every edit. Require a fresh approval before CSV or JSON export.",
-            "export",
+            "Here a reviewer enters all eight values from the fictional invoice. Each edit clears approval. The export retains the original abstentions and a separate human history.",
+            "human",
         ),
         (
             "Experiment",
@@ -275,7 +271,7 @@ def pitch():
             "Evidence",
             "Measure accepted errors and coverage."
             if measured
-            else "Four reads failed structured validation.",
+            else "Valid JSON, no usable field values.",
             "Results",
             evidence(),
             "evaluation",
@@ -284,7 +280,9 @@ def pitch():
             "Next steps",
             "What remains to be verified",
             "Release checks",
-            failure(),
+            failure()
+            if measured
+            else "The older reader failed structured validation. Compare the compact reader with and without a grammar on development images and a blank before testing. A small pilot cannot guarantee zero errors.",
             None,
         ),
     ]
@@ -335,14 +333,14 @@ def pitch():
                         "Demo",
                         "Recorded examples"
                         if measured
-                        else "Labeled engineering fixtures",
+                        else "Recorded abstention and labeled fixtures",
                     ),
                     (
                         "02",
                         "Kaggle",
                         "Locked evaluation imported"
                         if measured
-                        else "Loader passed. Structured smoke failed.",
+                        else "New reader awaits controlled GPU run.",
                     ),
                     ("03", "Live uploads", "Disabled pending validation"),
                 ],

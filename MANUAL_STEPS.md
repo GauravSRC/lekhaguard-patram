@@ -1,13 +1,36 @@
-# Run and handoff
+# Kaggle handoff
 
-The [event portal](https://www.hackerearth.com/community/challenges/hackathon/bharatgen-hackathon-2026/) lists 28 December 2026 at 18:29 UTC, or 23:59 IST. Nothing has been submitted.
+## First run
 
-1. Import **LekhaGuard-Patram-Kaggle.ipynb** from Downloads. The tracked notebook is a template. Recreate the export with `python scripts/export_notebook.py --ref 36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c`. Keep this SHA after website updates.
-2. Keep Internet on, the T4 allocation and the working HF_TOKEN secret enabled. The [model](https://huggingface.co/bharatgenai/Patram1.5-7B) requires accepted access. No credentials belong in a cell or chat. [Synthetic invoices](python/lekhaguard/data.py) and [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) are prepared automatically.
-3. Run sections 1–13 with `PROFILE='smoke'`, `nf4_fp16`, 1024 new tokens, one extra read, the 480 minute ceiling and both test switches false. Respect Kaggle quota. Section 5 prints the selected folder under `/kaggle/working/outputs/lekhaguard-<fingerprint prefix>`.
-4. Confirm completed preflight, 420 planned cases and a successful section 9. Look for success=true, structured invoice and receipt reads, a real crop and the estimate. On failure stop inference and run 12–13. Download exports/lekhaguard_evidence.zip and exports/lekhaguard_diagnostics.zip. Keep diagnostics private.
-5. If the estimate fits, switch PROFILE to full and rerun from section 1 in the same session. Keep other settings fixed. The smoke is reused and completed case records remain. Run section 12 to inspect reports/failures.json and review policy/locked_policy.json after calibration. A threshold of -1 disables automatic acceptance for that arm and domain.
-6. Only after freezing and approval, set RUN_LOCKED_TEST=True in section 1, run just that cell, set CONFIRM_FROZEN_POLICY=True in section 11 and run 11–13. After interruption, rerun matching setup through section 10 and authorize continuation only for the same test. Preserve earlier outputs. Any new evaluation after test exposure must use a separate folder and TEST_LABEL='retest'. Do not tune using test outcomes.
-7. Save files before ending the session. The public ZIP excludes private call journals and caches. It cannot resume inference after the working directory is lost. Place the evidence ZIP, private diagnostic ZIP if blocked and executed notebook in `.local/kaggle/incoming/`. The earlier failed ZIP remains under `.local/kaggle/blocked-run/`.
+1. Use the exported LekhaGuard-Patram-Kaggle.ipynb in Downloads. Regenerate the same file from a clone using the command below. Keep the candidate pin even if the website changes.
+2. In Kaggle enable Internet, free T4 hardware and the existing model-read HF_TOKEN secret. No dataset uploads. Use one of the two T4s. Run all sections with PROFILE = 'smoke', DECODING_MODE = 'lmfe-v1', PRECISION = 'nf4_fp16', MAX_NEW_TOKENS = 1024, PER_PAGE_ADDITIONAL_READS = 1 and MAX_GPU_MINUTES = 480. Leave RUN_LOCKED_TEST and CONFIRM_FROZEN_POLICY false.
+3. Sections 4–8 preserve old files, select a matching run, check source, device and runtime, and prepare all 420 cases. Section 9 runs a 12-call comparison under a 720-second watchdog. Inspect the comparison and the private previews in diagnostics/probe/INVOCATION/reads. The same compact request runs with and without a constrained vocabulary. Correct counts are post-inference development matches. Plain questions use an exact ID match. Check the final suffixes privately if a sentence surrounds an ID.
+4. Require a matching field on each of three development layouts, a blank without echoed IDs or invented values, then a three-call smoke. Two of supplier, ID, date and total must match on the invoice, including ID or total. The crop and CORD page must each yield a numeric candidate. The estimate is conditional on a passing smoke. Compare with remaining quota and deadline. Valid JSON alone is insufficient.
+5. On failure, preserve sections 12 and 13 and the executed notebook before changing anything. Only if the same compact request has useful greedy output and constrained output fails, try DECODING_MODE = 'greedy-v1' in section 1, still in smoke mode, and rerun from section 1. It has a distinct fingerprint. If plain questions fail too, preserve that diagnostic and investigate integration. Do not tune using test data or keep retrying blindly.
 
-Use README commands and [deployment steps](docs/deployment.md) after import. Verify real examples, regenerate presentation materials and record the final walkthrough. The owner controls narration, public video hosting and the final form.
+~~~sh
+python scripts/export_notebook.py --ref 75f1caf6b2abf62296ec1990f6f1fe634bf9379f
+~~~
+
+## Advance only after useful extraction
+
+Keep the session and files. Change PROFILE to 'full' in section 1 and rerun from there. Completed matching comparison and smoke are reused. Keep both test switches false. Section 10 completes development and calibration. Read policy/locked_policy.json, calibration support by source, the negative-one cutoffs, developer failures and sections 12–13. Preserve this intermediate export separately. The benchmark ceiling is 1,296 calls before probe and fresh measurements. An interrupted call stays counted. Never delete a difficult case.
+
+Once the policy is reviewed and frozen and the test is authorized, set RUN_LOCKED_TEST = True in section 1, execute section 1, then set CONFIRM_FROZEN_POLICY = True in section 11 and run sections 11–13 in the same session. If variables were lost but files remain, rerun from section 1 with the same identity. Reuse the original label for an exact interrupted resume. Any changed prediction setting after test exposure must be labeled 'retest'. Preserve the initial result. Review the lock before publication. A pilot cannot certify zero errors.
+
+## Private return
+
+Section 13 prints the exact run directory. Its usual path is /kaggle/working/outputs/lekhaguard-<first 16 characters of the fingerprint>/exports/. An isolated retry may add a suffix. Download lekhaguard_evidence.zip and lekhaguard_diagnostics.zip plus the executed notebook with outputs. Do not post the latter two publicly. Place each return in a new ignored .local/kaggle/incoming subdirectory. For the next return use .local/kaggle/incoming/next and the names below, or substitute actual download suffixes.
+
+~~~sh
+python scripts/check_incoming.py ".local/kaggle/incoming/next/lekhaguard_evidence.zip" ".local/kaggle/incoming/next/lekhaguard_diagnostics.zip" ".local/kaggle/incoming/next/executed.ipynb"
+python scripts/inspect_run.py ".local/kaggle/incoming/next/lekhaguard_evidence.zip"
+~~~
+
+The first command checks archive bounds, receipts, overlap, fingerprints, notebook invocations and full replay when complete. The next command is for a complete locked evaluation only. It requires the original evaluated source, expected rendering hashes, all 2,100 paired rows and replayed decisions, counts and metrics.
+
+~~~sh
+python scripts/import_kaggle_results.py ".local/kaggle/incoming/next/lekhaguard_evidence.zip" --repo-ref 75f1caf6b2abf62296ec1990f6f1fe634bf9379f --precision nf4_fp16
+~~~
+
+Then follow [deployment](docs/deployment.md), verify the production alias, record the review, regenerate the submission and inspect the rendered files. The current release is for review only. Submit only after explicit approval.
