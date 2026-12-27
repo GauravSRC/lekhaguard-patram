@@ -1,169 +1,245 @@
 {
-  "schema_version": 3,
-  "built_utc": "2026-12-27T09:36:22.486470+00:00",
-  "scope": "Development failure and review demonstration. No benchmark results or live reader.",
-  "evaluated_code_sha": null,
-  "evaluated_run": null,
-  "tested_source_sha": "cf6512f3afd3b20f333a412400a6095f1a1923ff",
-  "deployment_source_sha": "cf6512f3afd3b20f333a412400a6095f1a1923ff",
-  "implementation_sha": "75f1caf6b2abf62296ec1990f6f1fe634bf9379f",
-  "diagnostic_code_sha": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
-  "diagnostic_run_id": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
-  "smoke_invocation": "6d312aa31af345b8ba9d19946de2dbf1",
-  "diagnostic": {
-    "run": "075cf8897fab082a37df0ffba427b187b14f2a4d6c29d1517107a614fff02630",
-    "invocation": "6d312aa31af345b8ba9d19946de2dbf1",
-    "source_sha": "36f4c52a99d9b8c70454dc481bbcbe0e1cd1b84c",
-    "archive_sha256": "3fd8f94ef57196454be4c5f802d0551a5088c6fc7afd2bafb3ee2b37ed72916b",
-    "precision": "nf4_fp16",
-    "device": "Tesla T4",
-    "planned": 420,
-    "pages": 432,
-    "benchmark_attempts": 0,
-    "smoke_calls": 3,
-    "parsed": 3,
-    "ambiguous": 11,
-    "usable": 0,
-    "reason": "Smoke blocked - insufficient_invoice_signal",
-    "output_tokens": [
-      72,
-      14,
-      21
-    ],
-    "input_tokens": [
-      2583,
-      2136,
-      2089
-    ],
-    "generation_ms": [
-      10524,
-      3163,
-      3486
-    ],
-    "load_ms": 36665,
-    "peak_bytes": 7781769216
+  "schema_version": 4,
+  "built_utc": "2026-12-27T15:28:30.947991+00:00",
+  "scope": "Development and calibration only. No held-out data was evaluated.",
+  "evaluated_code_sha": "75f1caf6b2abf62296ec1990f6f1fe634bf9379f",
+  "tested_source_sha": "941e2a3ce7c6e144bad8b10108660a1c2aaf4cc1",
+  "deployment_source_sha": "941e2a3ce7c6e144bad8b10108660a1c2aaf4cc1",
+  "evaluated_run": "0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8",
+  "stage_invocations": {
+    "report": "05195264a7084f64879ea43933b03005",
+    "probe": "1d2865bcb1aa450187ed626d17b9c751",
+    "calibrate": "385a39a3c670422ab60aa2d768aa79d0",
+    "develop": "f69abf4657834d44b5c67ea6636a360c",
+    "preflight": "2edd82e99dc948678615e02f2ef26d23",
+    "smoke": "4bbb7536a5554ffebe1c747430db996c",
+    "prepare": "7ca207c0be834633b0b5433770973c62",
+    "export": "786aeb7e5add4030a290b3f102e109d9"
+  },
+  "original_measurement_invocations": {
+    "probe": "856e694ca51245d69aa865ee8f6eb820",
+    "smoke": "f30ad4c706444a74bdce61ce944bbe00"
+  },
+  "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+  "source_evidence_sha256": "0b8735ed75d0afddf07cf969203df48b4007a79b86ae398aa9a61ad7d89a9629",
+  "predictions_digest": "3f6a39a3a05704e8fbefa305c666c0bdf7598074991e94069c160179b295c374",
+  "metric_digest": "93d4996d6869d91ef8eea0d4b31bf2ad1fad8f919686e292a387d2fb2e3f0ba6",
+  "pilot": {
+    "development": 160,
+    "calibration": 100,
+    "test": "unrun",
+    "held_out": 160,
+    "paired_rows": 1300,
+    "attempts": {
+      "calls": 776,
+      "failed": 5,
+      "crops": 130,
+      "missing_token_counts": 0,
+      "input_tokens": 1838174,
+      "output_tokens": 51598,
+      "pixels": 908145972,
+      "preprocessing_ms": 99434,
+      "generation_ms": 6525308,
+      "decode_ms": 0,
+      "elapsed_ms": 6637595
+    },
+    "thresholds": {
+      "invoice": {
+        "B0": 99,
+        "B3": 99,
+        "B1": -1,
+        "B2": -1,
+        "B4": -1
+      },
+      "receipt": {
+        "B0": 99,
+        "B3": 99,
+        "B1": 15,
+        "B2": 5,
+        "B4": 15
+      }
+    }
   },
   "website": {
     "url": "https://lekhaguard-patram.vercel.app/demo",
     "evaluation": "https://lekhaguard-patram.vercel.app/evaluation",
-    "deployment": "dpl_6whZSfWege5CQpt5qvb8AXdA9hg2",
+    "deployment": "dpl_9rvRqPnHqv941k6z1MMpZE3F2hsy",
     "provider": "Vercel Hobby",
     "modes": [
-      "recorded development abstention",
+      "three recorded development cases",
+      "historical smoke",
       "labeled fixtures"
     ],
     "live": false
   },
   "ci": {
-    "probes": 52087368302,
-    "implementation": 52087733466,
-    "review": 52088541387
+    "tested_source": 52129055904,
+    "conclusion": "success"
   },
   "checks": [
-    "34 Python tests passed at the implementation pin. CI checked schema generation.",
-    "CPU check with pinned Patram tokenizer and processor, dummy pairs and compact responses, both EOS and output head bounds. No model weights.",
-    "Real GitHub checkout, preserved old checkout, blocked CPU preflight and both partial archives verified from the exported notebook.",
-    "24 supplied evidence-receipt entries, matching notebook invocation and private diagnostic archive, 420 cases and 432 page occurrences.",
-    "python scripts/replay_smoke.py matched page, region, abstention and all 11 observations.",
+    "python -m pytest -q passed 36 tests. python scripts/contracts.py regenerated identical schemas.",
+    "Matched 35 receipt entries and the shared archive data. Checked all 13 executed sections, invocation IDs, experiment identity and the intentional test skip.",
+    "python scripts/pilot.py reproduced 1300 decision rows, 776 calls, calibration, scores and displayed evidence.",
     "npm run check, npm run lint, npm test (5 passed), npm run build.",
-    "python scripts/browser.py --base https://lekhaguard-patram.vercel.app --record passed desktop and mobile, reduced motion, Hindi, correct source bytes, reread, reviewed history and formula-safe export.",
-    "Rendered 2 write-up pages and 7 pitch slides. Checked 7 editable slide boundaries. All screenshots below 3 MB.",
-    "FFmpeg verified 77.88 s silent preview of an abstention, simulated human review, fixture and unmeasured evaluation."
+    "python scripts/browser.py --base https://lekhaguard-patram.vercel.app passed desktop and mobile checks for review, blocked export, approved CSV and JSON, recorded image, fixtures, Hindi, reduced motion and evaluation.",
+    "Rendered 7 PDF slides and 2 brief pages. Verified 7 editable PowerPoint slides and shape bounds. All screenshots below 3 MB.",
+    "FFmpeg decoded 154.4 s of H.264 1920x1080 at 25 fps and stereo AAC at 48 kHz. English synthetic narration with on-screen captions. 36 subtitle cues."
   ],
   "limitations": [
-    "No GPU run of the compact reader or paired diagnostic yet.",
-    "No final test, calibrated policy, verified Space, hosted Supabase or submission."
+    "No held-out test results or verified new-input Space.",
+    "No customer validation or Hindi document evaluation.",
+    "No YouTube upload or form submission."
   ],
   "assets": {
     "submission/demo_script.md": {
-      "bytes": 2239,
-      "sha256": "cf885b4333a563f18f4be72d885e6bd1a7118cee3108c1853b19db2035ef1e45",
-      "built_utc": "2026-12-27T09:34:00.364096+00:00"
+      "bytes": 2948,
+      "sha256": "102a6c3ecffe87610250fd1ee9138405d67aef6c53839608ef93bd5506963c0a",
+      "built_utc": "2026-12-27T15:28:30.647917+00:00"
     },
     "submission/hackerearth_fields.md": {
-      "bytes": 2951,
-      "sha256": "93251ed1d6ea6cbbcd99ddc1a3078331f54f9f7362b4848ebd5347e304570afc",
-      "built_utc": "2026-12-27T09:35:42.787883+00:00"
+      "bytes": 3779,
+      "sha256": "25cdff3e9a1a1db767136ada33049ea3b028225907e48d8b9e444e1a5d318769",
+      "built_utc": "2026-12-27T15:26:31.205301+00:00"
+    },
+    "submission/LekhaGuard.en.srt": {
+      "bytes": 3261,
+      "sha256": "60ef8f150015dc57e44ad4c16581b0a83c72859e660640258e6d058dd5c96b24",
+      "built_utc": "2026-12-27T15:28:30.649467+00:00"
     },
     "submission/pitch.pdf": {
-      "bytes": 594321,
-      "sha256": "5d3adc51e7c2e173058e4f6bf18ddc618a6320afdbcac345a7678c72648c7420",
-      "built_utc": "2026-12-27T09:34:14.006186+00:00"
+      "bytes": 210955,
+      "sha256": "fd56153ff3dac164d0a973da4c7baebc648dc601cad6091b4d056974db4aaa9e",
+      "built_utc": "2026-12-27T15:16:27.548312+00:00"
     },
     "submission/pitch.pptx": {
-      "bytes": 603454,
-      "sha256": "764b0927c6abde93e097f509c60e9f5113cdafe63d7c6cef22e81928ef4bdd8b",
-      "built_utc": "2026-12-27T09:34:14.053092+00:00"
+      "bytes": 191304,
+      "sha256": "09d8479cd366c46b3f215b5ae5ae08cc13128bfc0471190298fef3e3abda62f1",
+      "built_utc": "2026-12-27T15:16:27.564336+00:00"
     },
     "submission/review-preview.mp4": {
-      "bytes": 4438478,
-      "sha256": "3c76aa3379eed219181cca1bcd965479ebc22b9201b8b758a264e61e7a6c591d",
-      "built_utc": "2026-12-27T09:34:10.029028+00:00"
+      "bytes": 6754986,
+      "sha256": "0a55d67c9f02fde5a9c8066dc665147423e2a0c6f429e9bd34a600071bbebab4",
+      "built_utc": "2026-12-27T15:26:21.920168+00:00"
+    },
+    "submission/screenshots/confirmed.png": {
+      "bytes": 156763,
+      "sha256": "f3bd17d41015a82347a22eea4cb84b2357eac6b03a86241c7a9f5cb71b5150b9",
+      "built_utc": "2026-12-27T15:15:33.428541+00:00"
     },
     "submission/screenshots/evaluation.png": {
-      "bytes": 142053,
-      "sha256": "809e0796b51290152b3707b9a6423aa9fe7ee40104e4758ed96b864e520ff499",
-      "built_utc": "2026-12-27T09:33:56.192233+00:00"
+      "bytes": 194731,
+      "sha256": "5ec5c079f07a253ea9ada4471f6ee1adf6c4ca2b7cd07123f20410425e1f7120",
+      "built_utc": "2026-12-27T15:16:46.530325+00:00"
     },
     "submission/screenshots/export.png": {
       "bytes": 240051,
       "sha256": "8fd53777eb4176076b34d26f9dfcccac97943adae865124391f30000e1a91f90",
-      "built_utc": "2026-12-27T09:33:37.736341+00:00"
+      "built_utc": "2026-12-27T15:16:28.721283+00:00"
     },
     "submission/screenshots/flagged.png": {
       "bytes": 150006,
       "sha256": "344ad6e5ca4a44c9394f6ccf9dd1228526f931842d71da88970dd82bf981d598",
-      "built_utc": "2026-12-27T09:33:20.811518+00:00"
+      "built_utc": "2026-12-27T15:16:11.801931+00:00"
     },
     "submission/screenshots/human.png": {
-      "bytes": 157932,
-      "sha256": "6488e08e0abbe3b93400a5ade04d66b5f569367d81a1d72edcf45ef03271dec6",
-      "built_utc": "2026-12-27T09:33:03.009117+00:00"
+      "bytes": 156635,
+      "sha256": "745334f383d05b7dca14546504a0eeb6c4f9bb5dd3776a708471b37238016ac7",
+      "built_utc": "2026-12-27T15:15:54.092636+00:00"
     },
     "submission/screenshots/manual-review.png": {
-      "bytes": 228776,
-      "sha256": "39a3970e88497d90098378d54483020395fc6e9a0a8aed620edcd3a7b69c03bc",
-      "built_utc": "2026-12-27T09:32:56.416298+00:00"
+      "bytes": 226494,
+      "sha256": "051b137c98b8526b25891ce9a12ede4b946275ac1969ac91b630100dcfa7a66e",
+      "built_utc": "2026-12-27T15:15:47.462720+00:00"
     },
     "submission/screenshots/mobile.png": {
-      "bytes": 106941,
-      "sha256": "085dc6b1e82f2fa56de3f5ce04321e102d95b117119f79876447bd5d1a242096",
-      "built_utc": "2026-12-27T09:34:12.063117+00:00"
+      "bytes": 111917,
+      "sha256": "7dacd09f63b17d34d2108beff2327a018f69178fdd019b316bbd1100147fc3ac",
+      "built_utc": "2026-12-27T15:17:07.188159+00:00"
+    },
+    "submission/screenshots/pending.png": {
+      "bytes": 235733,
+      "sha256": "cbfe46a7953225371950a949b3f3cfc4ba5bd238b0395150646e2357ae94b870",
+      "built_utc": "2026-12-27T15:15:23.742373+00:00"
+    },
+    "submission/screenshots/receipts.png": {
+      "bytes": 166142,
+      "sha256": "19925c2c8ed457a38890d66869caf05cbe163c5ba85882eb3e83954563b6886f",
+      "built_utc": "2026-12-27T15:16:49.488352+00:00"
+    },
+    "submission/screenshots/recorded-edit.png": {
+      "bytes": 235933,
+      "sha256": "f2dcbd3b928dc359a55756e33653d5b51ee9a0503194b889adf6ba8a23730b16",
+      "built_utc": "2026-12-27T15:15:26.841043+00:00"
+    },
+    "submission/screenshots/recorded-export.png": {
+      "bytes": 242069,
+      "sha256": "a1a235776bd3b36892053b837438172e955286115d8a26cf166b61e03d58ef80",
+      "built_utc": "2026-12-27T15:15:36.399899+00:00"
+    },
+    "submission/screenshots/recorded-reads.png": {
+      "bytes": 250942,
+      "sha256": "cc58c6b92b80cb6df7f8d8b661cf55bf71a1352520661aaa6b8a15df7e14e354",
+      "built_utc": "2026-12-27T15:15:20.765920+00:00"
+    },
+    "submission/screenshots/recorded-region.png": {
+      "bytes": 150688,
+      "sha256": "7897322fbf855daf449c9b25bfbdaf3c2bcbecf68c4370c85c1a51b45f9fac13",
+      "built_utc": "2026-12-27T15:15:17.746637+00:00"
     },
     "submission/screenshots/recorded-smoke.png": {
-      "bytes": 143608,
-      "sha256": "9b59d7a06604ecf03411e84a2814e3b3c6e2336848acdaa8dddbeb63bd207ae2",
-      "built_utc": "2026-12-27T09:32:49.839901+00:00"
+      "bytes": 150497,
+      "sha256": "35f246d435f36ad74fe93f6dccb0cf0b55f26418fc3d3fdbb8662b8d6b3d5b2f",
+      "built_utc": "2026-12-27T15:15:40.998908+00:00"
+    },
+    "submission/screenshots/recorded.png": {
+      "bytes": 152221,
+      "sha256": "b744c779edd49d1b9567d010cdfad4615564d9b83668e8aac62334817720893b",
+      "built_utc": "2026-12-27T15:15:14.807504+00:00"
     },
     "submission/screenshots/reread.png": {
-      "bytes": 142705,
-      "sha256": "e103c2a480c176579285493bf1705a7ee83da970bea9b8e93ef0ba7c861196d3",
-      "built_utc": "2026-12-27T09:32:52.943912+00:00"
+      "bytes": 145973,
+      "sha256": "c73ebaf178672ceee6c4ab8315d06b2c8cc9cb5dcb31ac3d1ed949ba533d8d7b",
+      "built_utc": "2026-12-27T15:15:44.028897+00:00"
     },
     "submission/screenshots/workbench.png": {
       "bytes": 144983,
       "sha256": "dca08a64b6206c3cbe1584ea907d39e2ba8fa551c9ab548c87c8cdf79aaacf94",
-      "built_utc": "2026-12-27T09:33:15.110537+00:00"
+      "built_utc": "2026-12-27T15:16:06.131405+00:00"
+    },
+    "submission/screenshots.md": {
+      "bytes": 1291,
+      "sha256": "3b01fabf9bc5e8352d4ab4dc2315b66fc7b64fff1c0671a7f6795c0a1c50d267",
+      "built_utc": "2026-12-27T15:26:31.205301+00:00"
+    },
+    "submission/thumbnail.jpg": {
+      "bytes": 101253,
+      "sha256": "f0bcbdd77b1b1c99c6820a5bad8c954f1691f139aeceeeb4064b7cc12a75ba19",
+      "built_utc": "2026-12-27T15:25:49.702996+00:00"
     },
     "submission/writeup.pdf": {
-      "bytes": 150970,
-      "sha256": "6fd91caa3e39fde91cd342204b76b83496649dfdb20985150d1e08a546a56f6c",
-      "built_utc": "2026-12-27T09:34:13.216191+00:00"
+      "bytes": 201578,
+      "sha256": "ea86635786bf39419d342a30363893f7f81166c4886b861754b870c1b2d94cea",
+      "built_utc": "2026-12-27T15:16:27.644724+00:00"
+    },
+    "submission/youtube.md": {
+      "bytes": 1555,
+      "sha256": "cc6c726e0286faf10ca08c79ad991f317bddd9d3270580832b931b638579e402",
+      "built_utc": "2026-12-27T15:26:31.205301+00:00"
     }
   },
   "exported_notebook": {
     "bytes": 52881,
     "sha256": "8b40d3d6135e9766adb2dccd4d4fe0ba640af0636e7c11242d124b20ad0dd01f",
-    "built_utc": "2026-12-27T09:24:33.209600+00:00"
+    "built_utc": "2026-12-27T15:22:25.072943+00:00"
   },
   "bundles": {
     "lekhaguard-source.zip": {
-      "bytes": 405773,
-      "sha256": "d0baa05a9a1a6b061b9f4b1923c5b3e6e776e86c444b56003ab45998c3e31132"
+      "bytes": 659258,
+      "sha256": "1fe2b78b316b23cfe8e2f1b195b23198bbee491670e4f7555e6d9d3cd21a2136"
     },
     "lekhaguard-evidence.zip": {
-      "bytes": 1673450,
-      "sha256": "595d4cdee7c6383bd9cd54bc82094ceb927cacbcf2f78693d0ea1ef7ab372128"
+      "bytes": 3518570,
+      "sha256": "9282c61472c923e64761fdaf0fa93daa4ded3ed6323ebeb9bd9fdaf378942717"
     }
   }
 }

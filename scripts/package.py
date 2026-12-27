@@ -71,6 +71,10 @@ if __name__ == "__main__":
                     "apps/web/app/generated/legacy-smoke.json",
                     "apps/web/app/generated/development.json",
                     "scripts/replay_smoke.py",
+                    "evidence/",
+                    "scripts/pilot.py",
+                    "submission/LekhaGuard.en.srt",
+                    "submission/screenshots.md",
                     "scripts/smoke.py",
                     "scripts/check_incoming.py",
                     "notebooks/patram_kaggle.ipynb",
@@ -103,4 +107,6 @@ if __name__ == "__main__":
             ROOT / "submission/lekhaguard-evidence.zip",
         )
     }
-    sidecar.write_text(json.dumps(checks, indent=2) + "\n", encoding="utf8")
+    sidecar.write_text(
+        json.dumps(checks, indent=2) + "\n", encoding="utf8", newline="\n"
+    )

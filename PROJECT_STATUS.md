@@ -1,15 +1,20 @@
-# State on 27 December 2026
+# Release status · 27 December 2026
 
-**Scientific release blocked.** The Kaggle files document an abstention on a clear fictional invoice. The [workspace](https://lekhaguard-patram.vercel.app/demo) replays that development case with separate manual edits and labeled fixtures. The [evaluation view](https://lekhaguard-patram.vercel.app/evaluation) reports the failed smoke. Live inference remains unavailable.
+The [workspace](https://lekhaguard-patram.vercel.app/demo) supports review of recorded Patram output. The [results](https://lekhaguard-patram.vercel.app/evaluation) cover development and calibration. **The held-out evaluation is incomplete.** This release makes no claim of generalization, live inference or customer time savings.
 
-| Evidence | Status |
+| Component | Evidence |
 | --- | --- |
-| Historical reader d9a6e67 | Four calls failed structured validation |
-| Reader 36f4c52 | Preflight and preparation completed. All 3 replies parsed. 0/11 observations usable. Benchmark attempts 0/420 |
-| Candidate 75f1caf6b2abf62296ec1990f6f1fe634bf9379f | Controlled matrix, compact protocol and token checks implemented. Pending Kaggle GPU verification |
-| Website cf6512f3afd3b20f333a412400a6095f1a1923ff | Source page, actual reread crop, replayed abstention, revision history and safe export |
-| Calibration and test | No lock, no test exposure and no measured comparison |
-| Serving | A verified free account meets published age and email criteria. Provisioning and compatibility remain unverified. No approved policy is available to package |
-| Submission | Draft only. No feedback, customer validation or form submission |
+| Earlier d9a6e67 smoke | Four responses failed structured validation. |
+| Earlier 36f4c52 smoke | Three responses parsed, all 11 observations unclear. Retained for comparison. |
+| GPU implementation 75f1caf | Constrained compact reader passed the controlled probe and smoke on Kaggle. |
+| Frozen run 0efe7325ceb3cf92 | 160 development and 100 calibration cases attempted. 258 completed without any read errors. The policy is locked. |
+| Invoices | The reader matches values, but missing role evidence keeps automatic acceptance disabled after calibration. |
+| Receipts | On development receipts adaptive rereading outperformed uniform repetition on calls and correct acceptances. Checks alone performed better on both. |
+| CPU verification | 776 recorded calls reconstruct 1,300 paired rows and reproduce the calibration lock, metrics and public examples. |
+| Deployment 941e2a3 | Production alias verified on desktop and mobile. The frontend shows three genuine development examples, the earlier failure and labeled fixtures. |
+| Hosted backend | No verified native Space or hosted database and storage path. Live input remains disabled. |
+| Submission | Narrated MP4, captions, thumbnail, editable PowerPoint, pitch PDF, brief, form text and public ZIPs prepared for owner review. |
 
-Use [the next-run guide](MANUAL_STEPS.md). The public evidence has a [deterministic development replay](scripts/replay_smoke.py). Source and policy revisions belong to the individual run. Presentation changes do not change those revisions.
+The evaluated implementation SHA is `75f1caf6b2abf62296ec1990f6f1fe634bf9379f`. The tested review and deployment SHA is `941e2a3ce7c6e144bad8b10108660a1c2aaf4cc1`. [CI for that source](https://github.com/GauravSRC/lekhaguard-patram/actions/runs/52129055904) passed. The [verification record](submission/checks.json) identifies the artifacts and their hashes.
+
+[Continue the one-time test](MANUAL_STEPS.md) only with authorization. Preserve the initial lock. A later test result belongs in a newly verified release. The owner will upload the video and submit the competition form.

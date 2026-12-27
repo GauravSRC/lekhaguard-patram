@@ -12,7 +12,7 @@ The inspected examples use a media-first user turn, a single image token, greedy
 
 The 27 December v2 smoke parsed all three answers. Its eight invoice fields, one crop field and two receipt fields were all unclear. No diagnosis follows from parse success alone. See [measurements](evaluation.md).
 
-## Compact reader candidate
+## Compact reader on a Kaggle T4
 
 The CPU probe used the actual pinned Patram processor and tokenizer. The 100,278-logit head excludes extra image IDs. The [0.11.3 enforcer](https://github.com/noamgat/lm-format-enforcer/blob/v0.11.3/lmformatenforcer/tokenenforcer.py) replaced the configured order and whitespace settings at callback construction. The observed legacy settings were unordered with 12 spaces. Token 100265 was also available in free text. Neither observation establishes what caused the GPU failure.
 
@@ -20,4 +20,4 @@ The compact callback restores mandatory order and a four-space limit through the
 
 Each compact field may contain one printed label and value separated by a colon, a scalar value without label, null or unclear. Unlabeled values receive a role veto in checked arms. Surrounding whitespace and one complete outer JSON or plain Markdown fence may be removed. Duplicate keys, extra prose, missing members, multiple separators and truncated generations fail. Joined model text has no independent evidential value. Regions identify the image the reader saw. No exact field geometry is inferred.
 
-Only private diagnostic and smoke traces contain screened final suffixes (at most 4,096 characters), previews, prompt hashes, tensor metadata, mode and timings. Omit suspected reasoning, secrets and signed URLs. Do not publish the private ZIP, raw run folders or credentials. Actual extraction under compact-3 remains unverified.
+Only private diagnostic and smoke traces contain screened final suffixes (at most 4,096 characters), previews, prompt hashes, tensor metadata, mode and timings. Omit suspected reasoning, secrets and signed URLs. Do not publish the private ZIP, raw run folders or credentials. The [Kaggle evaluation](evaluation.md) verified compact-3 extraction on the development and calibration splits using the constrained decoder, NF4 with FP16 compute, 1,024 new tokens and one optional reread per page. One of two visible T4 devices hosted the reader. The probe, smoke and 776 benchmark calls are distinct. Two development receipts had invalid-schema responses. Missing role labels were the main barrier to automatic invoice acceptance. Do not extrapolate these results to held-out layouts or live data.

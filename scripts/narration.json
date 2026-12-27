@@ -1,0 +1,269 @@
+[
+  {
+    "seconds": 17.3,
+    "transcript": [
+      {
+        "text": "What happens when a computer reads an invoice correctly,",
+        "start": 0.35,
+        "end": 4.06
+      },
+      {
+        "text": "but still can't tell you what the number means?",
+        "start": 4.18,
+        "end": 7.88
+      },
+      {
+        "text": "For a wholesaler's bookkeeper, confusing the amount paid with the amount due",
+        "start": 8,
+        "end": 12.88
+      },
+      {
+        "text": "can put the wrong figure in the ledger.",
+        "start": 13,
+        "end": 15.8
+      }
+    ],
+    "trim": [
+      [
+        6.93,
+        7.73
+      ],
+      [
+        15.94,
+        17.14
+      ]
+    ]
+  },
+  {
+    "seconds": 17,
+    "transcript": [
+      {
+        "text": "This is LekhaGuard. Here's a fictional purchase invoice",
+        "start": 0.3,
+        "end": 4.2
+      },
+      {
+        "text": "and a real reading from Patram, the document model.",
+        "start": 4.32,
+        "end": 9.28
+      },
+      {
+        "text": "Look at the grand total. The digits match the page.",
+        "start": 9.4,
+        "end": 13.1
+      },
+      {
+        "text": "But the model left out the printed label.",
+        "start": 13.22,
+        "end": 16.55
+      }
+    ],
+    "trim": [
+      [
+        8.78,
+        9.18
+      ]
+    ]
+  },
+  {
+    "seconds": 17.6,
+    "transcript": [
+      {
+        "text": "So the review screen asks us to check the source.",
+        "start": 0.45,
+        "end": 5.88
+      },
+      {
+        "text": "We can see exactly which part of the page was read again.",
+        "start": 6,
+        "end": 10.36
+      },
+      {
+        "text": "The second pass keeps the surrounding text in view.",
+        "start": 10.48,
+        "end": 13.8
+      },
+      {
+        "text": "It doesn't claim to pinpoint a single line.",
+        "start": 13.92,
+        "end": 17.15
+      }
+    ],
+    "trim": [
+      [
+        4.96,
+        5.76
+      ],
+      [
+        9.94,
+        10.34
+      ]
+    ]
+  },
+  {
+    "seconds": 17.4,
+    "transcript": [
+      {
+        "text": "Let's verify the amount and record a reason.",
+        "start": 0.32,
+        "end": 4.12
+      },
+      {
+        "text": "A correction stays separate from the original model answer.",
+        "start": 4.24,
+        "end": 8.7
+      },
+      {
+        "text": "Until the open fields are resolved, export stays locked.",
+        "start": 8.82,
+        "end": 12.48
+      },
+      {
+        "text": "After approval, the history travels with the reviewed record.",
+        "start": 12.6,
+        "end": 16.95
+      }
+    ],
+    "trim": []
+  },
+  {
+    "seconds": 17.5,
+    "transcript": [
+      {
+        "text": "How does that work behind the scenes?",
+        "start": 0.35,
+        "end": 3.32
+      },
+      {
+        "text": "Patram reads the pixels. Rules check the format, the label, and the arithmetic.",
+        "start": 3.44,
+        "end": 9.36
+      },
+      {
+        "text": "Uncertain fields share one extra read per page.",
+        "start": 9.48,
+        "end": 12.78
+      },
+      {
+        "text": "A separate calibration set determines what can pass automatically.",
+        "start": 12.9,
+        "end": 17.05
+      }
+    ],
+    "trim": [
+      [
+        2.55,
+        3.15
+      ]
+    ]
+  },
+  {
+    "seconds": 18,
+    "transcript": [
+      {
+        "text": "We ran development and calibration on two hundred and sixty documents,",
+        "start": 0.35,
+        "end": 5.35
+      },
+      {
+        "text": "including fictional invoices and public receipts.",
+        "start": 5.47,
+        "end": 8.68
+      },
+      {
+        "text": "On the invoice development set, a single pass matched",
+        "start": 8.8,
+        "end": 12.57
+      },
+      {
+        "text": "eight hundred and ninety eight of nine hundred supported values.",
+        "start": 12.69,
+        "end": 17.55
+      }
+    ],
+    "trim": []
+  },
+  {
+    "seconds": 17.7,
+    "transcript": [
+      {
+        "text": "But it also accepted fifty five answers where the source didn't support an answer.",
+        "start": 0.35,
+        "end": 6.52
+      },
+      {
+        "text": "The stricter checks caught those guesses.",
+        "start": 6.64,
+        "end": 9.7
+      },
+      {
+        "text": "They also sent every clean invoice to review.",
+        "start": 9.82,
+        "end": 12.78
+      },
+      {
+        "text": "Missing labels made the policy too cautious for automatic posting.",
+        "start": 12.9,
+        "end": 17.25
+      }
+    ],
+    "trim": []
+  },
+  {
+    "seconds": 18.5,
+    "transcript": [
+      {
+        "text": "On development receipts, selective reading used sixty three calls instead of eighty.",
+        "start": 0.32,
+        "end": 6.25
+      },
+      {
+        "text": "It accepted thirty nine correct answers, compared with thirty five for uniform reading.",
+        "start": 6.37,
+        "end": 12.08
+      },
+      {
+        "text": "Simple checks alone accepted forty one.",
+        "start": 12.2,
+        "end": 15.18
+      },
+      {
+        "text": "So another read didn't always help.",
+        "start": 15.3,
+        "end": 18.05
+      }
+    ],
+    "trim": []
+  },
+  {
+    "seconds": 18,
+    "transcript": [
+      {
+        "text": "These are early results. The held out test is still pending.",
+        "start": 0.4,
+        "end": 5.79
+      },
+      {
+        "text": "The next step is to connect each value to its printed label more reliably.",
+        "start": 5.91,
+        "end": 10.65
+      },
+      {
+        "text": "Until then, the bookkeeper can see the evidence,",
+        "start": 10.77,
+        "end": 13.85
+      },
+      {
+        "text": "make the decision, and keep your original record.",
+        "start": 13.97,
+        "end": 17.55
+      }
+    ],
+    "trim": [
+      [
+        5.31,
+        5.71
+      ]
+    ]
+  }
+]

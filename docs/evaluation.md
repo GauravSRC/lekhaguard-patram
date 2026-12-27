@@ -1,6 +1,47 @@
 # Evaluation protocol v3
 
-Can an uncertainty-triggered second read improve reliable acceptance compared with single and uniform reads at a common maximum cost? The [candidate implementation](https://github.com/GauravSRC/lekhaguard-patram/tree/75f1caf6b2abf62296ec1990f6f1fe634bf9379f) fixes the protocol before testing. No paired results exist.
+Can an uncertainty-triggered second read improve reliable acceptance compared with single and uniform reads at a common maximum cost? The [evaluated implementation](https://github.com/GauravSRC/lekhaguard-patram/tree/75f1caf6b2abf62296ec1990f6f1fe634bf9379f) fixes the protocol before testing. The recorded evaluation is complete through calibration. The test is unrun.
+
+## What the returned notebook establishes
+
+All 13 sections executed. Section 11 explicitly skipped the test. Reports and export are therefore marked partial. The evidence ZIP, private diagnostics and executed notebook agreed on the experiment and invocations. All 35 receipt hashes were verified. The completed comparison and smoke retained their original invocation IDs on resume.
+
+| Artifact | Identity |
+| --- | --- |
+| Kaggle source | `75f1caf6b2abf62296ec1990f6f1fe634bf9379f` |
+| Experiment | `0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8` |
+| Comparison | `856e694ca51245d69aa865ee8f6eb820` |
+| Smoke | `f30ad4c706444a74bdce61ce944bbe00` |
+| Paired decisions | `3f6a39a3a05704e8fbefa305c666c0bdf7598074991e94069c160179b295c374` |
+
+The plain ID question succeeded. The earlier pairs prompt produced no usable fields with the grammar enabled and failed schema validation without it. Compact requests produced eight usable fields in both modes on the same invoice. The constrained reader matched the required fields on three layouts and passed the blank control. The separate smoke matched all eight invoice values, found a numeric crop total and matched both requested receipt amounts. These are development checks.
+
+## Development measurements
+
+Every policy saw the same 160 cases. The table reports correct accepted fields over all accepted fields, counts of reviewed and withheld fields, logical model calls and recorded read time. The number in parentheses counts source groups with at least one accepted field. Invoice opportunities total 960, including 60 deliberately unsupported fields. Receipt opportunities total 68 annotated amounts.
+
+| Domain | Policy | Correct / accepted (sources) | Review | Withheld | Calls | Read seconds |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Invoices | B0 | 898 / 955 (60) | 0 | 5 | 126 | 1,270.5 |
+| Invoices | B1 | 1 / 1 (1) | 954 | 5 | 126 | 1,270.5 |
+| Invoices | B2 | 0 / 0 (0) | 958 | 2 | 252 | 2,543.1 |
+| Invoices | B3 and pre-cut B4 | 1 / 1 (1) | 957 | 2 | 252 | 2,501.8 |
+| CORD | B0 | 63 / 66 (38) | 0 | 2 | 40 | 178.2 |
+| CORD | B1 | 41 / 41 (24) | 25 | 2 | 40 | 178.2 |
+| CORD | B2 | 35 / 35 (20) | 32 | 1 | 80 | 361.8 |
+| CORD | B3 and pre-cut B4 | 39 / 39 (22) | 28 | 1 | 63 | 282.3 |
+
+The single pass extracted 898 of 900 supported invoice values, then accepted 55 unsupported answers and two incorrect supported ones. Adaptive rereading blocked those unsupported answers. It passed only one field and no complete invoices. Its zero observed accepted errors leave a 95% upper error bound of 95% for one accepting source. Every clean invoice required review. On receipts B3 covered 57.4% of annotated amounts and passed 20 of 40 documents. Its analogous source bound is 12.7%. Checks alone accepted 41 correct amounts in 40 calls, ahead of B3 and the uniform policy.
+
+## Calibration, failures and cost
+
+On the 60 calibration invoices the adaptive arm matched 448 of 450 supported fields. It accepted zero, routed 479 to review and withheld one. Across development and calibration, 1,436 of 1,440 B3 invoice field decisions included the ambiguous-label reason. In the opening example the number is correct and the missing label is in the model response. The invoice itself has a clear label. This distinction is the main obstacle to automatic posting.
+
+B1, B2 and B4 locked invoice cutoffs of −1. Their receipt cutoffs were 15, 5 and 15 respectively. B4's eligibility came from 30 correct acceptances on 16 sources out of 65 annotated amounts across 40 calibration receipts. This is selection evidence only. B4 shares B3's unthresholded rows on the first two splits. The held-out sample remains 60 invoice cases and 100 receipts.
+
+Across both splits, 260 cases produced 1,300 rows. All five policies completed without read errors on 258 cases. Five physical responses failed schema validation on two development receipts (`65c3ab7d0266578fa2586fdb` and `781ea1d4a0141e07272303e0`). Their rows remain scored. The 776 physical calls included 130 crops, 908,145,972 pixels, 1,838,174 input tokens and 51,598 generated tokens. Recorded read time totaled 6,637.595 seconds. Probe, smoke and cold start are separate. Do not add the logical arm totals.
+
+Run `python scripts/pilot.py` to reproduce the [full slice report](../apps/web/public/evidence/0efe7325ceb3cf92356857ade14c1a735fbc80ade587862837b9b4e571fb14c8.json). The pilot loader admits exactly the reviewed evidence archive. A complete import independently requires 420 cases, 2,100 rows and the final test lock.
 
 ## Measured diagnostic history
 
@@ -12,11 +53,11 @@ An earlier reader at d9a6e67 classified four answers as malformed. The parser co
 | Invoice margin crop | 2,136 | 14 | 3,163 | 1/1 |
 | CORD receipt | 2,089 | 21 | 3,486 | 2/2 |
 
-The three document kinds were correct. All three replies parsed. Under pairs-2 an ambiguous empty value identifies the unclear branch. The original wire text is unavailable. The crop retained 90.0% of the page, including the total. The document decisions were both abstain. The importer excludes this run. There are no benchmark calls, predictions, thresholds or automatic documents. The public example uses the original development page and observations with replayed field reasons. It is excluded from the result collection.
+The three document kinds were correct. All three replies parsed. Under pairs-2 an ambiguous empty value identifies the unclear branch. The original wire text is unavailable. The crop retained 90.0% of the page, including the total. The document decisions were both abstain. The importer excludes this run. That earlier invocation contained no benchmark calls, predictions, thresholds or automatic documents. The public example uses the original development page and observations with replayed field reasons. It is excluded from the result collection.
 
 ## Controlled comparison
 
-Before smoke, make at most 12 diagnostic calls in 12 minutes in the Kaggle notebook. Use three clean development layouts and white controls. Compare the unmasked identifier question, a short JSON request, the previous pairs prompt and the compact prompt. Each JSON pair uses identical text and pixels with the grammar off and on. The selected reader must supply a correct required field on each of three layouts. The blank may neither repeat an invoice ID in the plain control nor return values in the structured control. Record the result even if unsuccessful. Gold is accessed after generation. Compare valid parsing, usable formats and exact matches separately.
+The comparison before smoke allows at most 12 diagnostic calls in 12 minutes in the Kaggle notebook. Use three clean development layouts and white controls. Compare the unmasked identifier question, a short JSON request, the previous pairs prompt and the compact prompt. Each JSON pair uses identical text and pixels with the grammar off and on. The selected reader must supply a correct required field on each of three layouts. The blank may neither repeat an invoice ID in the plain control nor return values in the structured control. Record the result even if unsuccessful. Gold is accessed after generation. Compare valid parsing, usable formats and exact matches separately.
 
 Then require the original fresh three-call smoke. The invoice must match at least two required fields including ID or total. The actual crop and receipt each need a numeric candidate. This proves only basic functionality. The cost estimate uses only a successful smoke's measured output lengths and page times. At most 1,296 benchmark reads at the default cap, with probe and smoke separate. No estimate comes from the all-unclear run.
 
@@ -48,6 +89,6 @@ Risk is an ordinal rank. Repeated valid agreement scores 5, single amounts 15, o
 
 Accuracy is correct accepted / accepted, undefined with no accepts. Attempted and planned coverage use their respective field opportunities. Review, abstention and human action use attempted opportunities. Report incomplete and failed attempts, required-field and document outcomes, automatic document accuracy, false review on clean cases, business agreement, failure cases and stress slices including hostile instructions. Test sweeps are descriptive and display only field measures. Whole-document decisions use the actual stored cutoff. Report paired source-group bootstrap intervals on nondegenerate accepted outcomes. With zero errors the one-sided 95% upper bound is 1 − 0.05^(1/n) for n accepted independent sources. This assumes independent comparable groups and cannot guarantee individual field reliability. Three held-out layouts and paired variants limit generalization.
 
-Smoke times cover foreground calls in the Kaggle process, measured separately from cold load. No service queue time was measured. The estimate allows two rereading arms, 20% overhead and three loads. Stop at the configured budget. Checkpoints preserve interruptions, prior failures and invocation-specific diagnostics. The current export receipt hashes each member and matches the export status. Hashes check consistency. They cannot attest that inference occurred. The importer requires the owner's completed bundle and independently replays the decisions and scores. The first three development invoices in fixed order provide representative B3 examples, including failures. They never stand in for a live B4 service.
+Smoke times cover foreground calls in the Kaggle process, measured separately from cold load. No service queue time was measured. The estimate allows two rereading arms, 20% overhead and three loads. Stop at the configured budget. Checkpoints preserve interruptions, prior failures and invocation-specific diagnostics. The current export receipt hashes each member and matches the export status. Hashes check consistency. They cannot attest that inference occurred. The full importer requires the owner's completed bundle and independently replays the decisions and scores. The first three development invoices in fixed order provide representative B3 examples, including failures. They never stand in for a live B4 service.
 
 See the [commands](../README.md) and [handoff](../MANUAL_STEPS.md). For a judge CUDA run install a compatible Torch/torchvision pair and `python -m pip install -r requirements/kaggle.txt` from a clean implementation checkout. Set HF_TOKEN through a secret store. Fresh mode defaults to smoke. A separate external YAML with profile full can run development and calibration. Enable run_locked_test only after reviewing the lock. For CPU replay use a trusted unpacked evidence directory and `python scripts/evaluate.py --mode replay --run-dir PATH`. Replay verifies scoring and never invokes Patram.

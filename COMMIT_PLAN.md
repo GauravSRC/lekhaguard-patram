@@ -13,6 +13,8 @@ The submitted main branch has a hard maximum of 19 reachable commits. Before eve
 | 10 | Private diagnostic capture, token checks and controlled development matrix |
 | 11 | Pinned compact reader candidate, notebook, strict replay and serving validation |
 | 12 | Verified development abstention, page and reread region, production review tests |
-| 13 | Current release materials and reproducible handoff pending GPU evidence |
+| 13 | Earlier review assets and pinned GPU handoff |
+| 14 | Verified 260-case return, public replay, three recorded invoices, paired charts and production deployment |
+| 15 | Updated documentation, editable slides, two-page brief, narrated walkthrough and verified archives |
 
-Preserve the experiment pin through later UI and documentation releases. Reserve capacity for real result integration, any required diagnostic fixes, verified free serving and final submission materials.
+The model run remains pinned to commit 11. A later presentation or deployment commit does not change the origin of the predictions.
